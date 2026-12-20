@@ -1,0 +1,1092 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | AgroVine Estate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            padding: 30px;
+            color: white;
+        }
+
+        .form-header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-header p {
+            color: #ffefc0;
+            margin-top: 8px;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e562e;
+            margin-bottom: 8px;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: #d4af37;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8e0;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ============ BOSHLIQ TANLASH ============ */
+        .boshliq-container {
+            background: #f8faf5;
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 2px solid #8b5cf6;
+            margin-bottom: 24px;
+        }
+
+        .boshliq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .boshliq-header label {
+            font-weight: 700;
+            color: #1e562e;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 !important;
+        }
+
+        .boshliq-header label i {
+            color: #8b5cf6;
+        }
+
+        .boshliq-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-add-boshliq {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .btn-add-boshliq:hover {
+            background: #7c3aed;
+        }
+
+        .btn-edit-boshliq {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-edit-boshliq:hover {
+            background: #1976D2;
+        }
+
+        .btn-delete-boshliq {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-delete-boshliq:hover {
+            background: #d32f2f;
+        }
+
+        .boshliq-select-wrapper select {
+            width: 100%;
+            padding: 10px 16px;
+            border: 2px solid #e2e8e0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .boshliq-info {
+            font-size: 0.75rem;
+            color: #6a7e66;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .boshliq-badge {
+            display: inline-block;
+            background: #8b5cf6;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        /* CHECKBOX GROUP - UZUM NAVLARI UCHUN */
+        .navlar-group {
+            background: #f9fbf8;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8e0;
+        }
+
+        .navlar-title {
+            font-weight: 700;
+            color: #1e562e;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navlar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .nav-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8e0;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-checkbox-item:hover {
+            background: #f0f7f0;
+            border-color: #d4af37;
+        }
+
+        .nav-checkbox-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #1e562e;
+        }
+
+        .nav-checkbox-item label {
+            cursor: pointer;
+            margin: 0;
+            color: #2c5e2c;
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eef3e8;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: #1e562e;
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #5a6e56;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #c0c0c0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #14532d, #166534);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn .icon {
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #166534, #22c55e);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .back-btn:hover .icon {
+            transform: translateX(-5px);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .help-text {
+            color: #8faa8f;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        /* MODAL STILLARI */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eef3e8;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            color: #1e562e;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6a7e66;
+        }
+
+        .modal .form-group {
+            margin-bottom: 16px;
+        }
+
+        .modal .form-group label {
+            font-size: 0.85rem;
+        }
+
+        .modal .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eef3e8;
+        }
+
+        .btn-modal-save {
+            background: #8b5cf6;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-modal-save:hover {
+            background: #7c3aed;
+        }
+
+        .btn-modal-cancel {
+            background: #e0e0e0;
+            color: #5a6e56;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .toast-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, #1e562e, #2a7a3a);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        @media (max-width: 640px) {
+            .form-body { padding: 20px; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .form-actions { flex-direction: column; }
+            .navlar-grid { grid-template-columns: 1fr; }
+            .boshliq-header { flex-direction: column; align-items: stretch; }
+            .boshliq-actions { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>
+                <i class="fas fa-user-plus"></i>
+                {{ title }}
+            </h1>
+            <p><i class="fas fa-leaf"></i> Bog'bon ma'lumotlarini to'liq kiriting</p>
+        </div>
+
+        <div class="form-body">
+            <form method="POST" id="bogbonForm">
+                {% csrf_token %}
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Ism</label>
+                        {{ form.ism }}
+                        {% if form.ism.errors %}
+                            <div class="error-message">{{ form.ism.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Familiya</label>
+                        {{ form.familiya }}
+                        {% if form.familiya.errors %}
+                            <div class="error-message">{{ form.familiya.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Yoshi</label>
+                        {{ form.yosh }}
+                        {% if form.yosh.errors %}
+                            <div class="error-message">{{ form.yosh.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Telefon raqam</label>
+                        {{ form.telefon }}
+                        <div class="help-text">Masalan: +998 90 123 45 67</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Manzil</label>
+                    {{ form.manzil }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-chart-line"></i> Maydon birligi</label>
+                        {{ form.maydon_birligi }}
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-ruler-combined"></i> Maydon miqdori</label>
+                        {{ form.maydon_miqdori }}
+                        <div class="help-text">Sotix yoki Gektarda kiriting</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-percent"></i> Foiz ulushi (%)</label>
+                    {{ form.foiz_ulush }}
+                    <div class="help-text">Ferma egasidan oladigan ulush foizi (0-100%)</div>
+                </div>
+
+                <!-- ============ BOSHLIQ TANLASH ============ -->
+                <div class="boshliq-container">
+                    <div class="boshliq-header">
+                        <label>
+                            <i class="fas fa-user-tie"></i> 
+                            Boshliq <span class="boshliq-badge">Kimning bog'boni?</span>
+                        </label>
+                        <div class="boshliq-actions">
+                            <button type="button" class="btn-small btn-add-boshliq" onclick="openAddBoshliqModal()">
+                                <i class="fas fa-plus"></i> Yangi
+                            </button>
+                            <button type="button" class="btn-small btn-edit-boshliq" onclick="editSelectedBoshliq()" id="editBoshliqBtn" style="display:none;">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </button>
+                            <button type="button" class="btn-small btn-delete-boshliq" onclick="deleteSelectedBoshliq()" id="deleteBoshliqBtn" style="display:none;">
+                                <i class="fas fa-trash"></i> O'chirish
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="boshliq-select-wrapper">
+                        <select name="boshliq" id="boshliqSelect">
+                            <option value="">--- Boshliqni tanlang ---</option>
+                            {% for boshliq in boshliqlar %}
+                                <option value="{{ boshliq.id }}" 
+                                        data-ism="{{ boshliq.ism }}" 
+                                        data-familiya="{{ boshliq.familiya|default:'' }}"
+                                        data-telefon="{{ boshliq.telefon|default:'' }}">
+                                    {{ boshliq.ism }} {{ boshliq.familiya|default:'' }}
+                                    {% if boshliq.telefon %} ({{ boshliq.telefon }}){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="boshliq-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="selectedBoshliqInfo">Boshliq tanlanmagan</span>
+                    </div>
+                </div>
+
+                <!-- UZUM NAVLARI - CHECKBOX LAR BILAN -->
+                <div class="navlar-group">
+                    <div class="navlar-title">
+                        <i class="fas fa-grapes"></i>
+                        <span>Qaraydigan uzum navlari</span>
+                    </div>
+                    <div class="navlar-grid" id="navlarGrid">
+                        {% for checkbox in form.uzum_navlari %}
+                            <div class="nav-checkbox-item">
+                                {{ checkbox.tag }}
+                                <label for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="help-text" style="margin-top: 12px;">
+                        <i class="fas fa-check-circle"></i> Bir nechta navni belgilash uchun shunchaki tick qo'ying
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    {{ form.aktiv }}
+                    <label for="{{ form.aktiv.id_for_label }}">Aktiv bog'bon</label>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> Eslatma</label>
+                    {{ form.eslatma }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="saveBtn">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                    <a href="{% url 'bogbonlar_royxati' %}" class="btn-cancel">
+                        <i class="fas fa-times"></i> Bekor qilish
+                    </a>
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="icon">⬅️</span>
+                        <span class="text">Orqaga</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: BOSHLIQ QO'SHISH/TAHRIRLASH ================= -->
+    <div class="modal-overlay" id="boshliqModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-user-tie"></i> Yangi boshliq</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="boshliqForm">
+                <input type="hidden" id="editBoshliqId" value="">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ismi <span style="color:#dc3545;">*</span></label>
+                    <input type="text" id="boshliqIsm" class="form-control" placeholder="Boshliqning ismi" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Familiyasi</label>
+                    <input type="text" id="boshliqFamiliya" class="form-control" placeholder="Boshliqning familiyasi">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Telefon</label>
+                    <input type="text" id="boshliqTelefon" class="form-control" placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> Izoh</label>
+                    <textarea id="boshliqIzoh" class="form-control" rows="2" placeholder="Qo'shimcha ma'lumot"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-modal-cancel" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Bekor
+                    </button>
+                    <button type="submit" class="btn-modal-save" id="boshliqSaveBtn">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="toastMsg" class="toast-message">
+        <i class="fas fa-check-circle"></i>
+        <span>Muvaffaqiyatli saqlandi!</span>
+    </div>
+
+    <script>
+        // ==================================================
+        // 1. ORQAGA TUGMASI
+        // ==================================================
+        function goBack() {
+            const btn = document.querySelector('.back-btn');
+            btn.style.opacity = "0.7";
+            setTimeout(() => {
+                window.history.back();
+            }, 150);
+        }
+
+        // ==================================================
+        // 2. MAYDON BIRLIGI O'ZGARGANDA PLACEHOLDER
+        // ==================================================
+        const maydonBirligi = document.querySelector('select[name="maydon_birligi"]');
+        const maydonMiqdori = document.querySelector('input[name="maydon_miqdori"]');
+        
+        if (maydonBirligi && maydonMiqdori) {
+            maydonBirligi.addEventListener('change', function() {
+                const birlik = this.value;
+                if (birlik === 'sotix') {
+                    maydonMiqdori.placeholder = 'Masalan: 50 (sotix)';
+                } else {
+                    maydonMiqdori.placeholder = 'Masalan: 5.5 (gektar)';
+                }
+            });
+            maydonBirligi.dispatchEvent(new Event('change'));
+        }
+
+        // ==================================================
+        // 3. CHECKBOX LARGA CHIROYLI KLIK
+        // ==================================================
+        document.querySelectorAll('.nav-checkbox-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                const checkbox = this.querySelector('input[type="checkbox"]');
+                if (checkbox && e.target !== checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                }
+            });
+        });
+
+        // ==================================================
+        // 4. CSRF TOKEN
+        // ==================================================
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // ==================================================
+        // 5. TOAST XABAR
+        // ==================================================
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMsg');
+            if(isError) {
+                toast.style.background = "linear-gradient(135deg, #dc3545, #b91c1c)";
+                toast.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>' + message + '</span>';
+            } else {
+                toast.style.background = "linear-gradient(135deg, #1e562e, #2a7a3a)";
+                toast.innerHTML = '<i class="fas fa-check-circle"></i><span>' + message + '</span>';
+            }
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================================================
+        // 6. LOCALSTORAGE - BOSHLIQNI ESLAB QOLISH
+        // ==================================================
+        const BOSHLIQ_KEY = 'tanlangan_boshliq_id_bogbon';
+        
+        function saveBoshliqToStorage(id) {
+            if (id) {
+                localStorage.setItem(BOSHLIQ_KEY, id);
+            } else {
+                localStorage.removeItem(BOSHLIQ_KEY);
+            }
+        }
+        
+        function getSavedBoshliqId() {
+            return localStorage.getItem(BOSHLIQ_KEY);
+        }
+
+        // ==================================================
+        // 7. BOSHLIQ SELECT - INFO KO'RSATISH
+        // ==================================================
+        const boshliqSelect = document.getElementById('boshliqSelect');
+        const selectedInfo = document.getElementById('selectedBoshliqInfo');
+        const editBtn = document.getElementById('editBoshliqBtn');
+        const deleteBtn = document.getElementById('deleteBoshliqBtn');
+
+        function updateBoshliqInfo() {
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            if (boshliqSelect.value) {
+                const ism = selected.dataset.ism || '';
+                const familiya = selected.dataset.familiya || '';
+                const telefon = selected.dataset.telefon || '';
+                let info = `✅ Tanlangan: ${ism} ${familiya}`;
+                if (telefon) info += ` (${telefon})`;
+                selectedInfo.textContent = info;
+                editBtn.style.display = 'inline-flex';
+                deleteBtn.style.display = 'inline-flex';
+                saveBoshliqToStorage(boshliqSelect.value);
+            } else {
+                selectedInfo.textContent = 'Boshliq tanlanmagan';
+                editBtn.style.display = 'none';
+                deleteBtn.style.display = 'none';
+                saveBoshliqToStorage(null);
+            }
+        }
+
+        // ==================================================
+        // 8. SAHIFA YUKLANGANDA - ESLAB QOLINGAN BOSHLIQNI TIKLASH
+        // ==================================================
+        function restoreSavedBoshliq() {
+            const savedId = getSavedBoshliqId();
+            if (savedId) {
+                const option = boshliqSelect.querySelector(`option[value="${savedId}"]`);
+                if (option) {
+                    boshliqSelect.value = savedId;
+                    updateBoshliqInfo();
+                } else {
+                    saveBoshliqToStorage(null);
+                }
+            }
+        }
+
+        boshliqSelect.addEventListener('change', updateBoshliqInfo);
+        document.addEventListener('DOMContentLoaded', function() {
+            restoreSavedBoshliq();
+        });
+
+        // ==================================================
+        // 9. MODAL OCHISH/YOPISH
+        // ==================================================
+        function openModal() {
+            document.getElementById('boshliqModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('boshliqModal').classList.remove('active');
+            document.getElementById('boshliqForm').reset();
+            document.getElementById('editBoshliqId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-tie"></i> Yangi boshliq';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Saqlash';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('boshliqModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ==================================================
+        // 10. YANGI BOSHLIQ QO'SHISH
+        // ==================================================
+        function openAddBoshliqModal() {
+            document.getElementById('editBoshliqId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-tie"></i> Yangi boshliq';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Saqlash';
+            document.getElementById('boshliqForm').reset();
+            openModal();
+        }
+
+        // ==================================================
+        // 11. BOSHLIQNI TAHRIRLASH
+        // ==================================================
+        function editSelectedBoshliq() {
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            if (!boshliqSelect.value) {
+                showToast('❌ Iltimos, avval boshliqni tanlang!', true);
+                return;
+            }
+            
+            const id = boshliqSelect.value;
+            const ism = selected.dataset.ism || '';
+            const familiya = selected.dataset.familiya || '';
+            const telefon = selected.dataset.telefon || '';
+            
+            document.getElementById('editBoshliqId').value = id;
+            document.getElementById('boshliqIsm').value = ism;
+            document.getElementById('boshliqFamiliya').value = familiya;
+            document.getElementById('boshliqTelefon').value = telefon;
+            document.getElementById('boshliqIzoh').value = '';
+            
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Boshliqni tahrirlash';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Yangilash';
+            openModal();
+        }
+
+        // ==================================================
+        // 12. BOSHLIQNI O'CHIRISH
+        // ==================================================
+        function deleteSelectedBoshliq() {
+            const id = boshliqSelect.value;
+            if (!id) {
+                showToast('❌ Iltimos, avval boshliqni tanlang!', true);
+                return;
+            }
+            
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            const name = selected.text.trim();
+            
+            if (!confirm(`"${name}" boshliqni o'chirishga ishonchingiz komilmi?`)) return;
+            
+            fetch(`/api/boshliq/${id}/delete/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(`✅ ${data.message || 'Boshliq o\'chirildi!'}`, false);
+                    boshliqSelect.remove(boshliqSelect.selectedIndex);
+                    boshliqSelect.value = '';
+                    saveBoshliqToStorage(null);
+                    updateBoshliqInfo();
+                } else {
+                    showToast('❌ ' + (data.error || 'Xatolik yuz berdi!'), true);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('❌ Server bilan bog\'lanishda xatolik!', true);
+            });
+        }
+
+        // ==================================================
+        // 13. BOSHLIQ FORM - SUBMIT
+        // ==================================================
+        document.getElementById('boshliqForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('editBoshliqId').value;
+            const ism = document.getElementById('boshliqIsm').value.trim();
+            const familiya = document.getElementById('boshliqFamiliya').value.trim();
+            const telefon = document.getElementById('boshliqTelefon').value.trim();
+            const izoh = document.getElementById('boshliqIzoh').value.trim();
+            
+            if (!ism) {
+                showToast('❌ Iltimos, boshliq ismini kiriting!', true);
+                return;
+            }
+            
+            const saveBtn = document.getElementById('boshliqSaveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saqlanmoqda...';
+            
+            const url = id ? `/api/boshliq/${id}/edit/` : '/api/boshliq/add/';
+            const method = id ? 'PUT' : 'POST';
+            
+            fetch(url, {
+                method: method,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ ism, familiya, telefon, izoh })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(`✅ ${data.message}`, false);
+                    
+                    if (id) {
+                        const option = boshliqSelect.querySelector(`option[value="${id}"]`);
+                        if (option) {
+                            const fullName = `${data.ism} ${data.familiya || ''}`.trim();
+                            option.textContent = fullName + (data.telefon ? ` (${data.telefon})` : '');
+                            option.dataset.ism = data.ism;
+                            option.dataset.familiya = data.familiya || '';
+                            option.dataset.telefon = data.telefon || '';
+                            option.value = data.id;
+                            boshliqSelect.value = data.id;
+                            saveBoshliqToStorage(data.id);
+                            updateBoshliqInfo();
+                        }
+                    } else {
+                        const newOption = document.createElement('option');
+                        const fullName = `${data.ism} ${data.familiya || ''}`.trim();
+                        newOption.value = data.id;
+                        newOption.textContent = fullName + (data.telefon ? ` (${data.telefon})` : '');
+                        newOption.dataset.ism = data.ism;
+                        newOption.dataset.familiya = data.familiya || '';
+                        newOption.dataset.telefon = data.telefon || '';
+                        boshliqSelect.appendChild(newOption);
+                        boshliqSelect.value = data.id;
+                        saveBoshliqToStorage(data.id);
+                        updateBoshliqInfo();
+                    }
+                    
+                    closeModal();
+                } else {
+                    showToast('❌ ' + (data.error || 'Xatolik yuz berdi!'), true);
+                }
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = id ? '<i class="fas fa-save"></i> Yangilash' : '<i class="fas fa-save"></i> Saqlash';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('❌ Server bilan bog\'lanishda xatolik!', true);
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = id ? '<i class="fas fa-save"></i> Yangilash' : '<i class="fas fa-save"></i> Saqlash';
+            });
+        });
+
+        // ==================================================
+        // 14. ASOSIY FORMA - SUBMIT
+        // ==================================================
+        const form = document.getElementById('bogbonForm');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Boshliq tanlanganligini tekshirish
+                if (!boshliqSelect.value) {
+                    showToast('❌ Iltimos, boshliqni tanlang!', true);
+                    boshliqSelect.focus();
+                    return;
+                }
+                
+                const formData = new FormData(form);
+                formData.append('boshliq', boshliqSelect.value);
+                
+                const saveBtn = document.getElementById('saveBtn');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saqlanmoqda...';
+                
+                fetch(window.location.href, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        showToast(data.message || "✅ Muvaffaqiyatli saqlandi!", false);
+                        setTimeout(() => {
+                            window.location.href = "/bogbonlar/";
+                        }, 1500);
+                    } else {
+                        let errorMsg = data.error || "Forma to'ldirishda xatolik!";
+                        if(data.errors) {
+                            errorMsg = Object.values(data.errors).flat().join(', ');
+                        }
+                        showToast("❌ " + errorMsg, true);
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = '<i class="fas fa-save"></i> Saqlash';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast("❌ Xatolik yuz berdi. Qayta urinib ko'ring!", true);
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fas fa-save"></i> Saqlash';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

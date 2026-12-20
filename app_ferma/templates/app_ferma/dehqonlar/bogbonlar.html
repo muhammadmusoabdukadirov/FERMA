@@ -1,0 +1,657 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bog'bonlar ro'yxati | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            min-height: 100vh;
+        }
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+            color: #e5e7eb;
+        }
+ 
+        .container { max-width: 1400px; margin: 0 auto; padding: 25px; }
+ 
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            border-radius: 12px; color: white; text-decoration: none;
+            transition: 0.3s; margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+ 
+        .mode-toggle {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; gap: 10px; align-items: center;
+        }
+        .mode-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #d4af37; border: none; cursor: pointer;
+            font-size: 1.2rem; transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .mode-btn:hover { transform: scale(1.1); }
+ 
+        .lang-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #1e562e; border: none; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            color: #fff; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 1px;
+            line-height: 1; font-weight: 800; font-size: 0.72rem;
+        }
+        .lang-btn i { font-size: 0.85rem; }
+        .lang-btn:hover { transform: scale(1.1); background: #0a2e1a; }
+ 
+        /* ===== BIRLASHGAN YASHIL BLOK ===== */
+        .unified-top {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            border-radius: 28px; margin-bottom: 30px; overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); transition: all 0.3s;
+        }
+        body.night-mode .unified-top {
+            background: linear-gradient(135deg, #166534, #14532d);
+        }
+ 
+        .header-row {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; padding: 25px 30px 20px; color: white;
+        }
+        .header-row h1 {
+            font-size: 1.6rem; display: flex; align-items: center;
+            gap: 12px; color: white;
+        }
+        .header-row h1 i { color: #d4af37; }
+ 
+        .header-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+ 
+        .btn-primary {
+            background: #d4af37; color: #1e562e; padding: 10px 22px;
+            border-radius: 50px; text-decoration: none; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: all 0.3s; font-size: 0.85rem;
+        }
+        .btn-primary:hover {
+            background: #f5c542; transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+        }
+ 
+        .btn-bogbon {
+            background: #22c55e; color: white; padding: 10px 22px;
+            border-radius: 50px; text-decoration: none; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: all 0.3s; font-size: 0.85rem;
+        }
+        .btn-bogbon:hover {
+            background: #16a34a; transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34,197,94,0.3);
+        }
+ 
+        .btn-leaderboard {
+            background: rgba(255,255,255,0.12); color: #ffffff;
+            padding: 10px 22px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+            transition: all 0.3s; font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .btn-leaderboard:hover {
+            background: rgba(255,255,255,0.22); transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-color: #d4af37; color: #d4af37;
+        }
+        .btn-leaderboard i { color: #d4af37; }
+ 
+        .divider-line { height: 1px; background: rgba(255,255,255,0.15); margin: 0 30px; }
+ 
+        /* STATISTIKA */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 15px; padding: 20px 30px;
+        }
+        .stat-item {
+            text-align: center; padding: 14px 10px; border-radius: 20px;
+            transition: all 0.3s; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .stat-item:hover { background: rgba(255,255,255,0.15); transform: scale(1.03); }
+        .stat-icon { font-size: 1.5rem; color: #d4af37; margin-bottom: 8px; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+        .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.65); margin-top: 6px; letter-spacing: 0.5px; }
+ 
+        /* QIDIRUV */
+        .search-inner {
+            display: flex; align-items: center; gap: 12px; padding: 14px 30px 20px;
+        }
+        .search-inner i { color: #d4af37; font-size: 1rem; flex-shrink: 0; }
+        .search-inner input {
+            flex: 1; border: none; outline: none; font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255,255,255,0.12); color: #ffffff;
+            padding: 10px 18px; border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s;
+        }
+        .search-inner input:focus { background: rgba(255,255,255,0.18); border-color: #d4af37; }
+        .search-inner input::placeholder { color: rgba(255,255,255,0.5); }
+ 
+        /* ===== KARTALAR ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+        .bogbon-card {
+            background: #fff; border-radius: 28px; overflow: hidden;
+            transition: all 0.3s ease; box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(212,175,55,0.12);
+        }
+        body.night-mode .bogbon-card { background: #1e293b; border-color: rgba(34,197,94,0.12); }
+        .bogbon-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.12); border-color: #d4af37; }
+ 
+        .card-badge { display: flex; justify-content: space-between; padding: 16px 18px 0 18px; flex-wrap: wrap; gap: 8px; }
+        .status-badge {
+            padding: 5px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .status-badge.active { background: #d4edda; color: #155724; }
+        .status-badge.inactive { background: #f8d7da; color: #721c24; }
+        .reyting-badge {
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            color: #1e562e; padding: 5px 12px; border-radius: 30px;
+            font-size: 0.7rem; font-weight: 700;
+        }
+ 
+        .card-avatar { text-align: center; padding: 15px 18px 10px; }
+        .avatar-circle {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #1e562e, #2d6a3b);
+            border-radius: 50%; margin: 0 auto 12px;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid #d4af37; transition: 0.3s;
+        }
+        body.night-mode .avatar-circle { background: linear-gradient(135deg, #166534, #22c55e); }
+        .bogbon-card:hover .avatar-circle { transform: scale(1.05); border-width: 4px; }
+        .avatar-circle i { font-size: 2.2rem; color: #d4af37; }
+        .card-name { font-size: 1.2rem; font-weight: 700; color: #1e562e; margin-bottom: 5px; }
+        body.night-mode .card-name { color: #22c55e; }
+        .card-age {
+            font-size: 0.7rem; color: #8faa8f;
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #f0f4ed; padding: 3px 12px; border-radius: 30px;
+        }
+        body.night-mode .card-age { background: #334155; color: #94a3b8; }
+ 
+        .card-stats {
+            display: flex; justify-content: space-around;
+            padding: 15px 18px; background: #f8faf5; margin: 8px 0;
+        }
+        body.night-mode .card-stats { background: #0f172a; }
+        .stat-item-card { text-align: center; flex: 1; }
+        .stat-value-card { font-weight: 800; font-size: 1rem; color: #1e562e; }
+        body.night-mode .stat-value-card { color: #22c55e; }
+        .stat-unit-card { font-size: 0.6rem; font-weight: normal; }
+        .stat-label-card { font-size: 0.65rem; color: #8faa8f; margin-top: 4px; }
+        .stat-sub-card { font-size: 0.55rem; color: #d4af37; margin-top: 2px; }
+ 
+        .card-rating { padding: 10px 18px; text-align: center; border-bottom: 1px solid #eef3e8; }
+        body.night-mode .card-rating { border-color: #334155; }
+        .stars { color: #f5b042; font-size: 0.9rem; }
+        .rating-value { margin-left: 8px; color: #8faa8f; font-size: 0.7rem; }
+ 
+        /* ===== BOSHLIQ BADGE ===== */
+        .boshliq-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ede9fe;
+            color: #7c3aed;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            border: 1px solid #d8b4fe;
+            margin-top: 4px;
+            cursor: default;
+        }
+        body.night-mode .boshliq-badge {
+            background: #4c1d95;
+            color: #c4b5fd;
+            border-color: #7c3aed;
+        }
+        .boshliq-badge i { color: #8b5cf6; }
+        body.night-mode .boshliq-badge i { color: #a78bfa; }
+ 
+        .card-navs {
+            padding: 12px 18px; display: flex; flex-wrap: wrap;
+            gap: 6px; border-bottom: 1px solid #eef3e8;
+        }
+        body.night-mode .card-navs { border-color: #334155; }
+        .nav-tag { background: #ecf9ec; color: #1e562e; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 500; }
+        body.night-mode .nav-tag { background: #166534; color: #e5e7eb; }
+        .nav-tag.more { background: #d4af37; color: #1e562e; }
+        .nav-tag.empty { background: #e2e8e0; color: #8faa8f; }
+ 
+        .card-actions { display: flex; gap: 8px; padding: 15px 18px; background: #fff; flex-wrap: wrap; }
+        body.night-mode .card-actions { background: #1e293b; }
+        .action-btn {
+            flex: 1; padding: 8px 10px; border-radius: 40px; text-decoration: none;
+            font-size: 0.7rem; font-weight: 600; text-align: center;
+            transition: all 0.2s; display: inline-flex; align-items: center;
+            justify-content: center; gap: 6px; cursor: pointer; border: none;
+            min-width: 70px;
+        }
+        .edit-btn { background: #d4af37; color: #1e562e; }
+        .edit-btn:hover { background: #f5c542; transform: translateY(-2px); }
+        .delete-btn { background: #dc3545; color: #fff; }
+        .delete-btn:hover { background: #c82333; transform: translateY(-2px); }
+        .report-btn { background: #22c55e; color: #fff; }
+        .report-btn:hover { background: #16a34a; transform: translateY(-2px); }
+ 
+        .empty-state {
+            text-align: center; padding: 60px; background: white;
+            border-radius: 28px; color: #8faa8f; grid-column: 1 / -1;
+        }
+        body.night-mode .empty-state { background: #1e293b; }
+        .empty-state i { font-size: 4rem; margin-bottom: 15px; opacity: 0.5; }
+ 
+        /* MODAL */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+            z-index: 1000; justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 32px;
+            max-width: 400px; text-align: center; animation: modalFadeIn 0.3s ease;
+        }
+        body.night-mode .modal-content { background: #1e293b; }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .modal-content i { font-size: 3rem; color: #dc3545; margin-bottom: 15px; }
+        .modal-content h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .modal-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+        .modal-confirm {
+            background: #dc3545; color: white; padding: 10px 25px;
+            border: none; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .modal-confirm:hover { background: #c82333; transform: translateY(-2px); }
+        .modal-cancel {
+            background: #e0e0e0; color: #5a6e56; padding: 10px 25px;
+            border: none; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .modal-cancel:hover { background: #c0c0c0; transform: translateY(-2px); }
+        body.night-mode .modal-cancel { background: #334155; color: #e5e7eb; }
+ 
+        /* ============================================================ */
+        /* RESPONSIVE - MOBIL IXCHAM (HIPCHANG) VERSIYA */
+        /* ============================================================ */
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .cards-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+ 
+            .back-btn { padding: 7px 14px; font-size: 0.78rem; margin-bottom: 12px; gap: 6px; border-radius: 10px; }
+ 
+            .mode-toggle { top: 10px; right: 10px; gap: 6px; }
+            .mode-btn, .lang-btn { width: 38px; height: 38px; font-size: 0.85rem; }
+            .lang-btn { font-size: 0.55rem; }
+            .lang-btn i { font-size: 0.65rem; }
+ 
+            .unified-top { border-radius: 18px; margin-bottom: 14px; }
+            .header-row { flex-direction: column; text-align: center; padding: 14px 14px 12px; gap: 8px; }
+            .header-row h1 { font-size: 1.05rem; gap: 8px; }
+            .header-btns { width: 100%; justify-content: center; gap: 6px; }
+            .btn-primary, .btn-bogbon, .btn-leaderboard { padding: 6px 12px; font-size: 0.68rem; gap: 5px; }
+ 
+            .divider-line { margin: 0 14px; }
+ 
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 10px 12px; }
+            .stat-item { padding: 8px 6px; border-radius: 12px; }
+            .stat-icon { font-size: 1rem; margin-bottom: 3px; }
+            .stat-value { font-size: 0.95rem; }
+            .stat-label { font-size: 0.55rem; margin-top: 2px; }
+ 
+            .search-inner { padding: 8px 12px 12px; gap: 8px; }
+            .search-inner input { padding: 7px 14px; font-size: 0.78rem; }
+ 
+            .cards-grid { grid-template-columns: 1fr; gap: 8px; }
+ 
+            .bogbon-card { border-radius: 16px; }
+ 
+            .card-badge { padding: 8px 10px 0; gap: 5px; }
+            .status-badge, .reyting-badge { padding: 3px 8px; font-size: 0.6rem; }
+ 
+            .card-avatar { padding: 8px 10px 6px; display: flex; align-items: center; gap: 10px; text-align: left; }
+            .avatar-circle { width: 44px; height: 44px; margin: 0; border-width: 2px; flex-shrink: 0; }
+            .avatar-circle i { font-size: 1.2rem; }
+            .card-name { font-size: 0.88rem; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .card-age { font-size: 0.58rem; padding: 2px 8px; }
+            .boshliq-badge { font-size: 0.55rem; padding: 2px 8px; margin-top: 3px; }
+ 
+            .card-stats { padding: 8px 10px; margin: 4px 0; flex-direction: row; gap: 4px; }
+            .stat-item-card { display: block; text-align: center; }
+            .stat-value-card { font-size: 0.72rem; }
+            .stat-unit-card { font-size: 0.5rem; }
+            .stat-label-card { font-size: 0.5rem; margin-top: 1px; }
+            .stat-label-card i { display: none; }
+            .stat-sub-card { font-size: 0.45rem; }
+ 
+            .card-rating { padding: 5px 10px; }
+            .stars { font-size: 0.7rem; }
+            .rating-value { font-size: 0.6rem; margin-left: 4px; }
+ 
+            .card-navs { padding: 6px 10px; gap: 4px; }
+            .nav-tag { padding: 2px 7px; font-size: 0.58rem; }
+ 
+            .card-actions { padding: 8px 10px; gap: 5px; }
+            .action-btn { padding: 6px 6px; font-size: 0.6rem; gap: 3px; min-width: 0; }
+ 
+            .empty-state { padding: 30px 16px; border-radius: 16px; }
+            .empty-state i { font-size: 2.4rem; margin-bottom: 8px; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .header-btns { flex-direction: column; align-items: stretch; }
+            .action-btn { width: auto; }
+        }
+    </style>
+</head>
+ 
+<body class="day-mode">
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="lang-btn" id="langToggleBtn" aria-label="Tilni almashtirish" title="Tilni almashtirish">
+            <i class="fas fa-language"></i>
+            <span class="lang-label" id="langLabel">UZ</span>
+        </button>
+    </div>
+ 
+    <div class="container">
+        <a href="{% url 'index' %}" class="back-btn">
+            <i class="fas fa-home"></i> <span class="i18n" data-lat="Bosh sahifa" data-kr="Бош саҳифа">Bosh sahifa</span>
+        </a>
+ 
+        <!-- BIRLASHGAN YASHIL BLOK -->
+        <div class="unified-top">
+            <div class="header-row">
+                <h1><i class="fas fa-trophy"></i> <span class="i18n" data-lat="Bog'bonlar reytingi" data-kr="Боғбонлар рейтинги">Bog'bonlar reytingi</span></h1>
+                <div class="header-btns">
+                    {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'bogbon_qoshish' %}" class="btn-primary">
+                        <i class="fas fa-plus"></i> <span class="i18n" data-lat="Yangi bog'bon" data-kr="Янги боғбон">Yangi bog'bon</span>
+                    </a>
+                    {% endif %}
+                    
+                    {% if user.is_authenticated and user.role == 'bogbon' %}
+                    <a href="{% url 'bogbon_uzumlarim' %}" class="btn-bogbon">
+                        <i class="fas fa-grapes"></i> <span class="i18n" data-lat="Mening uzumlarim" data-kr="Менинг узумларим">Mening uzumlarim</span>
+                    </a>
+                    {% endif %}
+                    
+                    <a href="{% url 'reyting_leaderboard' %}" class="btn-leaderboard">
+                        <i class="fas fa-chart-line"></i> <span class="i18n" data-lat="Reyting liderlari" data-kr="Рейтинг лидерлари">Reyting liderlari</span>
+                    </a>
+                </div>
+            </div>
+ 
+            <div class="divider-line"></div>
+ 
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value">{{ bogbonlar|length }}</div>
+                    <div class="stat-label i18n" data-lat="Jami bog'bonlar" data-kr="Жами боғбонлар">Jami bog'bonlar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-value">{{ aktiv_bogbonlar }}</div>
+                    <div class="stat-label i18n" data-lat="Aktiv bog'bonlar" data-kr="Актив боғбонлар">Aktiv bog'bonlar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="stat-value">{{ umumiy_maydon|floatformat:1 }} <span style="font-size:0.8rem;">ga</span></div>
+                    <div class="stat-label i18n" data-lat="Umumiy maydon" data-kr="Умумий майдон">Umumiy maydon</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-apple-alt"></i></div>
+                    <div class="stat-value">{{ umumiy_hosil|floatformat:0 }} <span style="font-size:0.8rem;">t</span></div>
+                    <div class="stat-label i18n" data-lat="Hozirda bor Jami uzum" data-kr="Ҳозирда бор жами узум">Hozirda bor Jami uzum</div>
+                </div>
+            </div>
+ 
+            <div class="search-inner">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="i18n-placeholder" data-lat="Ism, familiya bo'yicha qidirish..." data-kr="Исм, фамилия бўйича қидириш..." placeholder="Ism, familiya bo'yicha qidirish...">
+            </div>
+        </div>
+ 
+        <!-- KARTALAR -->
+        <div class="cards-grid" id="cardsGrid">
+            {% for bogbon in bogbonlar %}
+            <div class="bogbon-card" data-name="{{ bogbon.ism|lower }} {{ bogbon.familiya|lower }}">
+                <div class="card-badge">
+                    {% if bogbon.aktiv %}
+                    <span class="status-badge active"><i class="fas fa-check-circle"></i> <span class="i18n" data-lat="Aktiv" data-kr="Актив">Aktiv</span></span>
+                    {% else %}
+                    <span class="status-badge inactive"><i class="fas fa-ban"></i> <span class="i18n" data-lat="Noaktiv" data-kr="Ноактив">Noaktiv</span></span>
+                    {% endif %}
+                    <span class="reyting-badge">{{ bogbon.reyting_ball|default:"0"|floatformat:0 }} <span class="i18n" data-lat="ball" data-kr="балл">ball</span></span>
+                </div>
+ 
+                <div class="card-avatar">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-name">{{ bogbon.ism }} {{ bogbon.familiya }}</h3>
+                        <div class="card-age"><i class="fas fa-birthday-cake"></i> {{ bogbon.yosh }} <span class="i18n" data-lat="yosh" data-kr="ёш">yosh</span></div>
+ 
+                        <!-- ============ BOSHLIQ BADGE ============ -->
+                        {% if bogbon.boshliq %}
+                        <div class="boshliq-badge">
+                            <i class="fas fa-user-tie"></i>
+                            {{ bogbon.boshliq.ism }} {{ bogbon.boshliq.familiya|default:'' }}
+                            {% if bogbon.boshliq.telefon %}
+                                <i class="fas fa-phone" style="font-size:0.55rem; margin-left:2px;"></i>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+ 
+                <div class="card-stats">
+                    <div class="stat-item-card">
+                        <div class="stat-value-card">{{ bogbon.maydon_miqdori }} <span class="stat-unit-card">{{ bogbon.get_maydon_birligi_display }}</span></div>
+                        <div class="stat-label-card"><i class="fas fa-tachometer-alt"></i> <span class="i18n" data-lat="Maydon" data-kr="Майдон">Maydon</span></div>
+                    </div>
+                    <div class="stat-item-card">
+                        <div class="stat-value-card">{{ bogbon.jami_tonna|default:"0"|floatformat:1 }} <span class="stat-unit-card">t</span></div>
+                        <div class="stat-label-card"><i class="fas fa-apple-alt"></i> <span class="i18n" data-lat="Jami hosil" data-kr="Жами ҳосил">Jami hosil</span></div>
+                        <div class="stat-sub-card">{{ bogbon.oylik_tonna|default:"0"|floatformat:1 }} <span class="i18n" data-lat="t/oy" data-kr="т/ой">t/oy</span></div>
+                    </div>
+                    <div class="stat-item-card">
+                        <div class="stat-value-card">{{ bogbon.umumiy_daromad|default:"0"|floatformat:0 }} <span class="stat-unit-card i18n" data-lat="so'm" data-kr="сўм">so'm</span></div>
+                        <div class="stat-label-card"><i class="fas fa-coins"></i> <span class="i18n" data-lat="Daromad (25%)" data-kr="Даромад (25%)">Daromad (25%)</span></div>
+                    </div>
+                </div>
+ 
+                <div class="card-rating">
+                    <div class="stars">
+                        {% with bogbon.ortalama_sifat|default:0|floatformat:0 as yulduz %}
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= yulduz|add:0 %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                        {% endwith %}
+                        <span class="rating-value">({{ bogbon.ortalama_sifat|default:"0"|floatformat:1 }})</span>
+                    </div>
+                </div>
+ 
+                <div class="card-navs">
+                    {% for nav in bogbon.uzum_navlari.all|slice:":3" %}
+                        <span class="nav-tag">🍇 {{ nav.nomi }}</span>
+                    {% endfor %}
+                    {% if bogbon.uzum_navlari.all.count > 3 %}
+                        <span class="nav-tag more">+{{ bogbon.uzum_navlari.all.count|add:"-3" }}</span>
+                    {% endif %}
+                    {% if bogbon.uzum_navlari.all.count == 0 %}
+                        <span class="nav-tag empty">—</span>
+                    {% endif %}
+                </div>
+ 
+                <div class="card-actions">
+                    {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'bogbon_tahrirlash' bogbon.id %}" class="action-btn edit-btn">
+                        <i class="fas fa-edit"></i> <span class="i18n" data-lat="Tahrirlash" data-kr="Таҳрирлаш">Tahrirlash</span>
+                    </a>
+                    <button class="action-btn delete-btn" onclick="openDeleteModal('{{ bogbon.id }}', '{{ bogbon.ism }} {{ bogbon.familiya }}')">
+                        <i class="fas fa-trash"></i> <span class="i18n" data-lat="O'chirish" data-kr="Ўчириш">O'chirish</span>
+                    </button>
+                    {% endif %}
+                    
+                    <a href="{% url 'bogbon_hisobot' bogbon.id %}" class="action-btn report-btn">
+                        <i class="fas fa-list"></i> <span class="i18n" data-lat="Royxat" data-kr="Рўйхат">Royxat</span>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <p class="i18n" data-lat="Hozircha bog'bonlar mavjud emas" data-kr="Ҳозирча боғбонлар мавжуд эмас">Hozircha bog'bonlar mavjud emas</p>
+                {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'bogbon_qoshish' %}" style="color:#d4af37; margin-top:10px; display:inline-block;" class="i18n" data-lat="Birinchi bog'bonni qo'shing" data-kr="Биринчи боғбонни қўшинг">Birinchi bog'bonni qo'shing</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+ 
+    <!-- O'CHIRISH MODAL -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3 class="i18n" data-lat="Bog'boni o'chirish" data-kr="Боғбонни ўчириш">Bog'boni o'chirish</h3>
+            <p id="deleteMessage" style="margin: 15px 0;" class="i18n" data-lat="Haqiqatan ham ushbu bog'boni o'chirmoqchimisiz?" data-kr="Ҳақиқатан ҳам ушбу боғбонни ўчирмоқчимисиз?">Haqiqatan ham ushbu bog'boni o'chirmoqchimisiz?</p>
+            <form id="deleteForm" method="POST" style="display: inline;">
+                {% csrf_token %}
+                <div class="modal-buttons">
+                    <button type="button" class="modal-cancel i18n" data-lat="Bekor qilish" data-kr="Бекор қилиш" onclick="closeDeleteModal()">Bekor qilish</button>
+                    <button type="submit" class="modal-confirm i18n" data-lat="O'chirish" data-kr="Ўчириш">O'chirish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+ 
+    <script>
+        // Dark mode
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'night') {
+            body.classList.add('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            body.classList.remove('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        modeToggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('night-mode')) {
+                body.classList.remove('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'day');
+            } else {
+                body.classList.add('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'night');
+            }
+        });
+ 
+        // ===== TIL ALMASHTIRISH (LOTIN / KIRILL) =====
+        const langBtn = document.getElementById('langToggleBtn');
+        const langLabel = document.getElementById('langLabel');
+ 
+        function applyLanguage(lang) {
+            document.querySelectorAll('.i18n').forEach(el => {
+                const text = lang === 'kr' ? el.getAttribute('data-kr') : el.getAttribute('data-lat');
+                if (text !== null && text !== undefined) {
+                    el.textContent = text;
+                }
+            });
+            document.querySelectorAll('.i18n-placeholder').forEach(el => {
+                const text = lang === 'kr' ? el.getAttribute('data-kr') : el.getAttribute('data-lat');
+                if (text !== null && text !== undefined) {
+                    el.setAttribute('placeholder', text);
+                }
+            });
+            langLabel.textContent = lang === 'kr' ? 'ЎЗ' : 'UZ';
+            document.documentElement.lang = lang === 'kr' ? 'uz-Cyrl' : 'uz';
+        }
+ 
+        let currentLang = localStorage.getItem('lang') || 'uz';
+        applyLanguage(currentLang);
+ 
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'kr' ? 'uz' : 'kr';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage(currentLang);
+        });
+ 
+        // Search
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.bogbon-card');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                cards.forEach(card => {
+                    const fullName = card.getAttribute('data-name') || '';
+                    card.style.display = fullName.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+ 
+        // Delete modal
+        function openDeleteModal(id, name) {
+            const modal = document.getElementById('deleteModal');
+            const message = document.getElementById('deleteMessage');
+            const form = document.getElementById('deleteForm');
+            const warnText = currentLang === 'kr' ? 'Бу амал қайтариб бўлмайди!' : "Bu amal qaytarib bo'lmaydi!";
+            const questionLat = `Haqiqatan ham <strong>${name}</strong> nomli bog'boni o'chirmoqchimisiz?`;
+            const questionKr = `Ҳақиқатан ҳам <strong>${name}</strong> номли боғбонни ўчирмоқчимисиз?`;
+            const question = currentLang === 'kr' ? questionKr : questionLat;
+            message.innerHTML = `${question}<br><span style="font-size:0.85rem;color:#dc3545;">${warnText}</span>`;
+            form.action = `/bogbon/${id}/ochirish/`;
+            modal.style.display = 'flex';
+        }
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('deleteModal');
+            if (event.target === modal) closeDeleteModal();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiqimlar ro'yxati</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --forest: #1c4a2a; --forest-deep: #0f2e1a;
+            --gold: #d6a24a; --gold-light: #f2c977;
+            --cream: #f6f1e4; --card: #fffbf1;
+            --ink: #26362a; --muted: #77876f;
+            --line: rgba(28,74,42,.09);
+            --shadow-soft: 0 10px 30px rgba(28,58,32,.07);
+            --shadow-lift: 0 20px 50px rgba(28,58,32,.14);
+            --radius-lg: 20px; --radius-md: 14px; --radius-sm: 10px;
+            --danger: #c0392b; --success: #27ae60;
+            --warning: #f39c12; --info: #3498db;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--cream); padding: 22px 18px 60px; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1, h2 { font-family: 'Fraunces', serif; }
+
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.1); color: #fff;
+            padding: 8px 18px; border-radius: 40px;
+            text-decoration: none; font-weight: 600; font-size: .8rem;
+            margin-bottom: 14px; border: 1px solid rgba(255,255,255,.16); transition: .25s;
+        }
+        .btn-back:hover { background: rgba(255,255,255,.2); }
+
+        .header {
+            background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+            padding: 24px 30px; border-radius: var(--radius-lg);
+            margin-bottom: 20px; box-shadow: var(--shadow-lift);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .header h1 { color: #fff; font-size: 1.5rem; }
+        .header h1 i { color: var(--gold-light); }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .user-badge {
+            background: rgba(255,255,255,.15); color: #fff;
+            padding: 6px 14px; border-radius: 30px; font-size: .8rem;
+            border: 1px solid rgba(255,255,255,.2);
+        }
+        .btn-add {
+            background: linear-gradient(135deg, var(--gold), #b9832c);
+            color: #fff; padding: 10px 20px; border: none;
+            border-radius: 30px; font-weight: 700; cursor: pointer;
+            transition: .25s; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px; font-size: .85rem;
+        }
+        .btn-add:hover { transform: scale(1.02); box-shadow: 0 8px 22px rgba(214,162,74,.35); }
+
+        /* ===== OPSHI CHIQIM - TILLO VA QORA ===== */
+        .umumiy-chiqim-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #d4af37;
+            border-radius: var(--radius-lg);
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.15);
+        }
+        .umumiy-chiqim-box .left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .umumiy-chiqim-box .icon-box {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #d4af37, #b9832c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+        }
+        .umumiy-chiqim-box .title {
+            color: #d4af37;
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .umumiy-chiqim-box .amount {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Fraunces', serif;
+        }
+        .umumiy-chiqim-box .amount .uzs { color: #d4af37; }
+        .umumiy-chiqim-box .amount .usd { color: #f5d998; }
+        .umumiy-chiqim-box .sub-info {
+            color: rgba(255,255,255,.5);
+            font-size: .7rem;
+            margin-top: 2px;
+        }
+        .umumiy-chiqim-box .sub-info .sotuv { color: #2ecc71; }
+        .umumiy-chiqim-box .sub-info .chiqim { color: #e74c3c; }
+        .umumiy-chiqim-box .right {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .umumiy-chiqim-box .right-item {
+            text-align: center;
+            padding: 4px 12px;
+            border-right: 1px solid rgba(255,255,255,.08);
+        }
+        .umumiy-chiqim-box .right-item:last-child {
+            border-right: none;
+        }
+        .umumiy-chiqim-box .right-item .label {
+            color: rgba(255,255,255,.5);
+            font-size: .6rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .umumiy-chiqim-box .right-item .value {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Fraunces', serif;
+        }
+        .umumiy-chiqim-box .right-item .value.danger { color: #e74c3c; }
+        .umumiy-chiqim-box .right-item .value.success { color: #2ecc71; }
+        .umumiy-chiqim-box .right-item .value.gold { color: #d4af37; }
+
+        /* ===== 2 KOLONKA - CHAPDA 2 TA, ONGDA 2 TA ===== */
+        .chiqim-tablari {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .chiqim-tablari::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+        .chiqim-tablari .tab-col {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            overflow: hidden;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-soft);
+        }
+        .chiqim-tablari .tab-col .tab-title {
+            font-size: .85rem;
+            font-weight: 700;
+            font-family: 'Fraunces', serif;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chiqim-tablari .tab-col .tab-title .badge-count {
+            font-size: .6rem;
+            background: var(--forest);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .chiqim-tablari .tab-col.hamma .tab-title { color: var(--forest); }
+        .chiqim-tablari .tab-col.mening .tab-title { color: var(--gold); }
+        
+        /* ===== HAR BIR KOLONKADA 2 TA KARTA ===== */
+        .chiqim-tablari .tab-col .tab-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .chiqim-tablari .tab-col .tab-item {
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            text-align: center;
+            border: 1px solid var(--line);
+            transition: .2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 70px;
+        }
+        .chiqim-tablari .tab-col .tab-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .chiqim-tablari .tab-col .tab-item .item-label {
+            font-size: .55rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .chiqim-tablari .tab-col .tab-item .item-value {
+            font-size: .95rem;
+            font-weight: 700;
+            font-family: 'Fraunces', serif;
+            margin-top: 2px;
+        }
+        .chiqim-tablari .tab-col .tab-item .item-value.uzs { color: var(--forest); }
+        .chiqim-tablari .tab-col .tab-item .item-value.usd { color: var(--gold); }
+        .chiqim-tablari .tab-col .tab-item .item-value.danger { color: var(--danger); }
+        .chiqim-tablari .tab-col .tab-item .item-value.success { color: var(--success); }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .chiqim-tablari {
+                grid-template-columns: 1fr;
+            }
+            .chiqim-tablari::before {
+                display: none;
+            }
+            .chiqim-tablari .tab-col .tab-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .chiqim-tablari .tab-col .tab-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+            margin-bottom: 20px; background: var(--card);
+            padding: 12px 16px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft); border: 1px solid var(--line);
+        }
+        .search-wrap { position: relative; flex: 1; min-width: 180px; }
+        .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+        .search-wrap input {
+            width: 100%; padding: 10px 14px 10px 36px;
+            border-radius: 30px; border: 1.5px solid var(--line);
+            background: var(--cream); color: var(--ink); font-size: .82rem; outline: none; transition: .25s;
+        }
+        .search-wrap input:focus { border-color: var(--gold); }
+        .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 6px 14px; border-radius: 30px; border: 1.5px solid var(--line);
+            background: var(--cream); color: var(--ink); font-size: .72rem; font-weight: 600; cursor: pointer; transition: .25s;
+        }
+        .filter-btn:hover { border-color: var(--gold); }
+        .filter-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+        /* JADVAL */
+        .chiqim-table { width: 100%; background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--line); overflow: hidden; }
+        .chiqim-table table { width: 100%; border-collapse: collapse; }
+        .chiqim-table th { background: var(--forest); color: #fff; padding: 12px 16px; text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; }
+        .chiqim-table td { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: .85rem; }
+        .chiqim-table tr:hover td { background: rgba(214,162,74,.04); }
+        .badge { padding: 2px 10px; border-radius: 12px; font-size: .65rem; font-weight: 600; }
+        .badge-qarz { background: #fde8e5; color: var(--danger); }
+        .badge-qaytarilgan { background: #e8f8ef; color: var(--success); }
+        .badge-chiqim { background: #e8f0fe; color: var(--info); }
+        .badge-men { background: #fff3cd; color: #856404; font-size: .6rem; margin-left: 4px; }
+
+        .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-sm {
+            padding: 4px 10px; border: none; border-radius: 6px; font-size: .7rem;
+            font-weight: 600; cursor: pointer; transition: .2s;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-sm.edit { background: rgba(52,152,219,.15); color: var(--info); }
+        .btn-sm.edit:hover { background: var(--info); color: #fff; }
+        .btn-sm.delete { background: rgba(192,57,43,.15); color: var(--danger); }
+        .btn-sm.delete:hover { background: var(--danger); color: #fff; }
+        .btn-sm.pay { background: rgba(39,174,96,.15); color: var(--success); }
+        .btn-sm.pay:hover { background: var(--success); color: #fff; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+        .empty-state i { font-size: 3rem; color: var(--gold); margin-bottom: 12px; display: block; opacity: .7; }
+
+        @media (max-width: 900px) {
+            .umumiy-chiqim-box { flex-direction: column; align-items: stretch; }
+            .umumiy-chiqim-box .right { justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .chiqim-table { overflow-x: auto; }
+            .umumiy-chiqim-box .amount { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url 'boshliqlar_royxati' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Boshliqlar</a>
+
+    <div class="header">
+        <div>
+            <h1><i class="fas fa-money-bill-wave"></i> Chiqimlar ro'yxati</h1>
+        </div>
+        <div class="header-right">
+            <span class="user-badge"><i class="fas fa-user"></i> {{ request.user.get_full_name|default:request.user.username }}</span>
+            <a href="{% url 'chiqim_qoshish' %}" class="btn-add"><i class="fas fa-plus"></i> Chiqim qo'shish</a>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div style="padding:12px 18px;border-radius:12px;margin-bottom:15px;background:{% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %};color:{% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- ===== OPSHI CHIQIM - TILLO VA QORA ===== -->
+    <div class="umumiy-chiqim-box">
+        <div class="left">
+            <div class="icon-box">
+                <i class="fas fa-coins"></i>
+            </div>
+            <div>
+                <div class="title"><i class="fas fa-arrow-up"></i> OPSHI CHIQIM</div>
+                <div class="amount">
+                    <span class="uzs">{{ umumiy_chiqim_uzs|floatformat:0 }} so'm</span>
+                    <span style="color:rgba(255,255,255,.3); font-size:1.2rem; margin:0 8px;">|</span>
+                    <span class="usd">${{ umumiy_chiqim_usd|floatformat:2 }}</span>
+                </div>
+                <div class="sub-info">
+                    <span class="sotuv">🟢 Sotuv: {{ jami_sotuv_uzs|floatformat:0 }} so'm</span>
+                    <span style="color:rgba(255,255,255,.2); margin:0 6px;">|</span>
+                    <span class="chiqim">🔴 Chiqim: {{ barchasi_uzs|floatformat:0 }} so'm</span>
+                    <span style="color:rgba(255,255,255,.2); margin:0 6px;">|</span>
+                    <span style="color:#f39c12;">🟡 Qarz: {{ umumiy_qarz_uzs|floatformat:0 }} so'm</span>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="right-item">
+                <div class="label">Jami qarz (UZS)</div>
+                <div class="value danger">{{ umumiy_qarz_uzs|floatformat:0 }}</div>
+            </div>
+            <div class="right-item">
+                <div class="label">Jami qarz (USD)</div>
+                <div class="value danger">${{ umumiy_qarz_usd|floatformat:2 }}</div>
+            </div>
+            <div class="right-item">
+                <div class="label">Chiqimlar soni</div>
+                <div class="value gold">{{ chiqimlar_soni }}</div>
+            </div>
+            <div class="right-item">
+                <div class="label">Qarzlar soni</div>
+                <div class="value danger">{{ qarzlar_soni }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 2 KOLONKA: CHAPDA 2 TA, ONGDA 2 TA ===== -->
+    <div class="chiqim-tablari">
+        <!-- CHAP TOMON - HAMMASI (2 TA) -->
+        <div class="tab-col hamma">
+            <div class="tab-title">
+                <i class="fas fa-users" style="color:var(--forest);"></i> Hammasi
+                <span class="badge-count">{{ chiqimlar_soni }}</span>
+            </div>
+            <div class="tab-content">
+                <div class="tab-item">
+                    <div class="item-label">Jami chiqim (UZS)</div>
+                    <div class="item-value uzs">{{ barchasi_uzs|floatformat:0 }} so'm</div>
+                </div>
+                <div class="tab-item">
+                    <div class="item-label">Jami chiqim (USD)</div>
+                    <div class="item-value usd">${{ barchasi_usd|floatformat:2 }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONG TOMON - MENING (2 TA) -->
+        <div class="tab-col mening">
+            <div class="tab-title">
+                <i class="fas fa-user" style="color:var(--gold);"></i> Mening
+                <span class="badge-count" style="background:var(--gold);">{{ men_chiqimlar_soni|default:0 }}</span>
+            </div>
+            <div class="tab-content">
+                <div class="tab-item">
+                    <div class="item-label">Mening chiqimim (UZS)</div>
+                    <div class="item-value uzs">{{ men_uzs|floatformat:0 }} so'm</div>
+                </div>
+                <div class="tab-item">
+                    <div class="item-label">Mening chiqimim (USD)</div>
+                    <div class="item-value usd">${{ men_usd|floatformat:2 }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="qidiruv" placeholder="Qidirish..." value="{{ qidiruv }}">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn {% if tur == 'sana' %}active{% endif %}" data-tur="sana">📅 Sana</button>
+            <button class="filter-btn {% if tur == 'ism' %}active{% endif %}" data-tur="ism">👤 Ism</button>
+            <button class="filter-btn {% if tur == 'pul' %}active{% endif %}" data-tur="pul">💰 Pul</button>
+            <button class="filter-btn {% if not tur %}active{% endif %}" data-tur="">📋 Barcha</button>
+        </div>
+    </div>
+
+    <!-- JADVAL -->
+    <div class="chiqim-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sana</th>
+                    <th>Kim tomonidan</th>
+                    <th>Kimga</th>
+                    <th>Nima uchun</th>
+                    <th>Summa</th>
+                    <th>Holati</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for chiqim in chiqimlar %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ chiqim.chiqim_sana|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        <strong>{{ chiqim.user.get_full_name|default:chiqim.user.username|default:"—" }}</strong>
+                        {% if chiqim.user == request.user %}
+                            <span class="badge badge-men">Men</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ chiqim.kimga }}</strong></td>
+                    <td>{{ chiqim.nima_uchun|truncatechars:30 }}</td>
+                    <td>
+                        {% if chiqim.valyuta == 'usd' %}
+                            <strong style="color:var(--gold)">${{ chiqim.summa|floatformat:2 }}</strong>
+                        {% else %}
+                            <strong>{{ chiqim.summa|floatformat:0 }} so'm</strong>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if chiqim.qarz %}
+                            {% if chiqim.qaytarilgan %}
+                                <span class="badge badge-qaytarilgan"><i class="fas fa-check"></i> Qaytarilgan</span>
+                            {% else %}
+                                <span class="badge badge-qarz"><i class="fas fa-exclamation-triangle"></i> Qarz</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="badge badge-chiqim"><i class="fas fa-check"></i> Chiqim</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="actions">
+                            {% if chiqim.user == request.user or request.user.is_staff %}
+                            <a href="{% url 'chiqim_tahrirlash' chiqim_id=chiqim.id %}" class="btn-sm edit">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            {% endif %}
+                            {% if chiqim.qarz and not chiqim.qaytarilgan %}
+                            <form method="POST" action="{% url 'chiqim_qaytarish' chiqim_id=chiqim.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-sm pay" onclick="return confirm('Qarz qaytarilganligini tasdiqlaysizmi?')">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                            {% if chiqim.user == request.user or request.user.is_staff %}
+                            <form method="POST" action="{% url 'chiqim_ochirish' chiqim_id=chiqim.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-sm delete" onclick="return confirm('Chiqimni o\'chirishni tasdiqlaysizmi?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <i class="fas fa-receipt"></i>
+                            <p>Hozircha chiqimlar mavjud emas</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const qidiruvInput = document.getElementById('qidiruv');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let currentTur = '{{ tur }}';
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            currentTur = this.dataset.tur;
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            applyFilters();
+        });
+    });
+
+    function applyFilters() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', qidiruvInput.value.trim());
+        url.searchParams.set('tur', currentTur);
+        url.searchParams.set('korinish', '{{ korinish }}');
+        window.location.href = url.toString();
+    }
+
+    qidiruvInput.addEventListener('keypress', e => { if (e.key === 'Enter') applyFilters(); });
+</script>
+</body>
+</html>

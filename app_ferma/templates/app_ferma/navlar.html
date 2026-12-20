@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzum navlari | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#eef3ec;padding:20px;}
+        body.night{background:#0f172a;color:#e5e7eb;}
+        .container{max-width:1000px;margin:0 auto;}
+
+        .header{background:#1e562e;padding:20px 24px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px;}
+        body.night .header{background:#166534;}
+        .header h1{color:#fff;font-size:1.4rem;display:flex;align-items:center;gap:10px;}
+        .header h1 i{color:#d4af37;}
+        .btn-group{display:flex;gap:12px;flex-wrap:wrap;}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:40px;text-decoration:none;font-weight:600;font-size:0.85rem;transition:0.2s;cursor:pointer;border:none;}
+        .btn-primary{background:#d4af37;color:#1e562e;}
+        .btn-primary:hover{background:#f5c542;transform:translateY(-2px);}
+        .btn-outline{background:transparent;border:1.5px solid #d4af37;color:#d4af37;}
+        .btn-outline:hover{background:#d4af37;color:#1e562e;}
+
+        .back-btn{display:inline-flex;align-items:center;gap:8px;background:#1e562e;color:#fff;padding:8px 18px;border-radius:40px;text-decoration:none;font-weight:600;font-size:0.8rem;margin-bottom:20px;}
+        .mode-btn{position:fixed;top:15px;right:15px;width:42px;height:42px;border-radius:50%;background:#d4af37;border:none;cursor:pointer;font-size:1rem;z-index:100;}
+
+        .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:25px;}
+        .stat-card{background:#fff;padding:15px;border-radius:20px;text-align:center;}
+        body.night .stat-card{background:#1e293b;}
+        .stat-num{font-size:1.6rem;font-weight:800;color:#1e562e;}
+        body.night .stat-num{color:#22c55e;}
+        .stat-label{font-size:0.75rem;color:#6a7e66;margin-top:5px;}
+
+        .table-wrap{background:#fff;border-radius:24px;overflow-x:auto;}
+        body.night .table-wrap{background:#1e293b;}
+        table{width:100%;border-collapse:collapse;}
+        th{background:#1e562e;color:#fff;padding:14px 12px;font-size:0.8rem;font-weight:600;text-align:left;}
+        body.night th{background:#166534;}
+        td{padding:12px;border-bottom:1px solid #eef3e8;font-size:0.8rem;vertical-align:middle;}
+        body.night td{border-color:#1f2a3a;color:#e5e7eb;}
+        tr:hover{background:#fafef5;}
+        body.night tr:hover{background:#1a2535;}
+
+        .actions{display:flex;gap:8px;}
+        .edit-btn{background:#d4af37;color:#1e562e;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;font-size:0.7rem;display:inline-flex;align-items:center;gap:4px;}
+        .del-btn{background:#dc3545;color:#fff;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;font-size:0.7rem;display:inline-flex;align-items:center;gap:4px;}
+
+        /* MODAL */
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;}
+        .modal-content{background:#fff;border-radius:24px;padding:25px;max-width:450px;width:90%;}
+        body.night .modal-content{background:#1e293b;}
+        .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #eef3e8;}
+        .modal-header h3{color:#1e562e;display:flex;align-items:center;gap:8px;}
+        body.night .modal-header h3{color:#22c55e;}
+        .close-modal{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#6a7e66;}
+        .form-group{margin-bottom:15px;}
+        .form-group label{display:block;font-weight:600;margin-bottom:6px;color:#1e562e;font-size:0.85rem;}
+        body.night .form-group label{color:#22c55e;}
+        .form-group input{width:100%;padding:10px 12px;border:2px solid #e2e8e0;border-radius:12px;font-size:0.85rem;outline:none;font-family:inherit;}
+        body.night .form-group input{background:#0f172a;border-color:#334155;color:#fff;}
+        .form-group input:focus{border-color:#d4af37;}
+        .modal-buttons{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;}
+        .modal-btn{padding:8px 20px;border-radius:30px;border:none;cursor:pointer;font-weight:600;font-family:inherit;}
+        .btn-save{background:#1e562e;color:#fff;}
+        .btn-save:hover{background:#d4af37;color:#1e562e;}
+        .btn-cancel-modal{background:#e0e0e0;color:#5a6e56;}
+        body.night .btn-cancel-modal{background:#334155;color:#e5e7eb;}
+
+        .badge{background:#ecf9ec;color:#1e562e;padding:4px 10px;border-radius:20px;font-size:0.7rem;display:inline-block;}
+        body.night .badge{background:#166534;color:#fff;}
+    </style>
+</head>
+<body>
+    <button class="mode-btn" id="modeBtn"><i class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="{% url 'omborxona_holati' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Omborxona</a>
+
+        <div class="header">
+            <h1><i class="fas fa-leaf"></i> Uzum navlari</h1>
+            <div class="btn-group">
+                <a href="{% url 'index' %}" class="btn btn-outline"><i class="fas fa-home"></i> Bosh sahifa</a>
+                {% if user.is_authenticated and user.is_staff %}
+                <button class="btn btn-primary" id="addNavBtn"><i class="fas fa-plus"></i> Yangi nav</button>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num">{{ navlar|length }}</div>
+                <div class="stat-label">Jami navlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">{{ navlar|length }}</div>
+                <div class="stat-label">Faol navlar</div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nav nomi</th>
+                        <th>Mavsumi</th>
+                        <th>Tavsif</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for nav in navlar %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>🍇 {{ nav.nomi }}</strong></td>
+                        <td>
+                            {% if nav.mavsum %}
+                     ghghb nj gghhhhjhuhbkk nn uyjunhjjnnhjbhjnftygghhv   loiuj ji ukiio-           <span class="badge">{{ nav.mavsum }}</span>
+                            {% else %}
+                                <span style="color:#aaa;">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ nav.tavsif|default:"—" }}</td>
+                        <td class="actions">
+                            {% if user.is_authenticated and user.is_staff %}
+                            <button class="edit-btn" onclick="editNav({{ nav.id }}, '{{ nav.nomi }}', '{{ nav.mavsum }}', '{{ nav.tavsif|default:'' }}')">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </button>
+                            <button class="del-btn" onclick="deleteNav({{ nav.id }}, '{{ nav.nomi }}')">
+                                <i class="fas fa-trash"></i> O'chirish
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" style="text-align:center;padding:40px;">Hech qanday uzum navi mavjud emas</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- QO'SHISH MODAL -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Yangi uzum navi</h3>
+                <button class="close-modal" onclick="closeAddModal()">&times;</button>
+            </div>
+            <form id="addForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Nav nomi</label>
+                    <input type="text" id="addNomi" placeholder="Masalan: Husayni" required>
+                </div>
+                <div class="form-group">
+                    <label>Mavsumi</label>
+                    <input type="text" id="addMavsum" placeholder="Masalan: Yozgi">
+                </div>
+                <div class="form-group">
+                    <label>Tavsif (ixtiyoriy)</label>
+                    <input type="text" id="addTavsif" placeholder="Qisqacha tavsif">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn btn-cancel-modal" onclick="closeAddModal()">Bekor</button>
+                    <button type="submit" class="modal-btn btn-save">Qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TAHRIRLASH MODAL -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Nav tahrirlash</h3>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editForm">
+                {% csrf_token %}
+                <input type="hidden" id="editNavId">
+                <div class="form-group">
+                    <label>Nav nomi</label>
+                    <input type="text" id="editNomi" required>
+                </div>
+                <div class="form-group">
+                    <label>Mavsumi</label>
+                    <input type="text" id="editMavsum">
+                </div>
+                <div class="form-group">
+                    <label>Tavsif (ixtiyoriy)</label>
+                    <input type="text" id="editTavsif">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn btn-cancel-modal" onclick="closeEditModal()">Bekor</button>
+                    <button type="submit" class="modal-btn btn-save">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- O'CHIRISH MODAL -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Navni o'chirish</h3>
+                <button class="close-modal" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <p id="deleteMsg" style="margin:20px 0;"></p>
+            <div class="modal-buttons">
+                <button type="button" class="modal-btn btn-cancel-modal" onclick="closeDeleteModal()">Bekor</button>
+                <button type="button" class="modal-btn btn-save" id="confirmDeleteBtn" style="background:#dc3545;">O'chirish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DARK MODE
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+        const saved = localStorage.getItem('theme');
+        if(saved === 'night') { body.classList.add('night'); modeBtn.innerHTML = '<i class="fas fa-sun"></i>'; }
+        modeBtn.onclick = () => {
+            body.classList.toggle('night');
+            const isNight = body.classList.contains('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // QO'SHISH
+        const addNavBtn = document.getElementById('addNavBtn');
+        if(addNavBtn) addNavBtn.addEventListener('click', () => document.getElementById('addModal').style.display = 'flex');
+        function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetch('/api/uzum_navi/add/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+                body: JSON.stringify({
+                    nomi: document.getElementById('addNomi').value,
+                    mavsum: document.getElementById('addMavsum').value,
+                    tavsif: document.getElementById('addTavsif').value,
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if(data.success) { alert(data.message); location.reload(); }
+                else { alert("Xatolik: " + data.error); }
+            })
+            .catch(e => alert("Xatolik: " + e));
+        });
+
+        // TAHRIRLASH
+        window.editNav = function(id, nomi, mavsum, tavsif) {
+            document.getElementById('editNavId').value = id;
+            document.getElementById('editNomi').value = nomi;
+            document.getElementById('editMavsum').value = mavsum;
+            document.getElementById('editTavsif').value = tavsif;
+            document.getElementById('editModal').style.display = 'flex';
+        }
+        function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editNavId').value;
+            fetch(`/api/uzum_navi/${id}/edit/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+                body: JSON.stringify({
+                    nomi: document.getElementById('editNomi').value,
+                    mavsum: document.getElementById('editMavsum').value,
+                    tavsif: document.getElementById('editTavsif').value,
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if(data.success) { alert(data.message); location.reload(); }
+                else { alert("Xatolik: " + data.error); }
+            })
+            .catch(e => alert("Xatolik: " + e));
+        });
+
+        // O'CHIRISH
+        let deleteId = null;
+        window.deleteNav = function(id, nomi) {
+            deleteId = id;
+            document.getElementById('deleteMsg').innerHTML = `Haqiqatan ham <strong>${nomi}</strong> navini o'chirmoqchimisiz?`;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        function closeDeleteModal() { document.getElementById('deleteModal').style.display = 'none'; }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+            fetch(`/api/uzum_navi/${deleteId}/delete/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+                body: JSON.stringify({})
+            })
+            .then(r => r.json())
+            .then(data => {
+                if(data.success) { alert(data.message); location.reload(); }
+                else { alert("Xatolik: " + data.error); }
+            })
+            .catch(e => alert("Xatolik: " + e));
+        });
+
+        // Modal tashqarisiga bosganda yopish
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

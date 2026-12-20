@@ -1,0 +1,1602 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>{{ title|default:"Uzum qabul qilish" }} | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            min-height: 100vh;
+            padding: 12px;
+            padding-bottom: 80px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.night {
+            background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1e562e;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        body.night .back-btn {
+            background: #166534;
+        }
+        .back-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateX(-3px);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-toggle {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 1000;
+        }
+        .mode-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+        }
+        .mode-btn:hover { transform: scale(1.05); }
+        .mode-btn:active { transform: scale(0.92); }
+
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        body.night .form-card {
+            background: #0f172a;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            padding: 18px 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        body.night .form-header {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+        .form-header::before {
+            content: '📦';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 50px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+        .form-header h1 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .form-header h1 i {
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+        .form-header p {
+            color: rgba(255,255,255,0.8);
+            margin-top: 4px;
+            font-size: 0.7rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-body {
+            padding: 16px 14px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #1e562e;
+            font-size: 0.75rem;
+        }
+        body.night .form-group label {
+            color: #86efac;
+        }
+        .form-group label i {
+            margin-right: 6px;
+            color: #d4af37;
+            width: 16px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #e2e8e0;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            outline: none;
+            background: white;
+            transition: all 0.3s;
+            min-height: 38px;
+        }
+        body.night .form-group input,
+        body.night .form-group select,
+        body.night .form-group textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e5e7eb;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        .form-group textarea {
+            min-height: 50px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .help-text {
+            font-size: 0.6rem;
+            color: #8faa8f;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        body.night .help-text {
+            color: #94a3b8;
+        }
+        .help-text i {
+            color: #d4af37;
+            font-size: 0.55rem;
+        }
+
+        .stats-box {
+            background: #f9fbf8;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+            border: 1px solid #eef3e8;
+        }
+        body.night .stats-box {
+            background: #0a0f1a;
+            border-color: #1f2a3a;
+        }
+        .stat-item .num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #1e562e;
+        }
+        body.night .stat-item .num {
+            color: #22c55e;
+        }
+        .stat-item .lab {
+            font-size: 0.55rem;
+            color: #6a7e66;
+            margin-top: 2px;
+        }
+        body.night .stat-item .lab {
+            color: #94a3b8;
+        }
+
+        .info-note {
+            background: #fff8e7;
+            border-left: 4px solid #d4af37;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 0.7rem;
+            color: #b87c2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        body.night .info-note {
+            background: #1e2a3a;
+            border-left-color: #22c55e;
+            color: #22c55e;
+        }
+        .info-note i {
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* ============ QADOQ TURI ============ */
+        .qadoq-group {
+            background: #f8faf5;
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 2px solid #d4af37;
+            margin-bottom: 16px;
+        }
+        body.night .qadoq-group {
+            background: #0a0f1a;
+            border-color: #d4af37;
+        }
+        .qadoq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .qadoq-header label {
+            font-weight: 700;
+            color: #1e562e;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 !important;
+        }
+        body.night .qadoq-header label {
+            color: #86efac;
+        }
+        .qadoq-header label i {
+            color: #d4af37;
+        }
+        .qadoq-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .qadoq-btn {
+            padding: 4px 12px;
+            border: 2px solid #e2e8e0;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s;
+            background: white;
+            color: #5a6e56;
+            min-height: 30px;
+        }
+        body.night .qadoq-btn {
+            background: #0f172a;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+        .qadoq-btn:hover {
+            border-color: #d4af37;
+        }
+        .qadoq-btn.active {
+            border-color: #1e562e;
+            background: #ecf9ec;
+            color: #1e562e;
+        }
+        body.night .qadoq-btn.active {
+            border-color: #22c55e;
+            background: #166534;
+            color: #fff;
+        }
+        .qadoq-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        /* ============ BOSHLIQ ============ */
+        .boshliq-container {
+            background: #f8faf5;
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 2px solid #8b5cf6;
+            margin-bottom: 16px;
+        }
+        body.night .boshliq-container {
+            background: #0a0f1a;
+            border-color: #8b5cf6;
+        }
+        .boshliq-container.has-selected {
+            border-color: #22c55e;
+        }
+        .boshliq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .boshliq-header label {
+            font-weight: 700;
+            color: #1e562e;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 !important;
+        }
+        body.night .boshliq-header label {
+            color: #86efac;
+        }
+        .boshliq-header label i {
+            color: #8b5cf6;
+        }
+        .boshliq-badge {
+            display: inline-block;
+            background: #8b5cf6;
+            color: white;
+            padding: 1px 10px;
+            border-radius: 12px;
+            font-size: 0.55rem;
+            font-weight: 600;
+        }
+        .boshliq-saved-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-size: 0.5rem;
+            font-weight: 600;
+            margin-left: 4px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .boshliq-actions {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .btn-small {
+            padding: 4px 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            transition: all 0.3s;
+            min-height: 26px;
+        }
+        .btn-small:active {
+            transform: scale(0.95);
+        }
+        .btn-add-boshliq {
+            background: #8b5cf6;
+            color: white;
+        }
+        .btn-add-boshliq:hover {
+            background: #7c3aed;
+        }
+        .btn-edit-boshliq {
+            background: #2196F3;
+            color: white;
+        }
+        .btn-edit-boshliq:hover {
+            background: #1976D2;
+        }
+        .btn-delete-boshliq {
+            background: #f44336;
+            color: white;
+        }
+        .btn-delete-boshliq:hover {
+            background: #d32f2f;
+        }
+        .boshliq-select-wrapper select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #e2e8e0;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            background: white;
+            cursor: pointer;
+            min-height: 36px;
+        }
+        body.night .boshliq-select-wrapper select {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e5e7eb;
+        }
+        .boshliq-info {
+            font-size: 0.65rem;
+            color: #6a7e66;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        body.night .boshliq-info {
+            color: #94a3b8;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #eef3e8;
+        }
+        body.night .form-actions {
+            border-color: #334155;
+        }
+        .btn-submit {
+            background: #1e562e;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            min-height: 44px;
+            width: 100%;
+        }
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+        .btn-submit:hover {
+            background: #d4af37;
+            color: #1e562e;
+        }
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #5a6e56;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            min-height: 44px;
+            width: 100%;
+            cursor: pointer;
+        }
+        body.night .btn-cancel {
+            background: #334155;
+            color: #e5e7eb;
+        }
+
+        /* ===== ALERT ===== */
+        .alert {
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        body.night .alert-success {
+            background: #1a2a1a;
+            color: #4ade80;
+        }
+        body.night .alert-error {
+            background: #2a1a1a;
+            color: #f87171;
+        }
+
+        /* ===== TOAST ===== */
+        .toast-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, #1e562e, #2a7a3a);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast-message.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            padding: 16px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 18px 24px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+        body.night .modal {
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+        @keyframes modalSlideIn {
+            from { transform: translateY(-30px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef3e8;
+        }
+        body.night .modal-header {
+            border-bottom-color: #1f2a3a;
+        }
+        .modal-header h2 {
+            font-size: 1rem;
+            color: #1e562e;
+        }
+        body.night .modal-header h2 {
+            color: #86efac;
+        }
+        .modal-header h2 i {
+            color: #8b5cf6;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6a7e66;
+            padding: 0 4px;
+        }
+        body.night .modal-close {
+            color: #e5e7eb;
+        }
+        .modal .form-group {
+            margin-bottom: 10px;
+        }
+        .modal .form-group label {
+            font-size: 0.7rem;
+        }
+        .modal .form-group input,
+        .modal .form-group textarea {
+            min-height: 34px;
+            font-size: 0.75rem;
+            padding: 6px 10px;
+        }
+        .modal .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #eef3e8;
+        }
+        body.night .modal .form-actions {
+            border-top-color: #1f2a3a;
+        }
+        .btn-modal-save {
+            background: #8b5cf6;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            min-height: 38px;
+            width: 100%;
+        }
+        .btn-modal-save:active {
+            transform: scale(0.97);
+        }
+        .btn-modal-cancel {
+            background: #e0e0e0;
+            color: #5a6e56;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            min-height: 38px;
+            width: 100%;
+        }
+        body.night .btn-modal-cancel {
+            background: #334155;
+            color: #e5e7eb;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE - MOBIL ===== */
+        /* ============================================================ */
+        @media (max-width: 600px) {
+            body { padding: 10px; padding-bottom: 70px; }
+
+            .form-card { border-radius: 18px; }
+            .form-header { padding: 14px 16px; }
+            .form-header h1 { font-size: 0.95rem; }
+            .form-header h1 i { font-size: 1rem; }
+            .form-header::before { font-size: 35px; }
+            .form-header p { font-size: 0.6rem; }
+
+            .form-body { padding: 12px 10px 16px; }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .form-group { margin-bottom: 10px; }
+            .form-group label { font-size: 0.7rem; }
+            .form-group label i { font-size: 0.7rem; width: 14px; }
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+                min-height: 34px;
+                border-radius: 8px;
+            }
+            .form-group textarea { min-height: 40px; }
+
+            .stats-box {
+                padding: 10px 10px;
+                border-radius: 12px;
+                gap: 6px;
+            }
+            .stat-item .num { font-size: 0.95rem; }
+            .stat-item .lab { font-size: 0.5rem; }
+
+            .info-note {
+                padding: 8px 12px;
+                font-size: 0.65rem;
+            }
+            .info-note i { font-size: 0.8rem; }
+
+            .qadoq-group {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+            .qadoq-header { flex-direction: column; align-items: stretch; gap: 4px; }
+            .qadoq-header label { font-size: 0.7rem; }
+            .qadoq-buttons { justify-content: center; }
+            .qadoq-btn { 
+                font-size: 0.55rem; 
+                padding: 3px 10px;
+                min-height: 26px;
+            }
+            .qadoq-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-top: 6px;
+            }
+
+            .boshliq-container {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+            .boshliq-header { flex-direction: column; align-items: stretch; gap: 4px; }
+            .boshliq-header label { font-size: 0.7rem; }
+            .boshliq-actions { justify-content: center; }
+            .btn-small {
+                font-size: 0.55rem;
+                padding: 3px 8px;
+                min-height: 24px;
+            }
+            .boshliq-select-wrapper select {
+                padding: 6px 10px;
+                font-size: 0.7rem;
+                min-height: 32px;
+            }
+            .boshliq-info { font-size: 0.6rem; }
+
+            .btn-submit, .btn-cancel {
+                padding: 8px 16px;
+                font-size: 0.75rem;
+                min-height: 38px;
+            }
+
+            .modal { padding: 16px 14px 20px; }
+            .modal-header h2 { font-size: 0.85rem; }
+            .modal .form-group input,
+            .modal .form-group textarea {
+                min-height: 30px;
+                font-size: 0.7rem;
+                padding: 5px 8px;
+            }
+            .btn-modal-save, .btn-modal-cancel {
+                padding: 6px 14px;
+                font-size: 0.7rem;
+                min-height: 34px;
+            }
+
+            .toast-message {
+                font-size: 0.7rem;
+                padding: 10px 18px;
+                border-radius: 40px;
+            }
+
+            .mode-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+            }
+            .mode-toggle {
+                bottom: 12px;
+                right: 12px;
+            }
+
+            .back-btn {
+                font-size: 0.6rem;
+                padding: 4px 10px;
+                margin-bottom: 10px;
+            }
+
+            .alert {
+                font-size: 0.65rem;
+                padding: 8px 12px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body { padding: 8px; padding-bottom: 60px; }
+
+            .form-header h1 { font-size: 0.8rem; }
+            .form-body { padding: 10px 8px 14px; }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                min-height: 30px;
+                font-size: 0.7rem;
+                padding: 5px 8px;
+                border-radius: 6px;
+            }
+
+            .stats-box { 
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+            .stat-item { 
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 2px 0;
+            }
+            .stat-item .num { font-size: 0.85rem; }
+            .stat-item .lab { font-size: 0.5rem; margin-top: 0; }
+
+            .qadoq-buttons { flex-direction: column; align-items: stretch; }
+            .qadoq-btn { justify-content: center; }
+
+            .boshliq-actions { flex-direction: column; align-items: stretch; }
+            .btn-small { justify-content: center; }
+
+            .mode-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+            .mode-toggle {
+                bottom: 8px;
+                right: 8px;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, input, select, .qadoq-btn, .btn-small {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f0f4ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        body.night ::-webkit-scrollbar-track { background: #1e293b; }
+        body.night ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body>
+    <!-- ===== MODE TOGGLE ===== -->
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeBtn" aria-label="Tun rejimi">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+    
+    <div class="container">
+        <!-- ===== BACK BUTTON ===== -->
+        <a href="{% url 'omborxona_holati' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Orqaga
+        </a>
+        
+        <!-- ===== FORM CARD ===== -->
+        <div class="form-card">
+            <div class="form-header">
+                <h1>
+                    <i class="fas fa-boxes"></i>
+                    {{ title|default:"Yangi uzum qabul" }}
+                </h1>
+                <p><i class="fas fa-warehouse"></i> Omborxonaga uzum qo'shish</p>
+            </div>
+            
+            <div class="form-body">
+                <!-- ===== MESSAGES ===== -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <!-- ===== STATS ===== -->
+
+                
+                <!-- ===== INFO NOTE ===== -->
+                <div class="info-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>Eslatma:</strong> Uzum qabul qilgandan so'ng, bog'bonning reyting balli avtomatik yangilanadi!</span>
+                </div>
+                
+                <!-- ===== FORM ===== -->
+                <form method="POST" id="qabulForm">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Bog'bon</label>
+                            {{ form.bogbon }}
+                            {% if form.bogbon.errors %}
+                                <div class="error-message">{{ form.bogbon.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-grapes"></i> Uzum navi</label>
+                            {{ form.uzum_navi }}
+                            {% if form.uzum_navi.errors %}
+                                <div class="error-message">{{ form.uzum_navi.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-door-open"></i> Omborxona xonasi</label>
+                            {{ form.ombor_xona }}
+                            <div class="help-text">
+                                <i class="fas fa-thermometer-half"></i> Qaysi xonaga saqlanadi
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-weight-hanging"></i> Miqdori (kg)</label>
+                            {{ form.miqdor_kg }}
+                            <div class="help-text">
+                                <i class="fas fa-calculator"></i> Masalan: 25.5 (25.5 kg)
+                            </div>
+                            {% if form.miqdor_kg.errors %}
+                                <div class="error-message">{{ form.miqdor_kg.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- ===== QADOQ TURI ===== -->
+                    <div class="qadoq-group">
+                        <div class="qadoq-header">
+                            <label>
+                                <i class="fas fa-box"></i> 
+                                Qadoq turi
+                            </label>
+                            <div class="qadoq-buttons">
+                                <button type="button" class="qadoq-btn active" id="yashikBtn" onclick="selectQadoq('yashik')">
+                                    <i class="fas fa-box"></i> 📦 Yashik
+                                </button>
+                                <button type="button" class="qadoq-btn" id="karzinkaBtn" onclick="selectQadoq('karzinka')">
+                                    <i class="fas fa-basket-shopping"></i> 🧺 Karzinka
+                                </button>
+                            </div>
+                        </div>
+                        <div class="qadoq-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label style="font-size:0.7rem;"><i class="fas fa-hashtag"></i> Qadoq soni</label>
+                                {{ form.qadoq_soni }}
+                                <div class="help-text">Nechta yashik/karzinka?</div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label style="font-size:0.7rem;"><i class="fas fa-weight-hanging"></i> Bir qadoq og'irligi (kg)</label>
+                                <input type="number" id="birQadoqOgirlik" step="0.01" min="0.01" placeholder="Masalan: 5.5">
+                                <div class="help-text"><i class="fas fa-calculator"></i> Har bir yashik/karzinkadagi uzum og'irligi</div>
+                            </div>
+                        </div>
+                        <div class="help-text" style="margin-top:8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <i class="fas fa-info-circle" style="color:#d4af37;"></i>
+                            <span><strong>Jami:</strong> <span id="jamiKg">0.00</span> kg</span>
+                            <button type="button" class="btn-small" style="background:#d4af37;color:#1e562e;padding:3px 10px;font-size:0.6rem;" onclick="hisoblaJami()">
+                                <i class="fas fa-calculator"></i> Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- ===== BOSHLIQ TANLASH ===== -->
+                    <div class="boshliq-container" id="boshliqContainer">
+                        <div class="boshliq-header">
+                            <label>
+                                <i class="fas fa-user-tie"></i> 
+                                Boshliq <span class="boshliq-badge">Kimning uzumi?</span>
+                                <span class="boshliq-saved-badge" id="savedBadge" style="display:none;">
+                                    <i class="fas fa-check-circle"></i> Saqlangan
+                                </span>
+                            </label>
+                            <div class="boshliq-actions">
+                                <button type="button" class="btn-small btn-add-boshliq" onclick="openAddBoshliqModal()">
+                                    <i class="fas fa-plus"></i> Yangi
+                                </button>
+                                <button type="button" class="btn-small btn-edit-boshliq" onclick="editSelectedBoshliq()" id="editBoshliqBtn" style="display:none;">
+                                    <i class="fas fa-edit"></i> Tahrirlash
+                                </button>
+                                <button type="button" class="btn-small btn-delete-boshliq" onclick="deleteSelectedBoshliq()" id="deleteBoshliqBtn" style="display:none;">
+                                    <i class="fas fa-trash"></i> O'chirish
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="boshliq-select-wrapper">
+                            <select name="boshliq" id="boshliqSelect">
+                                <option value="">--- Boshliqni tanlang ---</option>
+                                {% for boshliq in boshliqlar %}
+                                    <option value="{{ boshliq.id }}" 
+                                            data-ism="{{ boshliq.ism }}" 
+                                            data-familiya="{{ boshliq.familiya|default:'' }}"
+                                            data-telefon="{{ boshliq.telefon|default:'' }}">
+                                        {{ boshliq.ism }} {{ boshliq.familiya|default:'' }}
+                                        {% if boshliq.telefon %} ({{ boshliq.telefon }}){% endif %}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="boshliq-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="selectedBoshliqInfo">Boshliq tanlanmagan</span>
+                        </div>
+                    </div>
+                    
+                    <!-- ===== SIFAT ===== -->
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Sifat darajasi</label>
+                        {{ form.sifat }}
+                        <div class="help-text">
+                            <i class="fas fa-star" style="color:#f5b042;"></i>
+                            1-5 yulduz (5 - eng yaxshi)
+                        </div>
+                        {% if form.sifat.errors %}
+                            <div class="error-message">{{ form.sifat.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- ===== ESLATMA ===== -->
+                    <div class="form-group">
+                        <label><i class="fas fa-sticky-note"></i> Qo'shimcha eslatma</label>
+                        {{ form.eslatma }}
+                        <div class="help-text">
+                            <i class="fas fa-pen"></i> Masalan: qaysi maydondan olingan, qanday sifat va h.k.
+                        </div>
+                    </div>
+                    
+                    <!-- ===== FORM ACTIONS ===== -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="saveBtn">
+                            <i class="fas fa-save"></i> Saqlash
+                        </button>
+                        <a href="{% url 'reyting_royxati' %}" class="btn-cancel">
+                            <i class="fas fa-times"></i> Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ================= MODAL: BOSHLIQ ================= -->
+    <div class="modal-overlay" id="boshliqModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-user-tie"></i> Yangi boshliq</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="boshliqForm">
+                <input type="hidden" id="editBoshliqId" value="">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ismi <span style="color:#dc3545;">*</span></label>
+                    <input type="text" id="boshliqIsm" placeholder="Boshliqning ismi" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Familiyasi</label>
+                    <input type="text" id="boshliqFamiliya" placeholder="Boshliqning familiyasi">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Telefon</label>
+                    <input type="text" id="boshliqTelefon" placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> Izoh</label>
+                    <textarea id="boshliqIzoh" rows="2" placeholder="Qo'shimcha ma'lumot"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-modal-cancel" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Bekor
+                    </button>
+                    <button type="submit" class="btn-modal-save" id="boshliqSaveBtn">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- ===== TOAST ===== -->
+    <div id="toastMsg" class="toast-message">
+        <i class="fas fa-check-circle"></i>
+        <span>Muvaffaqiyatli saqlandi!</span>
+    </div>
+
+    <script>
+        // ==================================================
+        // 1. DARK MODE
+        // ==================================================
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if(savedTheme === 'night') {
+            body.classList.add('night');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.onclick = () => {
+            body.classList.toggle('night');
+            const isNight = body.classList.contains('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        
+        // ==================================================
+        // 2. TOAST
+        // ==================================================
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMsg');
+            if(isError) {
+                toast.style.background = "linear-gradient(135deg, #dc3545, #b91c1c)";
+                toast.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>' + message + '</span>';
+            } else {
+                toast.style.background = "linear-gradient(135deg, #1e562e, #2a7a3a)";
+                toast.innerHTML = '<i class="fas fa-check-circle"></i><span>' + message + '</span>';
+            }
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================================================
+        // 3. CSRF TOKEN
+        // ==================================================
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // ==================================================
+        // 4. BOSHLIQ LOCALSTORAGE
+        // ==================================================
+        const BOSHLIQ_KEY = 'tanlangan_boshliq_id';
+        
+        function saveBoshliqToStorage(id) {
+            if (id) {
+                localStorage.setItem(BOSHLIQ_KEY, id);
+                document.getElementById('savedBadge').style.display = 'inline-block';
+                document.getElementById('boshliqContainer').classList.add('has-selected');
+            } else {
+                localStorage.removeItem(BOSHLIQ_KEY);
+                document.getElementById('savedBadge').style.display = 'none';
+                document.getElementById('boshliqContainer').classList.remove('has-selected');
+            }
+        }
+        
+        function getSavedBoshliqId() {
+            return localStorage.getItem(BOSHLIQ_KEY);
+        }
+
+        // ==================================================
+        // 5. BOSHLIQ SELECT
+        // ==================================================
+        const boshliqSelect = document.getElementById('boshliqSelect');
+        const selectedInfo = document.getElementById('selectedBoshliqInfo');
+        const editBtn = document.getElementById('editBoshliqBtn');
+        const deleteBtn = document.getElementById('deleteBoshliqBtn');
+
+        function updateBoshliqInfo() {
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            if (boshliqSelect.value) {
+                const ism = selected.dataset.ism || '';
+                const familiya = selected.dataset.familiya || '';
+                const telefon = selected.dataset.telefon || '';
+                let info = `✅ Tanlangan: ${ism} ${familiya}`;
+                if (telefon) info += ` (${telefon})`;
+                selectedInfo.textContent = info;
+                editBtn.style.display = 'inline-flex';
+                deleteBtn.style.display = 'inline-flex';
+                saveBoshliqToStorage(boshliqSelect.value);
+            } else {
+                selectedInfo.textContent = 'Boshliq tanlanmagan';
+                editBtn.style.display = 'none';
+                deleteBtn.style.display = 'none';
+                saveBoshliqToStorage(null);
+            }
+        }
+
+        boshliqSelect.addEventListener('change', updateBoshliqInfo);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedId = getSavedBoshliqId();
+            if (savedId) {
+                const option = boshliqSelect.querySelector(`option[value="${savedId}"]`);
+                if (option) {
+                    boshliqSelect.value = savedId;
+                    updateBoshliqInfo();
+                    document.getElementById('savedBadge').style.display = 'inline-block';
+                    document.getElementById('boshliqContainer').classList.add('has-selected');
+                } else {
+                    saveBoshliqToStorage(null);
+                }
+            }
+        });
+
+        // ==================================================
+        // 6. MODAL
+        // ==================================================
+        function openModal() {
+            document.getElementById('boshliqModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('boshliqModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.getElementById('boshliqForm').reset();
+            document.getElementById('editBoshliqId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-tie"></i> Yangi boshliq';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Saqlash';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('boshliqModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ==================================================
+        // 7. YANGI BOSHLIQ
+        // ==================================================
+        function openAddBoshliqModal() {
+            document.getElementById('editBoshliqId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-tie"></i> Yangi boshliq';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Saqlash';
+            document.getElementById('boshliqForm').reset();
+            openModal();
+        }
+
+        // ==================================================
+        // 8. BOSHLIQNI TAHRIRLASH
+        // ==================================================
+        function editSelectedBoshliq() {
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            if (!boshliqSelect.value) {
+                showToast('❌ Iltimos, avval boshliqni tanlang!', true);
+                return;
+            }
+            
+            const id = boshliqSelect.value;
+            const ism = selected.dataset.ism || '';
+            const familiya = selected.dataset.familiya || '';
+            const telefon = selected.dataset.telefon || '';
+            
+            document.getElementById('editBoshliqId').value = id;
+            document.getElementById('boshliqIsm').value = ism;
+            document.getElementById('boshliqFamiliya').value = familiya;
+            document.getElementById('boshliqTelefon').value = telefon;
+            document.getElementById('boshliqIzoh').value = '';
+            
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Boshliqni tahrirlash';
+            document.getElementById('boshliqSaveBtn').innerHTML = '<i class="fas fa-save"></i> Yangilash';
+            openModal();
+        }
+
+        // ==================================================
+        // 9. BOSHLIQNI O'CHIRISH
+        // ==================================================
+        function deleteSelectedBoshliq() {
+            const id = boshliqSelect.value;
+            if (!id) {
+                showToast('❌ Iltimos, avval boshliqni tanlang!', true);
+                return;
+            }
+            
+            const selected = boshliqSelect.options[boshliqSelect.selectedIndex];
+            const name = selected.text.trim();
+            
+            if (!confirm(`"${name}" boshliqni o'chirishga ishonchingiz komilmi?`)) return;
+            
+            fetch(`/api/boshliq/${id}/delete/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(`✅ ${data.message || 'Boshliq o\'chirildi!'}`, false);
+                    boshliqSelect.remove(boshliqSelect.selectedIndex);
+                    boshliqSelect.value = '';
+                    saveBoshliqToStorage(null);
+                    updateBoshliqInfo();
+                } else {
+                    showToast('❌ ' + (data.error || 'Xatolik yuz berdi!'), true);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('❌ Server bilan bog\'lanishda xatolik!', true);
+            });
+        }
+
+        // ==================================================
+        // 10. BOSHLIQ FORM - SUBMIT
+        // ==================================================
+        document.getElementById('boshliqForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('editBoshliqId').value;
+            const ism = document.getElementById('boshliqIsm').value.trim();
+            const familiya = document.getElementById('boshliqFamiliya').value.trim();
+            const telefon = document.getElementById('boshliqTelefon').value.trim();
+            const izoh = document.getElementById('boshliqIzoh').value.trim();
+            
+            if (!ism) {
+                showToast('❌ Iltimos, boshliq ismini kiriting!', true);
+                return;
+            }
+            
+            const saveBtn = document.getElementById('boshliqSaveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saqlanmoqda...';
+            
+            const url = id ? `/api/boshliq/${id}/edit/` : '/api/boshliq/add/';
+            const method = id ? 'PUT' : 'POST';
+            
+            fetch(url, {
+                method: method,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ ism, familiya, telefon, izoh })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(`✅ ${data.message}`, false);
+                    
+                    if (id) {
+                        const option = boshliqSelect.querySelector(`option[value="${id}"]`);
+                        if (option) {
+                            const fullName = `${data.ism} ${data.familiya || ''}`.trim();
+                            option.textContent = fullName + (data.telefon ? ` (${data.telefon})` : '');
+                            option.dataset.ism = data.ism;
+                            option.dataset.familiya = data.familiya || '';
+                            option.dataset.telefon = data.telefon || '';
+                            option.value = data.id;
+                            boshliqSelect.value = data.id;
+                            saveBoshliqToStorage(data.id);
+                            updateBoshliqInfo();
+                        }
+                    } else {
+                        const newOption = document.createElement('option');
+                        const fullName = `${data.ism} ${data.familiya || ''}`.trim();
+                        newOption.value = data.id;
+                        newOption.textContent = fullName + (data.telefon ? ` (${data.telefon})` : '');
+                        newOption.dataset.ism = data.ism;
+                        newOption.dataset.familiya = data.familiya || '';
+                        newOption.dataset.telefon = data.telefon || '';
+                        boshliqSelect.appendChild(newOption);
+                        boshliqSelect.value = data.id;
+                        saveBoshliqToStorage(data.id);
+                        updateBoshliqInfo();
+                    }
+                    
+                    closeModal();
+                } else {
+                    showToast('❌ ' + (data.error || 'Xatolik yuz berdi!'), true);
+                }
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = id ? '<i class="fas fa-save"></i> Yangilash' : '<i class="fas fa-save"></i> Saqlash';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('❌ Server bilan bog\'lanishda xatolik!', true);
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = id ? '<i class="fas fa-save"></i> Yangilash' : '<i class="fas fa-save"></i> Saqlash';
+            });
+        });
+
+        // ==================================================
+        // 11. QADOQ TURI
+        // ==================================================
+        let selectedQadoq = 'yashik';
+
+        function selectQadoq(turi) {
+            selectedQadoq = turi;
+            const yashikBtn = document.getElementById('yashikBtn');
+            const karzinkaBtn = document.getElementById('karzinkaBtn');
+            
+            if (turi === 'yashik') {
+                yashikBtn.classList.add('active');
+                karzinkaBtn.classList.remove('active');
+                document.querySelector('input[name="qadoq_turi"][value="yashik"]').checked = true;
+            } else {
+                karzinkaBtn.classList.add('active');
+                yashikBtn.classList.remove('active');
+                document.querySelector('input[name="qadoq_turi"][value="karzinka"]').checked = true;
+            }
+            hisoblaJami();
+        }
+
+        // ==================================================
+        // 12. JAMI HISOBLASH
+        // ==================================================
+        function hisoblaJami() {
+            const qadoqSoni = document.querySelector('input[name="qadoq_soni"]');
+            const birQadoq = document.getElementById('birQadoqOgirlik');
+            const jamiSpan = document.getElementById('jamiKg');
+            const miqdorInput = document.querySelector('input[name="miqdor_kg"]');
+            
+            const soni = parseFloat(qadoqSoni.value) || 0;
+            const ogirlik = parseFloat(birQadoq.value) || 0;
+            const jami = soni * ogirlik;
+            
+            jamiSpan.textContent = jami.toFixed(2);
+            if (jami > 0) {
+                miqdorInput.value = jami.toFixed(2);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const qadoqSoni = document.querySelector('input[name="qadoq_soni"]');
+            const birQadoq = document.getElementById('birQadoqOgirlik');
+            
+            if (qadoqSoni) {
+                qadoqSoni.addEventListener('input', hisoblaJami);
+            }
+            if (birQadoq) {
+                birQadoq.addEventListener('input', hisoblaJami);
+            }
+            
+            document.querySelector('input[name="qadoq_turi"][value="yashik"]').checked = true;
+            document.getElementById('yashikBtn').classList.add('active');
+        });
+
+        // ==================================================
+        // 13. ASOSIY FORMA - SUBMIT
+        // ==================================================
+        const form = document.getElementById('qabulForm');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!boshliqSelect.value) {
+                    showToast('❌ Iltimos, boshliqni tanlang!', true);
+                    boshliqSelect.focus();
+                    return;
+                }
+                
+                const miqdorInput = document.querySelector('input[name="miqdor_kg"]');
+                if (!miqdorInput.value || parseFloat(miqdorInput.value) <= 0) {
+                    showToast('❌ Iltimos, uzum miqdorini kiriting!', true);
+                    miqdorInput.focus();
+                    return;
+                }
+                
+                const formData = new FormData(form);
+                formData.append('boshliq', boshliqSelect.value);
+                formData.append('qadoq_turi', selectedQadoq);
+                
+                const saveBtn = document.getElementById('saveBtn');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saqlanmoqda...';
+                
+                fetch(window.location.href, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        showToast(data.message || "✅ Muvaffaqiyatli saqlandi!", false);
+                        setTimeout(() => {
+                            window.location.href = "/reyting/";
+                        }, 1500);
+                    } else {
+                        let errorMsg = data.error || "Forma to'ldirishda xatolik!";
+                        if(data.errors) {
+                            errorMsg = Object.values(data.errors).flat().join(', ');
+                        }
+                        showToast("❌ " + errorMsg, true);
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = '<i class="fas fa-save"></i> Saqlash';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast("❌ Xatolik yuz berdi. Qayta urinib ko'ring!", true);
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fas fa-save"></i> Saqlash';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #eef3ec; padding: 30px 20px; }
+        body.night { background: #0f172a; color: #e5e7eb; }
+        .container { max-width: 700px; margin: 0 auto; }
+        
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; background: #1e562e; color: #fff; padding: 8px 18px; border-radius: 40px; text-decoration: none; margin-bottom: 20px; }
+        .mode-btn { position: fixed; top: 15px; right: 15px; width: 42px; height: 42px; border-radius: 50%; background: #d4af37; border: none; cursor: pointer; z-index: 100; }
+        
+        .form-card { background: #fff; border-radius: 32px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        body.night .form-card { background: #0f172a; }
+        .form-header { background: linear-gradient(135deg, #1e562e, #0a2e1a); padding: 28px 32px; color: white; }
+        .form-header h1 { display: flex; align-items: center; gap: 12px; }
+        .form-header h1 i { color: #d4af37; }
+        .dori-info { background: #f8faf5; padding: 15px 20px; border-radius: 20px; margin-bottom: 25px; border: 1px solid #d4af37; }
+        body.night .dori-info { background: #1a2535; }
+        .form-body { padding: 32px; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #1e562e; }
+        body.night .form-group label { color: #22c55e; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 2px solid #e2e8e0; border-radius: 16px; font-size: 0.9rem; outline: none; background: white; }
+        body.night .form-group input, body.night .form-group select, body.night .form-group textarea { background: #0f172a; border-color: #334155; color: #e5e7eb; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .total-price { background: #d4af37; color: #1e562e; padding: 15px; border-radius: 20px; margin-top: 20px; text-align: center; font-weight: 800; font-size: 1.2rem; }
+        .form-actions { display: flex; gap: 16px; margin-top: 32px; justify-content: flex-end; }
+        .btn-submit { background: #1e562e; color: white; padding: 12px 28px; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; }
+        .btn-submit:hover { background: #d4af37; color: #1e562e; }
+        .btn-cancel { background: #e0e0e0; color: #5a6e56; padding: 12px 28px; border: none; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
+    </style>
+</head>
+<body>
+    <button class="mode-btn" id="modeBtn"><i class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="{% url 'dori_royxati' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Dorilar ro'yxati</a>
+        
+        <div class="form-card">
+            <div class="form-header">
+                <h1><i class="fas fa-shopping-cart"></i> {{ title }}</h1>
+            </div>
+            <div class="form-body">
+                <div class="dori-info">
+                    <p><strong><i class="fas fa-capsules"></i> Dori:</strong> {{ dori.nomi }}</p>
+                    <p><strong><i class="fas fa-money-bill-wave"></i> Narxi:</strong> {{ dori.narx|floatformat:0 }} so'm/{{ dori.get_narx_birligi_display }}</p>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-user"></i> Mijoz ismi</label>{{ form.mijoz_ismi }}</div>
+                        <div class="form-group"><label><i class="fas fa-phone"></i> Telefon</label>{{ form.mijoz_telefon }}</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-weight-hanging"></i> Miqdor</label>{{ form.miqdor }}</div>
+                        <div class="form-group"><label><i class="fas fa-ruler"></i> Birlik</label>{{ form.birlik }}</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-tag"></i> Narx (1 birlik)</label>{{ form.narx }}</div>
+                        <div class="form-group"><label><i class="fas fa-pen"></i> Eslatma</label>{{ form.eslatma }}</div>
+                    </div>
+                    {{ form.dori.as_hidden }}
+                    
+                    <div class="total-price" id="totalPrice">Jami: 0 so'm</div>
+                    
+                    <div class="form-actions">
+                        <a href="{% url 'dori_royxati' %}" class="btn-cancel"><i class="fas fa-times"></i> Bekor</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+        if(localStorage.getItem('theme') === 'night') { body.classList.add('night'); modeBtn.innerHTML = '<i class="fas fa-sun"></i>'; }
+        modeBtn.onclick = () => { body.classList.toggle('night'); const isNight = body.classList.contains('night'); localStorage.setItem('theme', isNight ? 'night' : 'day'); modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; };
+        
+        const miqdorInput = document.querySelector('input[name="miqdor"]');
+        const narxInput = document.querySelector('input[name="narx"]');
+        const totalDiv = document.getElementById('totalPrice');
+        
+        function updateTotal() {
+            let miqdor = parseFloat(miqdorInput?.value) || 0;
+            let narx = parseFloat(narxInput?.value) || 0;
+            let total = miqdor * narx;
+            totalDiv.innerHTML = `Jami: ${total.toLocaleString()} so'm`;
+        }
+        
+        miqdorInput?.addEventListener('input', updateTotal);
+        narxInput?.addEventListener('input', updateTotal);
+        updateTotal();
+    </script>
+</body>
+</html>

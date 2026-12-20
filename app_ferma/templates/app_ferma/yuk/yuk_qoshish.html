@@ -1,0 +1,721 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📦 Yuk qo'shish | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5, #d4e2d4);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a, #14532d);
+            color: #e5e7eb;
+        }
+
+        .container { 
+            max-width: 600px; 
+            width: 100%;
+            margin: 0 auto; 
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 36px 38px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            transition: background 0.3s, border 0.3s;
+            animation: fadeIn 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        body.night-mode .card { 
+            background: #1e293b; 
+            border-color: #334155;
+        }
+
+        /* ===== CARD HEADER ===== */
+        .card-header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            border-radius: 10px;
+        }
+        .card-header h1 {
+            color: #1e562e;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        body.night-mode .card-header h1 { 
+            color: #22c55e; 
+        }
+        .card-header h1 i { 
+            color: #d4af37; 
+            font-size: 1.6rem;
+        }
+        .card-header p { 
+            color: #6a7e66; 
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        body.night-mode .card-header p {
+            color: #94a3b8;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6a7e66;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            transition: 0.3s;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: rgba(0,0,0,0.03);
+        }
+        body.night-mode .back-top {
+            color: #94a3b8;
+            background: rgba(255,255,255,0.04);
+        }
+        .back-top:hover {
+            color: #d4af37;
+            transform: translateX(-4px);
+        }
+        .back-top i {
+            color: #d4af37;
+        }
+
+        /* ===== ALERT ===== */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .alert-success { 
+            background: #d4edda; 
+            color: #155724; 
+            border-left: 4px solid #28a745;
+        }
+        .alert-error { 
+            background: #f8d7da; 
+            color: #721c24; 
+            border-left: 4px solid #dc3545;
+        }
+        body.night-mode .alert-success {
+            background: #1a2a1a;
+            color: #4ade80;
+            border-color: #4ade80;
+        }
+        body.night-mode .alert-error {
+            background: #2a1a1a;
+            color: #f87171;
+            border-color: #f87171;
+        }
+
+        /* ===== FORM ===== */
+        .form-group { 
+            margin-bottom: 18px; 
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e562e;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        body.night-mode .form-group label { 
+            color: #86efac; 
+        }
+        .form-group label i { 
+            color: #d4af37; 
+            width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .form-group label .required {
+            color: #dc3545;
+            font-size: 0.7rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 11px 16px;
+            border: 2px solid #e2e8e0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+            background: #fafafa;
+            min-height: 46px;
+        }
+        body.night-mode .form-group input, 
+        body.night-mode .form-group textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e5e7eb;
+        }
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+            background: white;
+        }
+        body.night-mode .form-group input:focus, 
+        body.night-mode .form-group textarea:focus {
+            background: #1e293b;
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.08);
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-group .help-text {
+            font-size: 0.65rem;
+            color: #6a7e66;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        body.night-mode .form-group .help-text {
+            color: #94a3b8;
+        }
+        .form-group .help-text i {
+            color: #d4af37;
+            font-size: 0.6rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .btn {
+            flex: 1;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            min-height: 50px;
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-submit { 
+            background: linear-gradient(135deg, #1e562e, #2d7a2d);
+            color: white;
+            box-shadow: 0 4px 16px rgba(26,90,26,0.2);
+        }
+        .btn-submit:hover { 
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            color: #1e562e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(212,175,55,0.3);
+        }
+        .btn-cancel { 
+            background: #f0f0f0; 
+            color: #5a6e56; 
+        }
+        body.night-mode .btn-cancel { 
+            background: #334155; 
+            color: #e5e7eb; 
+        }
+        .btn-cancel:hover { 
+            background: #e0e0e0; 
+            transform: translateY(-2px);
+        }
+        body.night-mode .btn-cancel:hover {
+            background: #475569;
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-toggle { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            z-index: 1000; 
+        }
+        .mode-btn {
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%;
+            background: #d4af37;
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.1rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+        }
+        .mode-btn:hover { 
+            transform: scale(1.08); 
+        }
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 768px) {
+            body { 
+                padding: 16px; 
+                align-items: flex-start;
+                padding-top: 30px;
+            }
+
+            .card { 
+                padding: 24px 22px 28px;
+                border-radius: 22px;
+            }
+
+            .card-header h1 {
+                font-size: 1.3rem;
+            }
+            .card-header h1 i {
+                font-size: 1.3rem;
+            }
+            .card-header p {
+                font-size: 0.8rem;
+            }
+            .card-header::after {
+                width: 40px;
+                bottom: -10px;
+            }
+
+            .form-group { 
+                margin-bottom: 14px; 
+            }
+            .form-group label { 
+                font-size: 0.8rem; 
+            }
+            .form-group label i { 
+                font-size: 0.8rem;
+                width: 18px;
+            }
+            .form-group input, 
+            .form-group textarea { 
+                padding: 9px 14px; 
+                font-size: 0.9rem; 
+                min-height: 42px;
+                border-radius: 12px;
+            }
+            .form-group textarea {
+                min-height: 70px;
+            }
+
+            .btn-group { 
+                flex-direction: column; 
+                gap: 10px;
+                margin-top: 20px;
+            }
+            .btn { 
+                padding: 11px 16px; 
+                font-size: 0.85rem;
+                min-height: 44px;
+                border-radius: 14px;
+            }
+
+            .back-top {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+
+            .alert {
+                font-size: 0.8rem;
+                padding: 10px 14px;
+                border-radius: 12px;
+                margin-bottom: 14px;
+            }
+
+            .mode-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+            .mode-toggle {
+                bottom: 14px;
+                right: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { 
+                padding: 10px; 
+                padding-top: 20px;
+            }
+
+            .card { 
+                padding: 18px 16px 22px;
+                border-radius: 18px;
+            }
+
+            .card-header {
+                margin-bottom: 20px;
+            }
+            .card-header h1 {
+                font-size: 1.1rem;
+                gap: 8px;
+            }
+            .card-header h1 i {
+                font-size: 1.1rem;
+            }
+            .card-header p {
+                font-size: 0.7rem;
+                margin-top: 4px;
+            }
+            .card-header::after {
+                width: 30px;
+                bottom: -8px;
+                height: 2px;
+            }
+
+            .back-top {
+                font-size: 0.6rem;
+                padding: 3px 8px;
+                margin-bottom: 10px;
+            }
+            .back-top i {
+                font-size: 0.6rem;
+            }
+
+            .form-group { 
+                margin-bottom: 10px; 
+            }
+            .form-group label { 
+                font-size: 0.7rem; 
+                margin-bottom: 4px;
+            }
+            .form-group label i { 
+                font-size: 0.7rem;
+                width: 16px;
+            }
+            .form-group label .required {
+                font-size: 0.6rem;
+            }
+            .form-group input, 
+            .form-group textarea { 
+                padding: 7px 12px; 
+                font-size: 0.8rem; 
+                min-height: 36px;
+                border-radius: 10px;
+            }
+            .form-group textarea {
+                min-height: 60px;
+            }
+            .form-group .help-text {
+                font-size: 0.6rem;
+            }
+
+            .btn-group { 
+                gap: 8px;
+                margin-top: 16px;
+            }
+            .btn { 
+                padding: 9px 14px; 
+                font-size: 0.78rem;
+                min-height: 38px;
+                border-radius: 12px;
+                gap: 6px;
+            }
+            .btn i { 
+                font-size: 0.8rem; 
+            }
+
+            .alert {
+                font-size: 0.7rem;
+                padding: 8px 12px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+                gap: 6px;
+            }
+            .alert i { 
+                font-size: 0.8rem; 
+            }
+
+            .mode-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+            .mode-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .card { 
+                padding: 14px 12px 18px;
+                border-radius: 14px;
+            }
+            .card-header h1 {
+                font-size: 0.95rem;
+            }
+            .card-header h1 i {
+                font-size: 0.95rem;
+            }
+            .form-group input, 
+            .form-group textarea { 
+                padding: 6px 10px; 
+                font-size: 0.75rem; 
+                min-height: 32px;
+            }
+            .btn { 
+                padding: 8px 12px; 
+                font-size: 0.7rem;
+                min-height: 34px;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, input, textarea {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f0f4ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        body.night-mode ::-webkit-scrollbar-track { background: #1e293b; }
+        body.night-mode ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body>
+    <!-- ===== MODE TOGGLE ===== -->
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn" aria-label="Tun rejimi">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- ===== BACK BUTTON ===== -->
+        <a href="{% url 'yuk_ombori' %}" class="back-top">
+            <i class="fas fa-arrow-left"></i> Omborga qaytish
+        </a>
+
+        <!-- ===== CARD ===== -->
+        <div class="card">
+            <div class="card-header">
+                <h1><i class="fas fa-box"></i> 📦 Yangi yuk qo'shish</h1>
+                <p>Pampers omboriga yangi yuk qo'shing</p>
+            </div>
+
+            <!-- ===== MESSAGES ===== -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- ===== FORM ===== -->
+            <form method="POST" id="addForm" novalidate>
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-hashtag"></i> Nechta yuk keldi?
+                        <span class="required">*</span>
+                    </label>
+                    <input type="number" name="miqdor" placeholder="Masalan: 2000" min="1" required id="miqdorInput" autofocus>
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Faqat raqam kiriting
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-user"></i> Kim olib keldi?
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" name="kim_olib_keldi" placeholder="Ismi familiyasi" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-phone"></i> Telefon raqam
+                    </label>
+                    <input type="tel" name="telefon" placeholder="+998 90 123 45 67" id="telInput">
+                    <div class="help-text">
+                        <i class="fas fa-info-circle"></i> Ixtiyoriy, lekin bog'lanish uchun foydali
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-pen"></i> Qo'shimcha izoh
+                    </label>
+                    <textarea name="izoh" rows="3" placeholder="Ixtiyoriy ma'lumot..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                    <a href="{% url 'yuk_ombori' %}" class="btn btn-cancel">
+                        <i class="fas fa-times"></i> Bekor
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'night') {
+            body.classList.add('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeToggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('night-mode')) {
+                body.classList.remove('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'day');
+            } else {
+                body.classList.add('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'night');
+            }
+        });
+
+        // ===== FORM VALIDATION =====
+        const form = document.getElementById('addForm');
+        const miqdorInput = document.getElementById('miqdorInput');
+
+        form.addEventListener('submit', function(e) {
+            const miqdor = parseInt(miqdorInput.value) || 0;
+            
+            if (miqdor < 1) {
+                e.preventDefault();
+                showError('Yuk miqdori 1 dan kam bo\'lishi mumkin emas!');
+                miqdorInput.style.borderColor = '#dc3545';
+                miqdorInput.style.backgroundColor = '#fff0f0';
+            }
+        });
+
+        miqdorInput.addEventListener('input', function() {
+            const val = parseInt(this.value) || 0;
+            if (val < 1 && this.value !== '') {
+                this.style.borderColor = '#dc3545';
+                this.style.backgroundColor = '#fff0f0';
+            } else {
+                this.style.borderColor = '';
+                this.style.backgroundColor = '';
+            }
+        });
+
+        // ===== XATOLIK KO'RSATISH =====
+        function showError(message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-error';
+            alertDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + message;
+            const card = document.querySelector('.card');
+            const cardBody = card.querySelector('.card-header');
+            cardBody.insertAdjacentElement('afterend', alertDiv);
+            setTimeout(() => alertDiv.remove(), 5000);
+        }
+
+        // ===== TELEFONGA +998 QO'SHISH =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const telInput = document.getElementById('telInput');
+            if (telInput) {
+                telInput.addEventListener('focus', function() {
+                    if (!this.value.startsWith('+998 ')) {
+                        const val = this.value.replace(/[^0-9]/g, '');
+                        this.value = '+998 ' + val;
+                    }
+                });
+                telInput.addEventListener('input', function() {
+                    if (!this.value.startsWith('+998 ')) {
+                        const val = this.value.replace(/[^0-9]/g, '');
+                        this.value = '+998 ' + val;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

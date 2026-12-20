@@ -1,0 +1,1160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Transportlar | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 80px;
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(34, 197, 94, 0.05) 0%, transparent 70%);
+            transition: background 0.3s;
+        }
+
+        body.night {
+            background: #0a0e1a;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #d4af37, #f5c542); border-radius: 10px; }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* ============ TOP BAR ============ */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #e5e7eb;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: translateX(-4px);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .back-btn i {
+            color: #d4af37;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mode-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #e5e7eb;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mode-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: rotate(30deg) scale(1.05);
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 28px 35px;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 i {
+            color: #d4af37;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-count {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            color: #0a0e1a;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-add:active {
+            transform: scale(0.96);
+        }
+
+        .btn-add i {
+            color: #0a0e1a;
+        }
+
+        /* ============ STATISTIKA ============ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 22px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ============ KARTALAR GRID ============ */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .transport-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .transport-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(37, 99, 235, 0.05), rgba(34, 197, 94, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        .transport-card:hover::before {
+            opacity: 1;
+        }
+
+        .transport-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .transport-card:active {
+            transform: scale(0.97);
+        }
+
+        /* ============ RASM ============ */
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(30, 86, 46, 0.3), rgba(10, 46, 26, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .transport-card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+        .card-img .no-img {
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.4);
+            filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.1));
+        }
+
+        .card-img .overlay-icon {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            color: #d4af37;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.15);
+        }
+
+        .status-badge.inactive {
+            background: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+            border-color: rgba(220, 53, 69, 0.1);
+        }
+
+        /* ============ KARTA BODY ============ */
+        .card-body {
+            padding: 18px 20px 20px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .type-badge {
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            white-space: nowrap;
+        }
+
+        .card-sub {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .card-sub i {
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        .card-sub .price-tag {
+            margin-left: auto;
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .card-desc {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 36px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.04);
+            white-space: nowrap;
+        }
+
+        .tag i {
+            margin-right: 4px;
+        }
+
+        .tag-price {
+            background: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* ============ MODAL ============ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 32px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            animation: modalIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.92) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-content::-webkit-scrollbar { width: 4px; }
+        .modal-content::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .modal-header {
+            padding: 22px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(10,14,26,0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 32px 32px 0 0;
+            z-index: 5;
+        }
+
+        .modal-header h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h3 i {
+            color: #d4af37;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(220, 53, 69, 0.2);
+            border-color: #dc3545;
+            transform: rotate(90deg);
+        }
+
+        .modal-close:active {
+            transform: scale(0.92);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 350px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-img .no-img-big {
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .modal-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 24px;
+        }
+
+        .modal-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .modal-info-item .label {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .modal-info-item .value {
+            font-size: 0.95rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .modal-info-item .value i {
+            color: #d4af37;
+            margin-right: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .modal-actions .action-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal-actions .edit-btn-modal {
+            background: linear-gradient(135deg, #d4af37, #f5c542);
+            color: #0a0e1a;
+        }
+
+        .modal-actions .edit-btn-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .modal-actions .edit-btn-modal:active {
+            transform: scale(0.97);
+        }
+
+        .modal-actions .delete-btn-modal {
+            background: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.2);
+        }
+
+        .modal-actions .delete-btn-modal:hover {
+            background: rgba(220, 53, 69, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .modal-actions .delete-btn-modal:active {
+            transform: scale(0.97);
+        }
+
+        /* ============ EMPTY ============ */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 40px;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.2);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .empty-state p {
+            color: rgba(255,255,255,0.4);
+            font-size: 1.1rem;
+        }
+
+        .empty-state a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .empty-state a:hover {
+            color: #f5c542;
+        }
+
+        /* ============ TOAST ============ */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 24px;
+            border-radius: 16px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+
+        .toast.success { border-left: 4px solid #22c55e; }
+        .toast.error { border-left: 4px solid #dc3545; }
+        .toast.info { border-left: 4px solid #3b82f6; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast i { font-size: 1.2rem; }
+        .toast.success i { color: #22c55e; }
+        .toast.error i { color: #dc3545; }
+        .toast.info i { color: #3b82f6; }
+
+        .toast.out {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.4s ease;
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 1400px) {
+            .cards-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 1100px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; padding-bottom: 70px; }
+
+            .header {
+                padding: 20px 22px;
+                border-radius: 24px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 1.3rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .header-count {
+                font-size: 0.8rem;
+            }
+
+            .btn-add {
+                padding: 10px 22px;
+                font-size: 0.8rem;
+            }
+
+            .cards-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .card-img { height: 150px; }
+
+            .stat-card {
+                padding: 16px 14px;
+                border-radius: 18px;
+            }
+
+            .stat-number { font-size: 1.5rem; }
+            .stat-icon { font-size: 1.6rem; }
+            .stat-label { font-size: 0.6rem; }
+
+            .modal-content { max-width: 98%; margin: 0 4px; }
+            .modal-img { height: 220px; }
+            .modal-body { padding: 20px; }
+            .modal-info-grid { grid-template-columns: 1fr; gap: 4px; }
+
+            .modal-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .modal-actions .action-btn {
+                padding: 12px;
+                width: 100%;
+            }
+
+            .top-bar .back-btn span { display: none; }
+            .back-btn { padding: 8px 16px; }
+
+            .toast-container { top: 10px; right: 10px; }
+            .toast { font-size: 0.8rem; padding: 10px 16px; max-width: 300px; }
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 8px; padding-bottom: 60px; }
+
+            .header { padding: 14px 16px; border-radius: 20px; }
+            .header h1 { font-size: 1rem; gap: 8px; }
+            .header h1 i { font-size: 1rem; }
+
+            .cards-grid { 
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .card-img { height: 180px; }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 12px 10px;
+                border-radius: 14px;
+            }
+
+            .stat-number { font-size: 1.2rem; }
+            .stat-icon { font-size: 1.3rem; }
+            .stat-label { font-size: 0.5rem; }
+
+            .modal-header { padding: 16px 18px; }
+            .modal-header h3 { font-size: 1.1rem; }
+            .modal-close { width: 36px; height: 36px; font-size: 1rem; }
+            .modal-img { height: 180px; }
+            .modal-body { padding: 16px; }
+
+            .btn-add { 
+                padding: 8px 16px; 
+                font-size: 0.7rem;
+                gap: 6px;
+            }
+            .btn-add i { font-size: 0.7rem; }
+
+            .mode-btn { width: 38px; height: 38px; font-size: 1rem; }
+
+            .empty-state { padding: 40px 20px; }
+            .empty-state i { font-size: 3rem; }
+            .empty-state p { font-size: 0.9rem; }
+
+            .card-title { font-size: 0.9rem; }
+            .type-badge { font-size: 0.5rem; padding: 2px 8px; }
+            .card-sub { font-size: 0.6rem; }
+            .card-desc { font-size: 0.7rem; min-height: 30px; }
+            .tag { font-size: 0.5rem; padding: 1px 8px; }
+        }
+
+        @media (max-width: 360px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-card { padding: 8px 6px; }
+            .stat-number { font-size: 1rem; }
+            .stat-icon { font-size: 1.1rem; }
+            .stat-label { font-size: 0.45rem; }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, .transport-card {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ===== TOP BAR ===== -->
+        <div class="top-bar">
+            <a href="{% url 'index' %}" class="back-btn">
+                <i class="fas fa-home"></i> <span>Bosh sahifa</span>
+            </a>
+            <div class="top-right">
+                <button class="mode-btn" id="modeBtn" aria-label="Tun rejimi">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-tractor"></i>
+                Ferma <span>transportlari</span>
+                <span class="header-count">({{ jami_son }})</span>
+            </h1>
+            {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'transport_qoshish' %}" class="btn-add">
+                <i class="fas fa-plus"></i> Yangi transport
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- ===== STATISTIKA ===== -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-tractor"></i></span>
+                <div class="stat-number">{{ jami_son }}</div>
+                <div class="stat-label">Jami texnika</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-tractor"></i></span>
+                <div class="stat-number">{{ traktorlar }}</div>
+                <div class="stat-label">Traktorlar</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-truck"></i></span>
+                <div class="stat-number">{{ moshinalar }}</div>
+                <div class="stat-label">Moshinalar</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="stat-number">{{ aktivlar }}</div>
+                <div class="stat-label">Aktiv texnika</div>
+            </div>
+        </div>
+
+        <!-- ===== KARTALAR ===== -->
+        <div class="cards-grid">
+            {% for t in transportlar %}
+            <div class="transport-card" onclick="openModal('{{ t.id }}')">
+                <div class="card-img">
+                    {% if t.rasm %}
+                        <img src="{{ t.rasm.url }}" alt="{{ t.nomi }}" loading="lazy">
+                    {% else %}
+                        <i class="fas {% if t.turi == 'traktor' %}fa-tractor{% elif t.turi == 'moshina' %}fa-truck{% elif t.turi == 'kombayn' %}fa-industry{% else %}fa-car{% endif %} no-img"></i>
+                    {% endif %}
+                    <div class="overlay-icon">
+                        <i class="fas fa-expand"></i> Ko'rish
+                    </div>
+                    {% if t.aktiv %}
+                    <span class="status-badge"><i class="fas fa-circle" style="font-size:6px; margin-right:4px; color:#22c55e;"></i> Faol</span>
+                    {% else %}
+                    <span class="status-badge inactive"><i class="fas fa-circle" style="font-size:6px; margin-right:4px; color:#dc3545;"></i> Noaktiv</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="card-title">
+                        <span>{{ t.nomi|truncatechars:15 }}</span>
+                        <span class="type-badge">{{ t.get_turi_display|truncatechars:10 }}</span>
+                    </div>
+                    <div class="card-sub">
+                        <i class="fas fa-calendar"></i> {{ t.yili|default:"Noma'lum" }}
+                        {% if t.narx %}
+                            <span class="price-tag">
+                                <i class="fas fa-coins"></i> {{ t.narx|floatformat:0 }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="card-desc">{{ t.malumot|default:"Ma'lumot yo'q"|truncatechars:50 }}</div>
+                    <div class="card-tags">
+                        {% if t.model %}
+                            <span class="tag"><i class="fas fa-tag"></i> {{ t.model|truncatechars:8 }}</span>
+                        {% endif %}
+                        {% if t.sotib_olingan_sana %}
+                            <span class="tag"><i class="fas fa-calendar-check"></i> {{ t.sotib_olingan_sana|date:"d.m.Y" }}</span>
+                        {% endif %}
+                        {% if t.narx %}
+                            <span class="tag tag-price"><i class="fas fa-money-bill-wave"></i> {{ t.narx|floatformat:0 }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-tractor"></i>
+                <p>Hech qanday transport mavjud emas</p>
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'transport_qoshish' %}"><i class="fas fa-plus"></i> Birinchi transportni qo'shing</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div id="detailModal" class="modal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> <span id="modalTitle">Transport</span></h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-img" id="modalImg">
+                <i class="fas fa-tractor no-img-big"></i>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-grid" id="modalInfo">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+                {% if user.is_authenticated and user.is_staff %}
+                <div class="modal-actions" id="modalActions">
+                    <a href="#" class="action-btn edit-btn-modal" id="modalEditBtn">
+                        <i class="fas fa-edit"></i> Tahrirlash
+                    </a>
+                    <form method="POST" id="deleteForm" style="flex:1;">
+                        {% csrf_token %}
+                        <button type="submit" class="action-btn delete-btn-modal" id="modalDeleteBtn" style="width:100%;">
+                            <i class="fas fa-trash"></i> O'chirish
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toastContainer">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="toast {% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+                <i class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'night') {
+            body.classList.add('night');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.addEventListener('click', () => {
+            const isNight = body.classList.toggle('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ===== TOAST =====
+        const toasts = document.querySelectorAll('.toast');
+        toasts.forEach((toast, index) => {
+            setTimeout(() => {
+                toast.classList.add('out');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000 + (index * 250));
+        });
+
+        // ===== MODAL =====
+        const transportData = {
+            {% for t in transportlar %}
+            "{{ t.id }}": {
+                id: "{{ t.id }}",
+                nomi: "{{ t.nomi|escapejs }}",
+                turi: "{{ t.get_turi_display|escapejs }}",
+                model: "{{ t.model|default:'—'|escapejs }}",
+                yili: "{{ t.yili|default:'—' }}",
+                malumot: "{{ t.malumot|default:'Maʼlumot yoʻq'|escapejs }}",
+                narx: "{{ t.narx|floatformat:0|default:'—' }}",
+                sotib_olingan_sana: "{{ t.sotib_olingan_sana|date:'d.m.Y'|default:'—' }}",
+                rasm: "{% if t.rasm %}{{ t.rasm.url }}{% else %}''{% endif %}",
+                rasm_has: {% if t.rasm %}true{% else %}false{% endif %},
+                aktiv: {% if t.aktiv %}true{% else %}false{% endif %}
+            }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        };
+
+        function openModal(id) {
+            const data = transportData[id];
+            if (!data) return;
+
+            const modal = document.getElementById('detailModal');
+            const title = document.getElementById('modalTitle');
+            const img = document.getElementById('modalImg');
+            const info = document.getElementById('modalInfo');
+            const editBtn = document.getElementById('modalEditBtn');
+            const deleteForm = document.getElementById('deleteForm');
+
+            title.textContent = data.nomi;
+
+            if (data.rasm_has && data.rasm) {
+                img.innerHTML = `<img src="${data.rasm}" alt="${data.nomi}" loading="lazy">`;
+            } else {
+                const iconClass = data.turi.includes('Traktor') ? 'fa-tractor' : 
+                                 data.turi.includes('Moshina') ? 'fa-truck' : 
+                                 data.turi.includes('Kombayn') ? 'fa-industry' : 'fa-car';
+                img.innerHTML = `<i class="fas ${iconClass} no-img-big"></i>`;
+            }
+
+            const statusText = data.aktiv ? 
+                '<span style="color:#22c55e;"><i class="fas fa-circle" style="font-size:8px;"></i> Faol</span>' : 
+                '<span style="color:#dc3545;"><i class="fas fa-circle" style="font-size:8px;"></i> Noaktiv</span>';
+
+            info.innerHTML = `
+                <div class="modal-info-item"><span class="label">Nomi</span><span class="value">${data.nomi}</span></div>
+                <div class="modal-info-item"><span class="label">Turi</span><span class="value"><i class="fas fa-tag"></i> ${data.turi}</span></div>
+                <div class="modal-info-item"><span class="label">Model</span><span class="value">${data.model}</span></div>
+                <div class="modal-info-item"><span class="label">Yili</span><span class="value"><i class="fas fa-calendar"></i> ${data.yili}</span></div>
+                <div class="modal-info-item"><span class="label">Narxi</span><span class="value" style="color:#d4af37;"><i class="fas fa-coins"></i> ${data.narx} so'm</span></div>
+                <div class="modal-info-item"><span class="label">Sotib olingan</span><span class="value"><i class="fas fa-calendar-check"></i> ${data.sotib_olingan_sana}</span></div>
+                <div class="modal-info-item"><span class="label">Holati</span><span class="value">${statusText}</span></div>
+                <div class="modal-info-item" style="grid-column: 1 / -1;">
+                    <span class="label">Ma'lumot</span>
+                    <span class="value" style="font-size:0.9rem; line-height:1.6;">${data.malumot}</span>
+                </div>
+            `;
+
+            if (editBtn) {
+                editBtn.href = `/transport/${data.id}/tahrirlash/`;
+            }
+
+            if (deleteForm) {
+                deleteForm.action = `/transport/${data.id}/ochirish/`;
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ===== DELETE CONFIRMATION =====
+        document.addEventListener('click', function(e) {
+            const deleteBtn = document.getElementById('modalDeleteBtn');
+            if (deleteBtn && e.target === deleteBtn) {
+                if (!confirm('Ushbu transportni o\'chirishga ishonchingiz komilmi?')) {
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

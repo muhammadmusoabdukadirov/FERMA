@@ -1,0 +1,725 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --forest: #1c4a2a; --forest-deep: #0f2e1a;
+            --gold: #d6a24a; --gold-light: #f2c977;
+            --cream: #f6f1e4; --card: #fffbf1;
+            --ink: #26362a; --muted: #77876f;
+            --line: rgba(28,74,42,.09);
+            --shadow-soft: 0 10px 30px rgba(28,58,32,.07);
+            --shadow-lift: 0 20px 50px rgba(28,58,32,.14);
+            --radius-lg: 20px; --radius-md: 14px; --radius-sm: 10px;
+            --danger: #c0392b; --success: #27ae60;
+            --warning: #f39c12; --info: #3498db;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        /* ===== DARK MODE ===== */
+        body.dark {
+            --cream: #0a1a0a;
+            --card: #0f2a0f;
+            --ink: #e5e7eb;
+            --muted: #4a6a4a;
+            --line: rgba(255,255,255,.06);
+            --shadow-soft: 0 10px 30px rgba(0,0,0,.3);
+            --shadow-lift: 0 20px 50px rgba(0,0,0,.4);
+        }
+
+        body.dark .header {
+            background: linear-gradient(135deg, #0a2a0a, #1a4a1a);
+        }
+
+        body.dark .form-group input,
+        body.dark .form-group select,
+        body.dark .form-group textarea {
+            background: #0a1a0a;
+            color: #e5e7eb;
+            border-color: #1a3a1a;
+        }
+
+        body.dark .info-box {
+            background: rgba(52,152,219,.08);
+            border-color: rgba(52,152,219,.15);
+            color: #5dade2;
+        }
+
+        body.dark .btn-secondary {
+            background: #1a3a1a;
+            color: #e5e7eb;
+        }
+
+        body.dark .btn-secondary:hover {
+            background: #2a4a2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+            padding: 14px 14px calc(80px + var(--safe-bottom));
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 { font-family: 'Fraunces', serif; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+            padding: 18px 22px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            border: 1px solid var(--gold-light);
+            transition: background 0.3s;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header h1 i {
+            color: var(--gold-light);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* ===== TOGGLE BUTTONS ===== */
+        .toggle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            cursor: pointer;
+            font-size: .9rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            backdrop-filter: blur(4px);
+        }
+
+        .toggle-btn:active {
+            transform: scale(0.92);
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255,255,255,.18);
+        }
+
+        .lang-btn {
+            padding: 0 14px;
+            border-radius: 20px;
+            width: auto;
+            font-size: .65rem;
+            font-weight: 600;
+            gap: 4px;
+            min-width: 55px;
+        }
+
+        .lang-btn i {
+            font-size: .7rem;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,.1);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .7rem;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,.16);
+            transition: .25s;
+            touch-action: manipulation;
+        }
+
+        .btn-back:active {
+            transform: scale(0.96);
+        }
+
+        .btn-back i {
+            font-size: .7rem;
+        }
+
+        /* ===== FORM CARD ===== */
+        .form-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--line);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .form-group label i {
+            color: var(--gold);
+            margin-right: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-sm);
+            font-size: .9rem;
+            font-family: inherit;
+            outline: none;
+            background: var(--cream);
+            color: var(--ink);
+            transition: .25s;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2377876f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        body.dark .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a6a4a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(214,162,74,.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 56px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .info-box {
+            background: rgba(52,152,219,.08);
+            border: 1px solid rgba(52,152,219,.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-size: .75rem;
+            color: var(--info);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .info-box i {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+            font-size: .85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            touch-action: manipulation;
+            min-height: 48px;
+            flex: 1;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #b9832c);
+            color: #fff;
+        }
+
+        .btn-primary:active {
+            box-shadow: 0 4px 12px rgba(214,162,74,.3);
+        }
+
+        .btn-secondary {
+            background: var(--line);
+            color: var(--ink);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ===== MOBILE FLOATING ACTIONS ===== */
+        .floating-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px calc(10px + var(--safe-bottom));
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            box-shadow: 0 -4px 20px rgba(0,0,0,.06);
+            z-index: 50;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .floating-actions .btn {
+            flex: 1;
+            min-height: 44px;
+            font-size: .8rem;
+            padding: 10px 16px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            body {
+                padding: 10px 10px calc(70px + var(--safe-bottom));
+            }
+
+            .header {
+                padding: 14px 16px;
+            }
+
+            .header h1 {
+                font-size: 1rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .header-actions {
+                justify-content: flex-start;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 16px 14px;
+                border-radius: var(--radius-md);
+            }
+
+            .btn-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .btn {
+                min-height: 44px;
+                font-size: .8rem;
+            }
+
+            .floating-actions {
+                padding: 8px 10px calc(8px + var(--safe-bottom));
+            }
+
+            .floating-actions .btn {
+                min-height: 40px;
+                font-size: .7rem;
+                padding: 8px 12px;
+            }
+
+            .toggle-btn {
+                width: 34px;
+                height: 34px;
+                font-size: .8rem;
+            }
+
+            .lang-btn {
+                padding: 0 10px;
+                font-size: .6rem;
+                min-width: 48px;
+                height: 34px;
+            }
+
+            .btn-back {
+                font-size: .65rem;
+                padding: 5px 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .header h1 {
+                font-size: .85rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 8px 12px;
+                font-size: .8rem;
+            }
+
+            .form-group label {
+                font-size: .65rem;
+            }
+
+            .info-box {
+                font-size: .65rem;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (min-width: 501px) {
+            .floating-actions {
+                display: none;
+            }
+
+            .btn-group {
+                flex-direction: row;
+            }
+
+            .btn {
+                flex: 0 1 auto;
+                min-width: 120px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 30px 20px calc(40px + var(--safe-bottom));
+            }
+
+            .header {
+                padding: 28px 34px;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .form-card {
+                padding: 32px 36px;
+            }
+
+            .btn-back {
+                font-size: .8rem;
+                padding: 8px 18px;
+                margin-bottom: 16px;
+            }
+
+            .header-top {
+                flex-direction: row;
+            }
+
+            .header-actions {
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-top">
+            <div>
+                <a href="{% url 'karzinka_ombori' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> <span id="backText">Орқага</span>
+                </a>
+                <h1><i class="fas fa-plus-circle"></i> <span id="pageTitle">{{ title }}</span></h1>
+            </div>
+            <div class="header-actions">
+                <!-- TIL TUGMASI (Lotin / Kiril) -->
+                <button class="toggle-btn lang-btn" id="langToggle" title="Lotin / Кирил">
+                    <i class="fas fa-globe"></i> <span id="langLabel">Лот</span>
+                </button>
+                <!-- TUN/KUN TUGMASI -->
+                <button class="toggle-btn" id="themeToggle" title="Тун / Кун">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+        <div class="info-box" id="infoBox">
+            <i class="fas fa-info-circle"></i>
+            <span id="infoText">Корзинка ёки яшик қўшганда, автоматик равишда омборга қўшилади. Вазн автоматик ҳисобланади.</span>
+        </div>
+
+        <form method="POST" id="mainForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label><i class="fas fa-box"></i> <span id="labelTur">Тур</span> *</label>
+                <select name="tur_id" id="turSelect" required>
+                    <option value="">-- <span id="selectDefault">Танланг</span> --</option>
+                    {% for tur in turlar %}
+                    <option value="{{ tur.id }}" data-vazn="{{ tur.vazn_kg }}">
+                        {{ tur.get_tur_display }} - Размер: {{ tur.razmer }} ({{ tur.vazn_kg }} кг)
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-hashtag"></i> <span id="labelMiqdor">Миқдор (дона)</span> *</label>
+                <input type="number" name="kelgan_miqdor" id="miqdorInput" placeholder="Масалан: 100" min="1" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> <span id="labelKim">Ким олиб келди</span></label>
+                    <input type="text" name="kim_olib_keldi" id="kimInput" placeholder="Исм фамилия">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> <span id="labelTel">Телефон</span></label>
+                    <input type="text" name="telefon" id="telInput" placeholder="+998 99 123 45 67">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-money-bill"></i> <span id="labelNarx">Нархи (дона учун)</span></label>
+                <input type="number" name="narx" id="narxInput" placeholder="0" step="100" min="0">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-pen"></i> <span id="labelIzoh">Изоҳ</span></label>
+                <textarea name="izoh" id="izohInput" placeholder="Қўшимча маълумот..."></textarea>
+            </div>
+
+            <!-- Desktop buttons -->
+            <div class="btn-group" id="desktopBtns">
+                <button type="submit" class="btn btn-primary" id="saveBtn">
+                    <i class="fas fa-save"></i> <span id="saveText">Саклаш</span>
+                </button>
+                <a href="{% url 'karzinka_ombori' %}" class="btn btn-secondary" id="cancelBtn">
+                    <i class="fas fa-times"></i> <span id="cancelText">Бекор қилиш</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- FLOATING MOBILE BUTTONS -->
+    <div class="floating-actions" id="floatingBtns">
+        <a href="{% url 'karzinka_ombori' %}" class="btn btn-secondary" id="mobileCancelBtn">
+            <i class="fas fa-times"></i> <span id="mobileCancelText">Бекор</span>
+        </a>
+        <button type="submit" form="mainForm" class="btn btn-primary" id="mobileSaveBtn">
+            <i class="fas fa-save"></i> <span id="mobileSaveText">Саклаш</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    // =============================================
+    // 1. THEME TOGGLE (Тун / Кун)
+    // =============================================
+    (function() {
+        const themeBtn = document.getElementById('themeToggle');
+        if (!themeBtn) return;
+
+        if (localStorage.getItem('karzinkaTheme') === 'dark') {
+            document.body.classList.add('dark');
+            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeBtn.addEventListener('click', function() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('karzinkaTheme', isDark ? 'dark' : 'light');
+            this.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+    })();
+
+    // =============================================
+    // 2. LANGUAGE TOGGLE (Лотин / Кирил)
+    // =============================================
+    (function() {
+        const langBtn = document.getElementById('langToggle');
+        const langLabel = document.getElementById('langLabel');
+        
+        // Translations: LOTIN (uz) va KIRIL (uz-cyrl)
+        const translations = {
+            lotin: {
+                back: 'Orqaga',
+                title: '{{ title }}',
+                info: 'Karzinka yoki yashik qo\'shganda, avtomatik ravishda omborga qo\'shiladi. Vazn avtomatik hisoblanadi.',
+                tur: 'Tur',
+                selectDefault: 'Tanlang',
+                miqdor: 'Miqdor (dona)',
+                kim: 'Kim olib keldi',
+                tel: 'Telefon',
+                narx: 'Narxi (dona uchun)',
+                izoh: 'Izoh',
+                save: 'Saqlash',
+                cancel: 'Bekor qilish',
+                mobileCancel: 'Bekor',
+                mobileSave: 'Saqlash',
+                langLabel: 'Лот',
+                placeholder_miqdor: 'Masalan: 100',
+                placeholder_kim: 'Ism familiya',
+                placeholder_tel: '+998 99 123 45 67',
+                placeholder_narx: '0',
+                placeholder_izoh: 'Qo\'shimcha ma\'lumot...'
+            },
+            kiril: {
+                back: 'Орқага',
+                title: '{{ title }}',
+                info: 'Корзинка ёки яшик қўшганда, автоматик равишда омборга қўшилади. Вазн автоматик ҳисобланади.',
+                tur: 'Тур',
+                selectDefault: 'Танланг',
+                miqdor: 'Миқдор (дона)',
+                kim: 'Ким олиб келди',
+                tel: 'Телефон',
+                narx: 'Нархи (дона учун)',
+                izoh: 'Изоҳ',
+                save: 'Саклаш',
+                cancel: 'Бекор қилиш',
+                mobileCancel: 'Бекор',
+                mobileSave: 'Саклаш',
+                langLabel: 'Кир',
+                placeholder_miqdor: 'Масалан: 100',
+                placeholder_kim: 'Исм фамилия',
+                placeholder_tel: '+998 99 123 45 67',
+                placeholder_narx: '0',
+                placeholder_izoh: 'Қўшимча маълумот...'
+            }
+        };
+
+        // Get current language from localStorage
+        let currentLang = localStorage.getItem('karzinkaLang') || 'kiril';
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            // Update all translatable elements
+            document.getElementById('backText').textContent = t.back;
+            document.getElementById('pageTitle').textContent = t.title;
+            document.getElementById('infoText').textContent = t.info;
+            document.getElementById('labelTur').textContent = t.tur;
+            document.getElementById('selectDefault').textContent = t.selectDefault;
+            document.getElementById('labelMiqdor').textContent = t.miqdor;
+            document.getElementById('labelKim').textContent = t.kim;
+            document.getElementById('labelTel').textContent = t.tel;
+            document.getElementById('labelNarx').textContent = t.narx;
+            document.getElementById('labelIzoh').textContent = t.izoh;
+            document.getElementById('saveText').textContent = t.save;
+            document.getElementById('cancelText').textContent = t.cancel;
+            document.getElementById('mobileCancelText').textContent = t.mobileCancel;
+            document.getElementById('mobileSaveText').textContent = t.mobileSave;
+            document.getElementById('langLabel').textContent = t.langLabel;
+
+            // Placeholders
+            document.getElementById('miqdorInput').placeholder = t.placeholder_miqdor;
+            document.getElementById('kimInput').placeholder = t.placeholder_kim;
+            document.getElementById('telInput').placeholder = t.placeholder_tel;
+            document.getElementById('narxInput').placeholder = t.placeholder_narx;
+            document.getElementById('izohInput').placeholder = t.placeholder_izoh;
+
+            // Save language preference
+            localStorage.setItem('karzinkaLang', lang);
+            currentLang = lang;
+        }
+
+        // Toggle language: lotin <-> kiril
+        langBtn.addEventListener('click', function() {
+            const nextLang = currentLang === 'lotin' ? 'kiril' : 'lotin';
+            applyLanguage(nextLang);
+        });
+
+        // Apply initial language (default: kiril)
+        applyLanguage(currentLang);
+    })();
+
+    // =============================================
+    // 3. AUTO CALCULATE WEIGHT (optional)
+    // =============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const turSelect = document.getElementById('turSelect');
+        const miqdorInput = document.getElementById('miqdorInput');
+
+        if (turSelect && miqdorInput) {
+            turSelect.addEventListener('change', function() {
+                const selected = this.options[this.selectedIndex];
+                if (selected && selected.dataset.vazn) {
+                    // Optionally show weight info
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

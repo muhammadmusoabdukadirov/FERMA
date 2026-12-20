@@ -1,0 +1,989 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📦 Pampers ombori | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+            --surface-0: #e8f5e6;
+            --surface-1: #ffffff;
+            --surface-2: #f0f7ee;
+            --text-primary: #1a3a1a;
+            --text-secondary: #2d5a2d;
+            --text-muted: #6a8a6a;
+            --text-success: #16a34a;
+            --text-warning: #ca8a04;
+            --text-danger: #dc2626;
+            --text-accent: #d4af37;
+            --border: #cde0cd;
+            --border-strong: #b0ccb0;
+            --border-accent: #d4af37;
+            --fill-accent: #d4af37;
+            --fill-accent-hover: #e6c556;
+            --on-accent: #1a3a1a;
+            --fill-field: #ffffff;
+            --bg-accent: rgba(212, 175, 55, 0.12);
+            --bg-success: #dcfce7;
+            --bg-danger: #fee2e2;
+            --radius: 10px;
+            --shadow: 0 2px 12px rgba(0,30,0,0.06);
+            --radius-lg: 16px;
+        }
+
+        body.night-mode {
+            --surface-0: #0a1a0a;
+            --surface-1: #0f2a0f;
+            --surface-2: #0a1a0a;
+            --text-primary: #e5e7eb;
+            --text-secondary: #94a3b8;
+            --text-muted: #4a6a4a;
+            --border: #1a3a1a;
+            --border-strong: #2a4a2a;
+            --fill-field: #0a1a0a;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--surface-0);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 16px;
+            padding-bottom: 80px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .mode-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--fill-accent);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--on-accent);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mode-btn:hover { transform: scale(1.08); }
+        .mode-btn:active { transform: scale(0.92); }
+
+        .page { 
+            max-width: 1300px; 
+            margin: 0 auto; 
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: linear-gradient(135deg, #1a5a1a, #2d7a2d);
+            padding: 14px 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid #d4af37;
+            transition: background 0.3s;
+        }
+        body.night-mode .topbar {
+            background: linear-gradient(135deg, #0a2a0a, #1a4a1a);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .topbar-left i {
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+        .topbar-left h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* ===== TOPBAR TUGMALAR - MOBIL UCHUN ===== */
+        .topbar-right {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tbtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+        }
+        .tbtn:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+        .tbtn:active { transform: scale(0.96); }
+        .tbtn.accent {
+            background: #d4af37;
+            color: #1a3a1a;
+            border-color: #d4af37;
+        }
+        .tbtn.accent:hover { background: #e6c556; }
+
+        /* ===== MOBIL UCHUN MAXSUS GRID ===== */
+        .topbar-mobile-grid {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 10px;
+        }
+
+        .topbar-mobile-grid .grid-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .topbar-mobile-grid .grid-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .topbar-mobile-grid .grid-row .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .topbar-mobile-grid .tbtn {
+            justify-content: center;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            width: 100%;
+        }
+
+        .topbar-mobile-grid .tbtn.accent {
+            background: #d4af37;
+            color: #1a3a1a;
+            border-color: #d4af37;
+        }
+        .topbar-mobile-grid .tbtn.accent:hover {
+            background: #e6c556;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+        .stat {
+            background: var(--surface-1);
+            border-radius: var(--radius-lg);
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            border-left: 4px solid #d4af37;
+        }
+        .stat:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,30,0,0.08); }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .stat-val.green { color: var(--text-success); }
+        .stat-val.amber { color: var(--text-warning); }
+        .stat-val i { color: #d4af37; font-size: 1rem; }
+
+        /* ===== LAYOUT ===== */
+        .layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        /* ===== PANEL ===== */
+        .panel {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: background 0.3s, border 0.3s;
+        }
+        .panel-head {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            transition: background 0.3s, color 0.3s;
+        }
+        .panel-head i { color: #d4af37; }
+
+        .form-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .fgroup {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .flabel {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .flabel i { color: #d4af37; margin-right: 4px; }
+        .fgroup select, .fgroup input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-strong);
+            background: var(--fill-field);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+            min-height: 42px;
+        }
+        .fgroup select:focus, .fgroup input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        .currency-toggle {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 6px 0;
+            flex-wrap: wrap;
+        }
+        .currency-toggle label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .currency-toggle input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #d4af37;
+            cursor: pointer;
+            min-height: auto;
+        }
+        .currency-toggle input[type="radio"]:checked + span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .sell-btn {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(135deg, #1a5a1a, #2d7a2d);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+            border: 1px solid #d4af37;
+            min-height: 48px;
+        }
+        .sell-btn:hover { 
+            background: linear-gradient(135deg, #2d7a2d, #3a9a3a); 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(26,90,26,0.2); 
+        }
+        .sell-btn:active { transform: scale(0.97); }
+
+        /* ===== YUKLAR ===== */
+        .yuklar-wrap { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 0; 
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .yuklar-wrap::-webkit-scrollbar { width: 4px; }
+        .yuklar-wrap::-webkit-scrollbar-track { background: var(--surface-2); }
+        .yuklar-wrap::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .yuk-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .yuk-row:last-child { border-bottom: none; }
+        .yuk-row:hover { background: var(--surface-2); }
+        .yuk-row.selected { 
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 3px solid #d4af37;
+        }
+        .yuk-row.sold { opacity: 0.45; }
+
+        .yuk-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .yuk-row.selected .yuk-num {
+            background: #d4af37;
+            color: #1a3a1a;
+            border-color: #d4af37;
+        }
+
+        .yuk-main { min-width: 0; }
+        .yuk-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .yuk-meta {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .yuk-right { 
+            text-align: right; 
+            flex-shrink: 0; 
+        }
+        .yuk-qolgan {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .yuk-qolgan.ok { color: var(--text-success); }
+        .yuk-qolgan.low { color: var(--text-warning); }
+        .yuk-qolgan.empty { color: var(--text-danger); }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 500;
+        }
+        .badge.aktiv { background: #dcfce7; color: #16a34a; }
+        .badge.sotilgan { background: #fee2e2; color: #dc2626; }
+        body.night-mode .badge.aktiv { background: #1a3a1a; color: #4ade80; }
+        body.night-mode .badge.sotilgan { background: #3a1a1a; color: #f87171; }
+
+        .empty-state {
+            padding: 2.5rem 1rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 12px; display: block; opacity: 0.4; }
+        .empty-state a { color: #d4af37; text-decoration: none; font-weight: 500; }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .msg.success { background: #dcfce7; color: #16a34a; border-left: 4px solid #16a34a; }
+        .msg.error { background: #fee2e2; color: #dc2626; border-left: 4px solid #dc2626; }
+        body.night-mode .msg.success { background: #1a2a1a; color: #4ade80; }
+        body.night-mode .msg.error { background: #2a1a1a; color: #f87171; }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 992px) {
+            .layout { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* ===== MOBIL - 768px ===== */
+        @media (max-width: 768px) {
+            body { padding: 12px; padding-bottom: 70px; }
+
+            .topbar { 
+                flex-direction: column; 
+                align-items: stretch; 
+                padding: 12px 16px;
+            }
+            .topbar-left { 
+                justify-content: center; 
+            }
+            .topbar-left h1 { font-size: 1rem; }
+
+            /* Desktop tugmalarni yashirish */
+            .topbar-right {
+                display: none;
+            }
+
+            /* Mobil grid ko'rsatish */
+            .topbar-mobile-grid {
+                display: block;
+            }
+
+            .stats { 
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .stat { padding: 0.7rem 0.8rem; }
+            .stat-val { font-size: 1.2rem; }
+            .stat-label { font-size: 0.6rem; }
+
+            .panel-head { font-size: 0.75rem; padding: 8px 14px; }
+            .form-body { padding: 14px; gap: 8px; }
+
+            .fgroup select, .fgroup input {
+                padding: 7px 10px;
+                font-size: 0.8rem;
+                min-height: 38px;
+            }
+
+            .sell-btn {
+                padding: 10px;
+                font-size: 0.8rem;
+                min-height: 42px;
+            }
+
+            .currency-toggle {
+                gap: 14px;
+            }
+            .currency-toggle label {
+                font-size: 0.75rem;
+            }
+
+            .yuk-row {
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .yuk-name { font-size: 0.8rem; }
+            .yuk-meta { font-size: 0.6rem; }
+            .yuk-qolgan { font-size: 0.8rem; }
+
+            .mode-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+            .mode-toggle {
+                bottom: 14px;
+                right: 14px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 8px; padding-bottom: 60px; }
+
+            .stats { 
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .stat { 
+                padding: 0.6rem 0.7rem;
+                border-radius: var(--radius);
+            }
+            .stat-val { font-size: 1rem; }
+            .stat-label { font-size: 0.55rem; }
+
+            .topbar-left i { font-size: 1.2rem; }
+            .topbar-left h1 { font-size: 0.85rem; }
+
+            /* Mobil grid tugmalar kattaroq */
+            .topbar-mobile-grid .tbtn {
+                padding: 12px 10px;
+                font-size: 0.75rem;
+            }
+            .topbar-mobile-grid .grid-row {
+                gap: 5px;
+                margin-bottom: 5px;
+            }
+            .topbar-mobile-grid {
+                padding-top: 8px;
+                margin-top: 8px;
+            }
+
+            .panel { border-radius: var(--radius); }
+            .panel-head { font-size: 0.65rem; padding: 6px 12px; }
+            .form-body { padding: 10px; gap: 6px; }
+
+            .fgroup select, .fgroup input {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+                min-height: 34px;
+                border-radius: 8px;
+            }
+            .flabel { font-size: 0.6rem; }
+
+            .sell-btn {
+                padding: 8px;
+                font-size: 0.75rem;
+                min-height: 38px;
+                border-radius: 8px;
+            }
+
+            .currency-toggle {
+                gap: 10px;
+            }
+            .currency-toggle label {
+                font-size: 0.7rem;
+            }
+            .currency-toggle input[type="radio"] {
+                width: 16px;
+                height: 16px;
+            }
+
+            .yuk-row {
+                padding: 6px 10px;
+                gap: 6px;
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .yuk-num {
+                width: 22px;
+                height: 22px;
+                font-size: 0.55rem;
+                margin: 0 auto;
+            }
+            .yuk-right { text-align: center; }
+            .yuk-name { font-size: 0.75rem; }
+            .yuk-meta { font-size: 0.55rem; justify-content: center; }
+            .yuk-qolgan { font-size: 0.75rem; }
+
+            .badge { font-size: 0.5rem; padding: 1px 8px; }
+
+            .mode-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+            .mode-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .msg {
+                font-size: 0.7rem;
+                padding: 8px 12px;
+            }
+
+            .empty-state { padding: 2rem 1rem; }
+            .empty-state i { font-size: 2rem; }
+            .empty-state p { font-size: 0.85rem; }
+
+            .yuklar-wrap { max-height: 350px; }
+        }
+
+        @media (max-width: 360px) {
+            .stats { grid-template-columns: 1fr; }
+            .topbar-mobile-grid .grid-row {
+                grid-template-columns: 1fr;
+            }
+            .topbar-mobile-grid .grid-row .full-width {
+                grid-column: 1;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, .yuk-row {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn" aria-label="Tun rejimi">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="page">
+        <!-- ===== TOPBAR ===== -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <i class="fas fa-box"></i>
+                <h1>📦 Pampers ombori</h1>
+            </div>
+            
+            <!-- Desktop tugmalar -->
+            <div class="topbar-right">
+                <a href="{% url 'yuk_qoshish' %}" class="tbtn accent">
+                    <i class="fas fa-plus"></i> <span>Yuk qo'shish</span>
+                </a>
+                <a href="{% url 'yuk_tarix' %}" class="tbtn">
+                    <i class="fas fa-history"></i> <span>Haydovchi tarix</span>
+                </a>
+                <a href="{% url 'yuk_haridlar' %}" class="tbtn">
+                    <i class="fas fa-shopping-cart"></i> <span>Haridlar</span>
+                </a>
+                <a href="{% url 'index' %}" class="tbtn">
+                    <i class="fas fa-home"></i> <span>Bosh</span>
+                </a>
+                <a href="{% url 'yillar_tarixi' %}" class="tbtn">
+                    <i class="fas fa-calendar-alt"></i> <span>Yillar</span>
+                </a>
+            </div>
+
+            <!-- ===== MOBIL GRID TUGMALAR ===== -->
+            <div class="topbar-mobile-grid">
+                <div class="grid-row">
+                    <a href="{% url 'yuk_haridlar' %}" class="tbtn">
+                        <i class="fas fa-shopping-cart"></i> Haridlar
+                    </a>
+                    <a href="{% url 'yillar_tarixi' %}" class="tbtn">
+                        <i class="fas fa-calendar-alt"></i> Yillar
+                    </a>
+                </div>
+                <div class="grid-row">
+                    <a href="{% url 'index' %}" class="tbtn">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                    <a href="{% url 'yuk_tarix' %}" class="tbtn">
+                        <i class="fas fa-history"></i> Haydovchi tarix
+                    </a>
+                </div>
+                <div class="grid-row">
+                    <a href="{% url 'yuk_qoshish' %}" class="tbtn accent full-width">
+                        <i class="fas fa-plus"></i> Yuk qo'shish
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== STATISTIKA ===== -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-arrow-down"></i> Kelgan</div>
+                <div class="stat-val">{{ jami_kelgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-arrow-up" style="color:#16a34a"></i> Sotilgan</div>
+                <div class="stat-val green">{{ jami_sotilgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-box" style="color:#ca8a04"></i> Qolgan</div>
+                <div class="stat-val amber">{{ jami_qolgan }} <i class="fas fa-box"></i></div>
+            </div>
+        </div>
+
+        <!-- ===== XABARLAR ===== -->
+        <div id="msgArea">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="msg {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- ===== LAYOUT ===== -->
+        <div class="layout">
+            <!-- SOTUV FORMASI -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span><i class="fas fa-dollar-sign" style="color:#d4af37;"></i> Yuk sotish</span>
+                    <span style="font-size:0.65rem;font-weight:400;color:var(--text-muted);">
+                        <i class="fas fa-info-circle"></i> Qolgan yuklar
+                    </span>
+                </div>
+                <div class="form-body">
+                    <div class="fgroup">
+                        <span class="flabel"><i class="fas fa-box"></i> Yuk tanlang</span>
+                        <select id="yukSelect">
+                            <option value="">— Yuk tanlang —</option>
+                            {% for yuk in yuklar %}
+                                <option value="{{ yuk.id }}" data-qolgan="{{ yuk.qolgan_miqdor }}">
+                                    {{ yuk.kim_olib_keldi }} — {{ yuk.kelgan_miqdor }} dona (Qolgan: {{ yuk.qolgan_miqdor }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="fgroup">
+                        <span class="flabel"><i class="fas fa-user"></i> Mijoz ismi</span>
+                        <input type="text" id="mijozIsmi" placeholder="To'liq ismi" required>
+                    </div>
+                    <div class="fgroup">
+                        <span class="flabel"><i class="fas fa-phone"></i> Telefon raqam</span>
+                        <input type="text" id="mijozTel" placeholder="+998 xx xxx xx xx" value="+998 ">
+                    </div>
+                    <div class="fgroup">
+                        <span class="flabel"><i class="fas fa-boxes"></i> Nechta karopka sotmoqchisiz?</span>
+                        <input type="number" id="miqdor" placeholder="0" min="1" required>
+                    </div>
+
+                    <div class="currency-toggle">
+                        <label>
+                            <input type="radio" name="currency" value="uzs" checked>
+                            <span>🇺🇿 So'm</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="currency" value="usd">
+                            <span>🇺🇸 Dollar</span>
+                        </label>
+                    </div>
+
+                    <div class="fgroup" id="narxGroup">
+                        <span class="flabel"><i class="fas fa-money-bill-wave"></i> Narxi <span style="font-weight:400;color:var(--text-muted);">(ixtiyoriy)</span></span>
+                        <input type="number" id="narx" placeholder="0" step="0.01" min="0">
+                    </div>
+                    <div class="fgroup">
+                        <span class="flabel"><i class="fas fa-pen"></i> Izoh (nasiya uchun)</span>
+                        <input type="text" id="izoh" placeholder="Masalan: Nasiya 200$ 1 oyga">
+                    </div>
+
+                    <button class="sell-btn" onclick="sotish()">
+                        <i class="fas fa-check"></i> Sotish
+                    </button>
+                </div>
+            </div>
+
+            <!-- YUKLAR RO'YXATI -->
+            <div class="panel">
+                <div class="panel-head" style="justify-content:space-between">
+                    <span style="display:flex;align-items:center;gap:8px">
+                        <i class="fas fa-list" style="color:#d4af37;"></i> Kelgan yuklar
+                    </span>
+                    <span style="font-size:0.7rem;font-weight:400;color:var(--text-muted)">
+                        {{ yuklar|length }} ta yuk
+                    </span>
+                </div>
+                <div class="yuklar-wrap" id="yuklarList">
+                    {% for yuk in yuklar %}
+                    <div class="yuk-row {% if yuk.qolgan_miqdor == 0 %}sold{% endif %}" 
+                         onclick="rowTanlash(this,'{{ yuk.id }}')" 
+                         data-id="{{ yuk.id }}">
+                        <div class="yuk-num">{{ forloop.counter }}</div>
+                        <div class="yuk-main">
+                            <div class="yuk-name">{{ yuk.kim_olib_keldi }}</div>
+                            <div class="yuk-meta">
+                                <span>{{ yuk.kelgan_miqdor }} dona</span>
+                                <span>· {{ yuk.kelgan_sana|date:"d.m.Y H:i" }}</span>
+                                {% if yuk.qolgan_miqdor == 0 %}
+                                    <span class="badge sotilgan">Sotilgan</span>
+                                {% else %}
+                                    <span class="badge aktiv">Aktiv</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="yuk-right">
+                            <div class="yuk-qolgan 
+                                {% if yuk.qolgan_miqdor == 0 %}empty
+                                {% elif yuk.qolgan_miqdor < 20 %}low
+                                {% else %}ok{% endif %}">
+                                {{ yuk.qolgan_miqdor }} dona
+                            </div>
+                            <div style="font-size:0.55rem;color:var(--text-muted)">sotilgan: {{ yuk.sotilgan_miqdor }}</div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <i class="fas fa-box"></i>
+                        <p>Hech qanday yuk mavjud emas</p>
+                        <a href="{% url 'yuk_qoshish' %}"><i class="fas fa-plus"></i> Birinchi yukni qo'shing</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        const saved = localStorage.getItem('theme');
+        if (saved === 'night') {
+            body.classList.add('night-mode');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('night-mode');
+            const isNight = body.classList.contains('night-mode');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ===== ROW TANLASH =====
+        function rowTanlash(el, id) {
+            document.querySelectorAll('.yuk-row').forEach(r => r.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('yukSelect').value = id;
+        }
+
+        // ===== YUK TANLANGANDA =====
+        document.getElementById('yukSelect').addEventListener('change', function() {
+            const id = this.value;
+            document.querySelectorAll('.yuk-row').forEach(r => {
+                r.classList.toggle('selected', r.dataset.id === id);
+            });
+        });
+
+        // ===== TELEFON +998 =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const telInput = document.getElementById('mijozTel');
+            if (telInput) {
+                telInput.addEventListener('focus', function() {
+                    if (!this.value.startsWith('+998 ')) {
+                        this.value = '+998 ';
+                    }
+                });
+                if (!telInput.value) {
+                    telInput.value = '+998 ';
+                }
+            }
+        });
+
+        // ===== SOTISH =====
+        function sotish() {
+            const yuk = document.getElementById('yukSelect').value;
+            const mijoz = document.getElementById('mijozIsmi').value.trim();
+            const miqdor = document.getElementById('miqdor').value;
+            const area = document.getElementById('msgArea');
+
+            if (!yuk || !mijoz || !miqdor) {
+                area.innerHTML = '<div class="msg error"><i class="fas fa-exclamation-circle"></i> Yuk, mijoz ismi va miqdorni to\'ldiring!</div>';
+                setTimeout(() => area.innerHTML = '', 4000);
+                return;
+            }
+
+            const select = document.getElementById('yukSelect');
+            const option = select.querySelector(`option[value="${yuk}"]`);
+            const qolgan = parseInt(option ? option.dataset.qolgan : 0);
+            const miqdorInt = parseInt(miqdor);
+
+            if (miqdorInt > qolgan) {
+                area.innerHTML = `<div class="msg error"><i class="fas fa-exclamation-circle"></i> Yetarlicha yuk yo‘q! Qolgan: ${qolgan} dona, siz: ${miqdor} dona so‘rayapsiz</div>`;
+                setTimeout(() => area.innerHTML = '', 4000);
+                return;
+            }
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = window.location.href;
+            
+            const csrf = document.createElement('input');
+            csrf.type = 'hidden';
+            csrf.name = 'csrfmiddlewaretoken';
+            csrf.value = '{{ csrf_token }}';
+            form.appendChild(csrf);
+
+            const currency = document.querySelector('input[name="currency"]:checked');
+            const valyuta = currency ? currency.value : 'uzs';
+
+            const inputs = ['yuk_id', 'mijoz_ismi', 'mijoz_telefon', 'miqdor', 'narx', 'izoh', 'valyuta'];
+            const values = [yuk, mijoz, document.getElementById('mijozTel').value, miqdor, document.getElementById('narx').value, document.getElementById('izoh').value, valyuta];
+            
+            inputs.forEach((name, i) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = values[i] || '';
+                form.appendChild(input);
+            });
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+</html>

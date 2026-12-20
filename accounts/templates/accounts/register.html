@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: #d4af37;
+            background: #1e562e;
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        h2 {
+            color: #1e562e;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7a8b76;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1e562e;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        label i {
+            margin-right: 8px;
+            color: #d4af37;
+        }
+
+        .required-star {
+            color: #dc3545;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        input:hover {
+            border-color: #d4af37;
+        }
+
+        /* Promo kod inputi uchun maxsus rang */
+        .promo-input {
+            background: #fef9e6;
+            border-color: #d4af37;
+        }
+
+        .promo-input:focus {
+            border-color: #1e562e;
+            box-shadow: 0 0 0 3px rgba(30, 86, 46, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            color: #1e562e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .login-link a {
+            color: #1e562e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            color: #d4af37;
+        }
+
+        .errorlist {
+            color: #dc3545;
+            font-size: 0.8rem;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .help-text {
+            color: #7a8b76;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+
+        .promo-help {
+            background: #e8f5e9;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-top: 5px;
+            font-size: 0.7rem;
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error, .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            input {
+                padding: 10px 14px;
+            }
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            flex: 1;
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            color: #7a8b76;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            z-index: 10;
+        }
+
+        .toggle-password:hover {
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+        </div>
+        
+        <h2>Ro'yxatdan o'tish</h2>
+        <div class="subtitle">Ferma tizimiga xush kelibsiz</div>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <!-- Username -->
+            <div class="form-group">
+                <label for="id_username">
+                    <i class="fas fa-user"></i> Foydalanuvchi nomi
+                    <span class="required-star">*</span>
+                </label>
+                <input type="text" name="username" id="id_username" class="form-control" placeholder="admin123" required>
+                {% if form.username.errors %}
+                <ul class="errorlist">
+                    {% for error in form.username.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <div class="help-text">150 belgidan oshmasligi kerak. Faqat harflar, raqamlar va @/./+/-/_ belgilari</div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="id_email">
+                    <i class="fas fa-envelope"></i> Email manzil
+                    <span class="required-star">*</span>
+                </label>
+                <input type="email" name="email" id="id_email" class="form-control" placeholder="manzil@example.com" required>
+                {% if form.email.errors %}
+                <ul class="errorlist">
+                    {% for error in form.email.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+            <!-- Telefon (ixtiyoriy) -->
+            <div class="form-group">
+                <label for="id_phone">
+                    <i class="fas fa-phone"></i> Telefon raqam (ixtiyoriy)
+                </label>
+                <input type="text" name="phone" id="id_phone" class="form-control" placeholder="+998 90 123 45 67">
+                {% if form.phone.errors %}
+                <ul class="errorlist">
+                    {% for error in form.phone.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+            <!-- PROMO KOD (ixtiyoriy) - MUHIM QISM -->
+            <div class="form-group">
+                <label for="id_promo_code">
+                    <i class="fas fa-key"></i> Promo kod (ixtiyoriy)
+                </label>
+                <input type="text" name="promo_code" id="id_promo_code" class="form-control promo-input" placeholder="Agar kodingiz bo'lsa kiriting">
+                <div class="promo-help">
+                    <i class="fas fa-info-circle"></i>
+                    Admin tomonidan berilgan kodni kiriting. Agar kodingiz bo'lmasa, bo'sh qoldiring.
+                </div>
+                {% if form.promo_code.errors %}
+                <ul class="errorlist">
+                    {% for error in form.promo_code.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+            <!-- Parol -->
+            <div class="form-group">
+                <label for="id_password1">
+                    <i class="fas fa-lock"></i> Parol
+                    <span class="required-star">*</span>
+                </label>
+                <div class="password-wrapper">
+                    <input type="password" name="password1" id="id_password1" class="form-control" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" data-target="id_password1">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                </div>
+                {% if form.password1.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password1.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <div class="help-text">Kamida 8 belgi. Foydalanuvchi nomi yoki emailga o'xshamasligi kerak.</div>
+            </div>
+
+            <!-- Parolni tasdiqlash -->
+            <div class="form-group">
+                <label for="id_password2">
+                    <i class="fas fa-key"></i> Parolni tasdiqlang
+                    <span class="required-star">*</span>
+                </label>
+                <div class="password-wrapper">
+                    <input type="password" name="password2" id="id_password2" class="form-control" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" data-target="id_password2">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                </div>
+                {% if form.password2.errors %}
+                <ul class="errorlist">
+                    {% for error in form.password2.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            
+            <button type="submit">
+                <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+            </button>
+        </form>
+
+        <div class="login-link">
+            <i class="fas fa-sign-in-alt"></i> Akkauntingiz bormi? 
+            <a href="{% url 'accounts:login' %}">Kirish</a>
+        </div>
+    </div>
+
+    <script>
+        // Parolni ko'rish/kiritish tugmasi
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

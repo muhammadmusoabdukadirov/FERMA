@@ -1,0 +1,1211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>BOYMATOVLAR FERMASI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+ 
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #747474 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+ 
+        body.night-mode {
+            background: linear-gradient(145deg, #0a1628 0%, #0d2a1a 100%);
+            color: #e5e7eb;
+        }
+ 
+        /* ===== GLASSMORPHISM EFFECT ===== */
+        .glass {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+ 
+        body.night-mode .glass {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+ 
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+ 
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 30px 16px 25px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, rgba(30, 86, 46, 0.85), rgba(10, 46, 26, 0.90));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        body.night-mode .header {
+            background: linear-gradient(135deg, rgba(22, 101, 52, 0.75), rgba(34, 197, 94, 0.25));
+        }
+ 
+        .header::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 100px;
+            right: -10px;
+            bottom: -20px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+ 
+        .header::after {
+            content: '🍇';
+            position: absolute;
+            font-size: 80px;
+            left: -10px;
+            top: -20px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+ 
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+ 
+        .header h1 i {
+            color: #f5c542;
+            margin-right: 8px;
+        }
+ 
+        .header p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+ 
+        /* ===== USER MENU (PROFIL / AUTH) ===== */
+        .user-menu {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 5;
+        }
+ 
+        .profile-leaf {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 5px 14px 5px 6px;
+            border-radius: 50px 30px 30px 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+ 
+        .profile-leaf:hover {
+            background: rgba(255, 255, 255, 0.20);
+            transform: scale(1.03);
+        }
+ 
+        .leaf-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #f5e2b0, #d4af37);
+            border-radius: 50% 60% 50% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-8deg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+ 
+        .leaf-icon i {
+            font-size: 1.2rem;
+            color: #3b1e1e;
+            transform: rotate(8deg);
+        }
+ 
+        .profile-info {
+            color: #fff;
+        }
+ 
+        .profile-name {
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+ 
+        .profile-role {
+            font-size: 0.55rem;
+            opacity: 0.75;
+        }
+ 
+        .auth-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+ 
+        .auth-btn {
+            padding: 7px 16px;
+            border-radius: 40px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+ 
+        .auth-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateY(-2px);
+        }
+ 
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+ 
+        .stat-card {
+            border-radius: 22px;
+            padding: 20px 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+ 
+        body.night-mode .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+ 
+        .stat-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            border-color: rgba(212, 175, 55, 0.25);
+        }
+ 
+        body.night-mode .stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(212, 175, 55, 0.15);
+        }
+ 
+        .stat-icon {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 6px;
+            display: block;
+        }
+ 
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e3a2f;
+            line-height: 1.2;
+        }
+ 
+        body.night-mode .stat-number {
+            color: #86efac;
+        }
+ 
+        .stat-label {
+            color: #5a6e56;
+            font-weight: 500;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+ 
+        body.night-mode .stat-label {
+            color: #94a3b8;
+        }
+ 
+        /* ===== BUTTONS ===== */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            background: rgba(212, 175, 55, 0.90);
+            color: #1e562e;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(4px);
+            width: 100%;
+            min-height: 44px;
+        }
+ 
+        .btn-link:hover {
+            background: #f5c542;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+        }
+ 
+        .btn-link i {
+            font-size: 0.9rem;
+        }
+ 
+        .btn-pharmacy {
+            background: rgba(139, 92, 246, 0.85);
+            color: #fff;
+        }
+ 
+        .btn-pharmacy:hover {
+            background: #7c3aed;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.30);
+        }
+ 
+        .btn-users {
+            background: rgba(15, 23, 42, 0.80);
+            color: #fff;
+        }
+ 
+        .btn-users:hover {
+            background: #1e293b;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.30);
+        }
+ 
+        .btn-karzinka {
+            background: rgba(212, 132, 55, 0.90);
+            color: #fff;
+        }
+ 
+        .btn-karzinka:hover {
+            background: #b9662c;
+            box-shadow: 0 8px 20px rgba(212, 132, 55, 0.30);
+        }
+ 
+        .btn-sotuv {
+            background: rgba(34, 139, 87, 0.90);
+            color: #fff;
+        }
+ 
+        .btn-sotuv:hover {
+            background: #1a8f5c;
+            box-shadow: 0 8px 20px rgba(34, 139, 87, 0.30);
+        }
+ 
+        .btn-chiqim {
+            background: rgba(220, 38, 38, 0.85);
+            color: #fff;
+        }
+ 
+        .btn-chiqim:hover {
+            background: #dc2626;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.30);
+        }
+ 
+        /* ===== ROLE BADGES ===== */
+        .role-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0 30px;
+        }
+ 
+        .role-badge {
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+ 
+        body.night-mode .role-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #e5e7eb;
+        }
+ 
+        .role-badge:hover {
+            transform: translateY(-2px);
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.18);
+        }
+ 
+        .role-badge i {
+            font-size: 1rem;
+        }
+ 
+        /* ===== SECTION ===== */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e562e;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 14px;
+            border-left: 4px solid #d4af37;
+        }
+ 
+        body.night-mode .section-title {
+            color: #22c55e;
+        }
+ 
+        /* ===== RECORDS GRID ===== */
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+ 
+        .record-card {
+            border-radius: 22px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+ 
+        body.night-mode .record-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+ 
+        .record-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(212, 175, 55, 0.20);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+ 
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+ 
+        .record-type {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e562e;
+            padding: 3px 12px;
+            border-radius: 30px;
+            background: rgba(236, 249, 236, 0.4);
+            backdrop-filter: blur(4px);
+        }
+ 
+        body.night-mode .record-type {
+            color: #86efac;
+            background: rgba(22, 101, 52, 0.3);
+        }
+ 
+        .record-icon {
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+ 
+        .record-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+ 
+        body.night-mode .record-detail {
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+ 
+        .record-detail:last-child {
+            border-bottom: none;
+        }
+ 
+        .detail-label {
+            color: #6a7e66;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+ 
+        body.night-mode .detail-label {
+            color: #94a3b8;
+        }
+ 
+        .detail-value {
+            font-weight: 700;
+            color: #2c5e2c;
+            font-size: 0.9rem;
+        }
+ 
+        body.night-mode .detail-value {
+            color: #86efac;
+        }
+ 
+        .price-tag {
+            display: inline-block;
+            background: rgba(30, 86, 46, 0.80);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+ 
+        /* ===== TABLE ===== */
+        .gardeners-table {
+            border-radius: 22px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+ 
+        body.night-mode .gardeners-table {
+            background: rgba(255, 255, 255, 0.02);
+        }
+ 
+        .table-header {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr 1fr 1.2fr;
+            background: rgba(30, 86, 46, 0.60);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 14px 18px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+ 
+        body.night-mode .table-header {
+            background: rgba(22, 101, 52, 0.40);
+        }
+ 
+        .table-row {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr 1fr 1.2fr;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: background 0.3s ease;
+            font-size: 0.85rem;
+        }
+ 
+        body.night-mode .table-row {
+            border-color: rgba(255, 255, 255, 0.04);
+        }
+ 
+        .table-row:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+ 
+        body.night-mode .table-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+ 
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 16px 20px;
+            margin-top: 30px;
+            color: #ffffff;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.85rem;
+        }
+ 
+        body.night-mode footer {
+            color: #94a3b8;
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+ 
+        /* ===== MODE + LANG TOGGLE ===== */
+        .mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+ 
+        .mode-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            color: #1e562e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+        .mode-btn:hover {
+            transform: scale(1.08) rotate(8deg);
+            background: #f5c542;
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.30);
+        }
+ 
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+ 
+        .lang-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(30, 86, 46, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 0.3px;
+            flex-direction: column;
+            gap: 1px;
+            line-height: 1;
+        }
+ 
+        .lang-btn i {
+            font-size: 0.8rem;
+        }
+ 
+        .lang-btn:hover {
+            transform: scale(1.08);
+            background: #1e562e;
+            box-shadow: 0 12px 35px rgba(30, 86, 46, 0.35);
+        }
+ 
+        .lang-btn:active {
+            transform: scale(0.92);
+        }
+ 
+        /* ============================================================ */
+        /* ===== MOBILE RESPONSIVE ===== */
+        /* ============================================================ */
+ 
+        /* Tablet - 768px va undan kichik */
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+ 
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+ 
+            .header {
+                padding: 20px 14px 18px;
+                border-radius: 22px;
+            }
+ 
+            .header h1 {
+                font-size: 1.5rem;
+            }
+ 
+            .header p {
+                font-size: 0.8rem;
+            }
+ 
+            .user-menu {
+                margin-bottom: 10px;
+            }
+ 
+            .profile-leaf {
+                padding: 4px 12px 4px 5px;
+            }
+ 
+            .leaf-icon {
+                width: 30px;
+                height: 30px;
+            }
+ 
+            .leaf-icon i {
+                font-size: 1rem;
+            }
+ 
+            .profile-name {
+                font-size: 0.7rem;
+            }
+ 
+            .profile-role {
+                font-size: 0.5rem;
+            }
+ 
+            .auth-btn {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+            }
+ 
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+ 
+            .stat-card {
+                padding: 16px 10px;
+                border-radius: 18px;
+            }
+ 
+            .stat-icon {
+                font-size: 1.5rem;
+                margin-bottom: 4px;
+            }
+ 
+            .stat-number {
+                font-size: 1.2rem;
+            }
+ 
+            .stat-label {
+                font-size: 0.65rem;
+            }
+ 
+            .btn-link {
+                font-size: 0.7rem;
+                padding: 8px 12px;
+                min-height: 38px;
+                margin-top: 8px;
+            }
+ 
+            .btn-link i {
+                font-size: 0.8rem;
+            }
+ 
+            .role-container {
+                gap: 8px;
+                margin: 14px 0 20px;
+            }
+ 
+            .role-badge {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+                gap: 6px;
+            }
+ 
+            .role-badge i {
+                font-size: 0.85rem;
+            }
+ 
+            .section-title {
+                font-size: 1.1rem;
+                padding-left: 10px;
+                margin-bottom: 14px;
+            }
+ 
+            .records-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+ 
+            .record-card {
+                padding: 16px;
+                border-radius: 18px;
+            }
+ 
+            .record-type {
+                font-size: 0.85rem;
+                padding: 2px 10px;
+            }
+ 
+            .record-icon {
+                font-size: 1.3rem;
+            }
+ 
+            .detail-label {
+                font-size: 0.7rem;
+            }
+ 
+            .detail-value {
+                font-size: 0.8rem;
+            }
+ 
+            /* JADVALNI KARTOCHKAGA AYLANTIRISH */
+            .table-header {
+                display: none;
+            }
+ 
+            .table-row {
+                display: block;
+                padding: 14px 16px;
+                border-radius: 16px;
+                margin-bottom: 10px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+            }
+ 
+            body.night-mode .table-row {
+                background: rgba(255, 255, 255, 0.03);
+            }
+ 
+            .table-row > div {
+                display: flex;
+                justify-content: space-between;
+                padding: 4px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            }
+ 
+            body.night-mode .table-row > div {
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+ 
+            .table-row > div:last-child {
+                border-bottom: none;
+            }
+ 
+            .table-row > div::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #6a7e66;
+                font-size: 0.7rem;
+            }
+ 
+            body.night-mode .table-row > div::before {
+                color: #94a3b8;
+            }
+ 
+            .gardeners-table {
+                border-radius: 18px;
+            }
+ 
+            footer {
+                font-size: 0.75rem;
+                padding: 20px 12px 16px;
+            }
+ 
+            .mode-toggle {
+                bottom: 14px;
+                right: 14px;
+                gap: 8px;
+            }
+ 
+            .mode-btn, .lang-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+ 
+            .lang-btn { font-size: 0.62rem; }
+        }
+ 
+        /* Kichik telefonlar - 480px */
+        @media (max-width: 480px) {
+            .container {
+                padding: 8px;
+            }
+ 
+            .header {
+                padding: 16px 10px 14px;
+                border-radius: 18px;
+            }
+ 
+            .header h1 {
+                font-size: 1.2rem;
+            }
+ 
+            .header p {
+                font-size: 0.7rem;
+            }
+ 
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+ 
+            .stat-card {
+                padding: 12px 8px;
+                border-radius: 14px;
+            }
+ 
+            .stat-icon {
+                font-size: 1.2rem;
+            }
+ 
+            .stat-number {
+                font-size: 1rem;
+            }
+ 
+            .stat-label {
+                font-size: 0.6rem;
+            }
+ 
+            .btn-link {
+                font-size: 0.6rem;
+                padding: 6px 10px;
+                min-height: 32px;
+                gap: 4px;
+            }
+ 
+            .btn-link i {
+                font-size: 0.7rem;
+            }
+ 
+            .role-badge {
+                font-size: 0.55rem;
+                padding: 4px 10px;
+            }
+ 
+            .role-badge i {
+                font-size: 0.7rem;
+            }
+ 
+            .section-title {
+                font-size: 0.95rem;
+                padding-left: 8px;
+                margin-bottom: 10px;
+            }
+ 
+            .record-card {
+                padding: 12px;
+                border-radius: 14px;
+            }
+ 
+            .record-type {
+                font-size: 0.75rem;
+            }
+ 
+            .record-icon {
+                font-size: 1.1rem;
+            }
+ 
+            .detail-label {
+                font-size: 0.6rem;
+            }
+ 
+            .detail-value {
+                font-size: 0.7rem;
+            }
+ 
+            .price-tag {
+                font-size: 0.65rem;
+                padding: 3px 10px;
+            }
+ 
+            .table-row {
+                padding: 10px 12px;
+                font-size: 0.7rem;
+            }
+ 
+            .table-row > div {
+                padding: 3px 0;
+                font-size: 0.7rem;
+            }
+ 
+            .table-row > div::before {
+                font-size: 0.6rem;
+            }
+ 
+            footer {
+                font-size: 0.65rem;
+                padding: 16px 10px 12px;
+                margin-top: 20px;
+            }
+ 
+            .mode-btn, .lang-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+ 
+            .lang-btn { font-size: 0.55rem; }
+ 
+            .mode-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+ 
+        /* Katta ekranlar uchun desktop */
+        @media (min-width: 769px) {
+            .table-row > div::before {
+                display: none;
+            }
+        }
+ 
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+ 
+        .stat-card,
+        .record-card,
+        .role-badge {
+            animation: fadeUp 0.5s ease forwards;
+        }
+ 
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.10s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.20s; }
+        .stat-card:nth-child(5) { animation-delay: 0.25s; }
+        .stat-card:nth-child(6) { animation-delay: 0.30s; }
+        .stat-card:nth-child(7) { animation-delay: 0.35s; }
+        .stat-card:nth-child(8) { animation-delay: 0.40s; }
+    </style>
+</head>
+<body>
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="lang-btn" id="langToggleBtn" aria-label="Tilni almashtirish" title="Tilni almashtirish">
+            <i class="fas fa-language"></i>
+            <span class="lang-label" id="langLabel">UZ</span>
+        </button>
+    </div>
+ 
+    <div class="container">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <!-- User Menu -->
+            <div class="user-menu">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}" class="profile-leaf">
+                        <div class="leaf-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-name">{{ user.username }}</div>
+                            <div class="profile-role i18n"
+                                 data-lat="{% if user.is_superuser %}Admin 👑{% elif user.role == 'boshliq' %}Boshliq ⭐{% elif user.role == 'bogbon' %}Bog'bon 🌱{% else %}Kuzatuvchi 👁️{% endif %}"
+                                 data-kr="{% if user.is_superuser %}Админ 👑{% elif user.role == 'boshliq' %}Бошлиқ ⭐{% elif user.role == 'bogbon' %}Боғбон 🌱{% else %}Кузатувчи 👁️{% endif %}">{% if user.is_superuser %}Admin 👑{% elif user.role == 'boshliq' %}Boshliq ⭐{% elif user.role == 'bogbon' %}Bog'bon 🌱{% else %}Kuzatuvchi 👁️{% endif %}</div>
+                        </div>
+                    </a>
+                {% else %}
+                    <div class="auth-buttons">
+                        <a href="{% url 'accounts:login' %}" class="auth-btn"><i class="fas fa-sign-in-alt"></i> <span class="i18n" data-lat="Kirish" data-kr="Кириш">Kirish</span></a>
+                        <a href="{% url 'accounts:register' %}" class="auth-btn"><i class="fas fa-user-plus"></i> <span class="i18n" data-lat="Ro‘yxat" data-kr="Рўйхат">Ro‘yxat</span></a>
+                    </div>
+                {% endif %}
+            </div>
+ 
+            <h1><i class="fas fa-leaf"></i> <span class="i18n" data-lat="BOYMATOVLAR FERMASI" data-kr="БОЙМАТОВЛАР ФЕРМАСИ">BOYMATOVLAR FERMASI</span></h1>
+            <p><span class="i18n" data-lat="📌 Professional ferma boshqaruvi — hosilingizni bir tizimda boshqaring" data-kr="📌 Профессионал ферма бошқаруви — ҳосилингизни бир тизимда бошқаринг">📌 Professional ferma boshqaruvi — hosilingizni bir tizimda boshqaring</span></p>
+        </div>
+ 
+        <!-- ===== STATS ===== -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-tractor"></i></span>
+                <div class="stat-number i18n" data-lat="Texnika" data-kr="Техника">Texnika</div>
+                <div class="stat-label i18n" data-lat="Ferma transportlari" data-kr="Ферма транспортлари">Ferma transportlari</div>
+                <a href="{% url 'transport_royxati' %}" class="btn-link"><i class="fas fa-truck"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span></a>
+            </div>
+ 
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-box"></i></div>
+                <div class="stat-number i18n" data-lat="📦 Pampers" data-kr="📦 Памперс">📦 Pampers</div>
+                <div class="stat-label i18n" data-lat="Yuk ombori boshqaruvi" data-kr="Юк омбори бошқаруви">Yuk ombori boshqaruvi</div>
+                <a href="{% url 'yuk_ombori' %}" class="btn-link">
+                    <i class="fas fa-boxes"></i> <span class="i18n" data-lat="Boshqarish" data-kr="Бошқариш">Boshqarish</span>
+                </a>
+            </div>
+ 
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-trophy"></i></span>
+                <div class="stat-number i18n" data-lat="Bog`bonlar" data-kr="Боғбонлар">Bog`bonlar</div>
+                <div class="stat-label i18n" data-lat="Bog'bonlar reytingi" data-kr="Боғбонлар рейтинги">Bog'bonlar reytingi</div>
+                <a href="{% url 'reyting_royxati' %}" class="btn-link"><i class="fas fa-chart-line"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span></a>
+            </div>
+ 
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-boxes"></i></span>
+                <div class="stat-number i18n" data-lat="Omborxona" data-kr="Омбархона">Omborxona</div>
+                <div class="stat-label i18n" data-lat="Uzum qabullari" data-kr="Узум қабуллари">Uzum qabullari</div>
+                <a href="{% url 'omborxona_holati' %}" class="btn-link"><i class="fas fa-warehouse"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span></a>
+            </div>
+ 
+            <div class="stat-card" style="border: 2px solid rgba(212, 175, 55, 0.3);">
+                <span class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #b9832c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-money-bill-wave"></i>
+                </span>
+                <div class="stat-number i18n" data-lat="Chiqimlar" data-kr="Чиқимлар">Chiqimlar</div>
+                <div class="stat-label i18n" data-lat="Boshliqlar chiqimlari" data-kr="Бошлиқлар чиқимлари">Boshliqlar chiqimlari</div>
+                <a href="{% url 'chiqim_royxati' %}" class="btn-link btn-chiqim">
+                    <i class="fas fa-arrow-right"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span>
+                </a>
+            </div>
+ 
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-hand-holding-usd"></i></span>
+                <div class="stat-number i18n" data-lat="Sotuv" data-kr="Сотув">Sotuv</div>
+                <div class="stat-label i18n" data-lat="UZUM SOTISH BO`LIMI" data-kr="УЗУМ СОТИШ БЎЛИМИ">UZUM SOTISH BO`LIMI</div>
+                <a href="{% url 'omborxona_sotuv' %}" class="btn-link btn-sotuv"><i class="fas fa-shopping-cart"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span></a>
+            </div>
+ 
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-users-cog"></i></span>
+                <div class="stat-number i18n" data-lat="Profil Egalari" data-kr="Профил Эгалари">Profil Egalari</div>
+                <div class="stat-label i18n" data-lat="Barcha foydalanuvchilarni boshqarish" data-kr="Барча фойдаланувчиларни бошқариш">Barcha foydalanuvchilarni boshqarish</div>
+                <a href="{% url 'accounts:admin_user_list' %}" class="btn-link btn-users"><i class="fas fa-user-edit"></i> <span class="i18n" data-lat="Boshqarish" data-kr="Бошқариш">Boshqarish</span></a>
+            </div>
+ 
+            <div class="stat-card">
+                <span class="stat-icon"><i class="fas fa-box-open"></i></span>
+                <div class="stat-number i18n" data-lat="Karzinka Yashik" data-kr="Қарзинка Яшик">Karzinka Yashik</div>
+                <div class="stat-label i18n" data-lat="Karzinka | Yashik" data-kr="Қарзинка | Яшик">Karzinka | Yashik</div>
+                <a href="{% url 'karzinka_ombori' %}" class="btn-link btn-karzinka"><i class="fas fa-warehouse"></i> <span class="i18n" data-lat="Ko'rish" data-kr="Кўриш">Ko'rish</span></a>
+            </div>
+        </div>
+ 
+        <!-- ===== ROLE BADGES ===== -->
+        <div class="role-container">
+            <div class="role-badge"><i class="fas fa-crown" style="color:#d4af37;"></i> <span class="i18n" data-lat="Hammasi Admin nazorati ostida" data-kr="Ҳаммаси Админ назорати остида">Hammasi Admin nazorati ostida</span></div>
+            <div class="role-badge"><i class="fas fa-seedling" style="color:#4c9a2a;"></i> <span class="i18n" data-lat="Bog'bon faqat o'z ma'lumotlarini boshqaradi" data-kr="Боғбон фақат ўз маълумотларини бошқаради">Bog'bon faqat o'z ma'lumotlarini boshqaradi</span></div>
+            <div class="role-badge"><i class="fas fa-star" style="color:#f5b042;"></i> <span class="i18n" data-lat="Boshliq hamma narsani ko'ra oladi" data-kr="Бошлиқ ҳамма нарсани кўра олади">Boshliq hamma narsani ko'ra oladi</span></div>
+        </div>
+ 
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            <i class="fas fa-vine"></i> <span class="i18n" data-lat="Boymatovlar Fermasi — Professional ferma boshqaruvi | 2026" data-kr="Бойматовлар Фермаси — Профессионал ферма бошқаруви | 2026">Boymatovlar Fermasi — Professional ferma boshqaruvi | 2026</span>
+            <div style="margin-top: 6px; font-size: 0.65rem; opacity:0.6;">
+                <i class="fas fa-code"></i> MuhammadMuso Abduqodirov | <span class="i18n" data-lat="IT Dasturchi" data-kr="IT Дастурчи">IT Dasturchi</span>
+            </div>
+        </footer>
+    </div>
+ 
+    <script>
+        // ===== DARK MODE =====
+        const modeBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+ 
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'night') {
+            body.classList.add('night-mode');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+ 
+        modeBtn.addEventListener('click', () => {
+            const isNight = body.classList.toggle('night-mode');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+ 
+        // ===== TIL ALMASHTIRISH (LOTIN / KIRILL) =====
+        const langBtn = document.getElementById('langToggleBtn');
+        const langLabel = document.getElementById('langLabel');
+ 
+        function applyLanguage(lang) {
+            document.querySelectorAll('.i18n').forEach(el => {
+                const text = lang === 'kr' ? el.getAttribute('data-kr') : el.getAttribute('data-lat');
+                if (text !== null && text !== undefined) {
+                    el.textContent = text;
+                }
+            });
+            langLabel.textContent = lang === 'kr' ? 'ЎЗ' : 'UZ';
+            document.documentElement.lang = lang === 'kr' ? 'uz-Cyrl' : 'uz';
+        }
+ 
+        let currentLang = localStorage.getItem('lang') || 'uz';
+        applyLanguage(currentLang);
+ 
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'kr' ? 'uz' : 'kr';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage(currentLang);
+        });
+ 
+        // ===== JADVAL MOBIL UCHUN DATALABEL QO'SHISH =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('.table-row');
+            const labelsLat = ['👤 Bog\'bon', '🍇 Uzum navi', '📏 Maydon', '📦 Hosil', '📊 25% ulush'];
+            const labelsKr = ['👤 Боғбон', '🍇 Узум нави', '📏 Майдон', '📦 Ҳосил', '📊 25% улуш'];
+ 
+            tableRows.forEach(row => {
+                const cells = row.querySelectorAll('div');
+                cells.forEach((cell, index) => {
+                    if (index < labelsLat.length) {
+                        cell.setAttribute('data-label-lat', labelsLat[index]);
+                        cell.setAttribute('data-label-kr', labelsKr[index]);
+                        cell.setAttribute('data-label', currentLang === 'kr' ? labelsKr[index] : labelsLat[index]);
+                    }
+                });
+            });
+ 
+            // Til almashganda jadval labellarini ham yangilash
+            langBtn.addEventListener('click', () => {
+                document.querySelectorAll('.table-row > div[data-label-lat]').forEach(cell => {
+                    cell.setAttribute('data-label', currentLang === 'kr' ? cell.getAttribute('data-label-kr') : cell.getAttribute('data-label-lat'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>

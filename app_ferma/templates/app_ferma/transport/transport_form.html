@@ -1,0 +1,1015 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>{{ title }} | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef3ec;
+            padding: 20px 16px 80px;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.night {
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e562e;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        body.night .back-btn {
+            background: #166534;
+        }
+
+        .back-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateX(-3px);
+        }
+
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        .back-btn i {
+            font-size: 0.9rem;
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+        }
+
+        body.night .mode-btn {
+            background: #d4af37;
+            color: #1e562e;
+        }
+
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+
+        .mode-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
+        }
+
+        /* ===== FORM CARD ===== */
+        .form-card {
+            background: #fff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        body.night .form-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        /* ===== FORM HEADER ===== */
+        .form-header {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            padding: 28px 32px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.night .form-header {
+            background: linear-gradient(135deg, #0a2e1a, #166534);
+        }
+
+        .form-header::before {
+            content: '🚜';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 80px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .form-header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-header h1 i {
+            color: #d4af37;
+            font-size: 1.6rem;
+        }
+
+        .form-header p {
+            margin-top: 6px;
+            opacity: 0.8;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        /* ===== FORM BODY ===== */
+        .form-body {
+            padding: 28px 32px 32px;
+        }
+
+        /* ===== ALERTS ===== */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        body.night .alert-error {
+            background: #2d1b1e;
+            color: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        body.night .alert-success {
+            background: #1a2e1a;
+            color: #d4edda;
+            border-color: #28a745;
+        }
+
+        body.night .alert-warning {
+            background: #2d2a1a;
+            color: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        /* ===== FORM GROUPS ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1e562e;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        body.night .form-group label {
+            color: #86efac;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: #d4af37;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8e0;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            background: #fafafa;
+            transition: all 0.3s;
+            min-height: 48px;
+        }
+
+        body.night .form-group input,
+        body.night .form-group select,
+        body.night .form-group textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e5e7eb;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+            background: #fff;
+        }
+
+        body.night .form-group input:focus,
+        body.night .form-group select:focus,
+        body.night .form-group textarea:focus {
+            background: #1e293b;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px 14px;
+            border: 2px dashed #d4af37;
+            background: #fafafa;
+            cursor: pointer;
+            min-height: 50px;
+        }
+
+        body.night .form-group input[type="file"] {
+            background: #0f172a;
+            border-color: #d4af37;
+        }
+
+        .form-group input[type="file"]:hover {
+            background: #f5f0e0;
+        }
+
+        body.night .form-group input[type="file"]:hover {
+            background: #1e293b;
+        }
+
+        .form-group input[type="file"]::file-selector-button {
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: none;
+            background: #1e562e;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        body.night .form-group input[type="file"]::file-selector-button {
+            background: #166534;
+        }
+
+        .form-group input[type="file"]::file-selector-button:hover {
+            background: #d4af37;
+            color: #1e562e;
+        }
+
+        /* ===== FORM ROW ===== */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ===== FORM ACTIONS ===== */
+        .form-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid #eef3e8;
+            flex-wrap: wrap;
+        }
+
+        body.night .form-actions {
+            border-color: #334155;
+        }
+
+        .btn-submit {
+            background: #1e562e;
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            min-height: 50px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        body.night .btn-submit {
+            background: #166534;
+        }
+
+        .btn-submit:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cancel {
+            background: #e8ece8;
+            color: #5a6e56;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+            min-height: 50px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        body.night .btn-cancel {
+            background: #334155;
+            color: #e5e7eb;
+        }
+
+        .btn-cancel:hover {
+            background: #d4d8d4;
+            transform: translateY(-2px);
+        }
+
+        body.night .btn-cancel:hover {
+            background: #475569;
+        }
+
+        .btn-cancel:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== HELP TEXT ===== */
+        .help-text {
+            font-size: 0.7rem;
+            color: #7a8b76;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        body.night .help-text {
+            color: #94a3b8;
+        }
+
+        .help-text i {
+            color: #d4af37;
+            font-size: 0.6rem;
+        }
+
+        /* ===== ERROR LIST ===== */
+        .errorlist {
+            color: #dc3545;
+            font-size: 0.75rem;
+            list-style: none;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .errorlist li {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .errorlist li i {
+            font-size: 0.7rem;
+        }
+
+        body.night .errorlist {
+            color: #f87171;
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px 12px 80px;
+            }
+
+            .form-header {
+                padding: 22px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 1.2rem;
+            }
+
+            .form-header h1 i {
+                font-size: 1.3rem;
+            }
+
+            .form-header::before {
+                font-size: 60px;
+                right: -10px;
+                top: -10px;
+            }
+
+            .form-body {
+                padding: 22px 18px 26px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group {
+                margin-bottom: 16px;
+            }
+
+            .form-group label {
+                font-size: 0.8rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+                min-height: 44px;
+                border-radius: 12px;
+            }
+
+            .form-group textarea {
+                min-height: 70px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 20px;
+                padding-top: 18px;
+            }
+
+            .btn-submit,
+            .btn-cancel {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+                min-height: 44px;
+                border-radius: 14px;
+                width: 100%;
+            }
+
+            .back-btn {
+                font-size: 0.75rem;
+                padding: 8px 16px;
+            }
+
+            .mode-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+                bottom: 14px;
+                right: 14px;
+            }
+
+            .alert {
+                padding: 10px 14px;
+                font-size: 0.8rem;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 8px 70px;
+            }
+
+            .form-header {
+                padding: 18px 16px;
+            }
+
+            .form-header h1 {
+                font-size: 1rem;
+            }
+
+            .form-header h1 i {
+                font-size: 1.1rem;
+            }
+
+            .form-header::before {
+                font-size: 40px;
+            }
+
+            .form-header p {
+                font-size: 0.7rem;
+            }
+
+            .form-body {
+                padding: 16px 14px 20px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            .form-group label {
+                font-size: 0.75rem;
+                margin-bottom: 4px;
+            }
+
+            .form-group label i {
+                width: 16px;
+                font-size: 0.75rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                min-height: 38px;
+                border-radius: 10px;
+            }
+
+            .form-group textarea {
+                min-height: 60px;
+            }
+
+            .form-group input[type="file"] {
+                padding: 6px 10px;
+                min-height: 40px;
+            }
+
+            .form-group input[type="file"]::file-selector-button {
+                padding: 4px 12px;
+                font-size: 0.7rem;
+            }
+
+            .form-actions {
+                gap: 8px;
+                margin-top: 16px;
+                padding-top: 14px;
+            }
+
+            .btn-submit,
+            .btn-cancel {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+                min-height: 38px;
+                border-radius: 12px;
+                gap: 6px;
+            }
+
+            .back-btn {
+                font-size: 0.7rem;
+                padding: 6px 14px;
+                gap: 6px;
+                margin-bottom: 14px;
+            }
+
+            .back-btn i {
+                font-size: 0.7rem;
+            }
+
+            .mode-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .alert {
+                padding: 8px 12px;
+                font-size: 0.7rem;
+                border-radius: 10px;
+                gap: 6px;
+                margin-bottom: 14px;
+            }
+
+            .help-text {
+                font-size: 0.6rem;
+            }
+
+            .errorlist {
+                font-size: 0.65rem;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button,
+        a,
+        input[type="file"] {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== FILE NAME DISPLAY ===== */
+        .file-name {
+            font-size: 0.75rem;
+            color: #7a8b76;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.night .file-name {
+            color: #94a3b8;
+        }
+
+        .file-name i {
+            color: #28a745;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #eef3ec;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+
+        body.night ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        body.night ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark mode tugmasi -->
+    <button class="mode-btn" id="modeBtn" aria-label="Tun rejimi">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <!-- Orqaga qaytish -->
+        <a href="{% url 'transport_royxati' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Transportlar ro'yxati
+        </a>
+
+        <!-- Asosiy karta -->
+        <div class="form-card">
+            <div class="form-header">
+                <h1>
+                    <i class="fas fa-tractor"></i> {{ title }}
+                </h1>
+                <p>🚜 Ferma texnikasini tizimga qo'shing yoki tahrirlang</p>
+            </div>
+
+            <div class="form-body">
+                <!-- Xabarlar -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}warning{% endif %}">
+                            <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% elif message.tags == 'success' %}check-circle{% else %}exclamation-triangle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Forma -->
+                <form method="POST" enctype="multipart/form-data" id="transportForm">
+                    {% csrf_token %}
+
+                    <!-- 1-qator: Turi va Nomi -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.turi.id_for_label }}">
+                                <i class="fas fa-tag"></i> Texnika turi
+                            </label>
+                            {{ form.turi }}
+                            {% if form.turi.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.turi.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.nomi.id_for_label }}">
+                                <i class="fas fa-tag"></i> Nomi
+                            </label>
+                            {{ form.nomi }}
+                            {% if form.nomi.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.nomi.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- 2-qator: Model va Yili -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.model.id_for_label }}">
+                                <i class="fas fa-code"></i> Model (ixtiyoriy)
+                            </label>
+                            {{ form.model }}
+                            {% if form.model.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.model.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.yili.id_for_label }}">
+                                <i class="fas fa-calendar"></i> Ishlab chiqarilgan yili (ixtiyoriy)
+                            </label>
+                            {{ form.yili }}
+                            {% if form.yili.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.yili.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- 3-qator: Rasm va Sana -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.rasm.id_for_label }}">
+                                <i class="fas fa-image"></i> Rasmi
+                            </label>
+                            {{ form.rasm }}
+                            <div class="file-name" id="fileNameDisplay">
+                                <i class="fas fa-info-circle" style="color:#d4af37;"></i> 
+                                <span>Fayl tanlanmagan</span>
+                            </div>
+                            {% if form.rasm.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.rasm.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.sotib_olingan_sana.id_for_label }}">
+                                <i class="fas fa-calendar-check"></i> Sotib olingan sana
+                            </label>
+                            {{ form.sotib_olingan_sana }}
+                            {% if form.sotib_olingan_sana.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.sotib_olingan_sana.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- 4-qator: Narx va Holat -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.narx.id_for_label }}">
+                                <i class="fas fa-money-bill-wave"></i> Sotib olish narxi
+                            </label>
+                            {{ form.narx }}
+                            <div class="help-text">
+                                <i class="fas fa-lightbulb"></i> Faqat raqam kiriting (so'mda)
+                            </div>
+                            {% if form.narx.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.narx.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.aktiv.id_for_label }}">
+                                <i class="fas fa-check-circle"></i> Holati
+                            </label>
+                            {{ form.aktiv }}
+                            <div class="help-text">
+                                <i class="fas fa-info-circle"></i> Faol bo'lsa ro'yxatda ko'rinadi
+                            </div>
+                            {% if form.aktiv.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.aktiv.errors %}
+                                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Qo'shimcha ma'lumot -->
+                    <div class="form-group">
+                        <label for="{{ form.malumot.id_for_label }}">
+                            <i class="fas fa-info-circle"></i> Qo'shimcha ma'lumot
+                        </label>
+                        {{ form.malumot }}
+                        <div class="help-text">
+                            <i class="fas fa-lightbulb"></i> Texnika haqida qo'shimcha eslatmalar
+                        </div>
+                        {% if form.malumot.errors %}
+                            <ul class="errorlist">
+                                {% for error in form.malumot.errors %}
+                                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Tugmalar -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Saqlash
+                        </button>
+                        <a href="{% url 'transport_royxati' %}" class="btn-cancel">
+                            <i class="fas fa-times"></i> Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'night') {
+            body.classList.add('night');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        modeBtn.addEventListener('click', () => {
+            const isNight = body.classList.toggle('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ===== FILE NAME DISPLAY =====
+        const fileInput = document.querySelector('input[type="file"]');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+        if (fileInput && fileNameDisplay) {
+            fileInput.addEventListener('change', function() {
+                const fileName = this.files.length > 0 ? this.files[0].name : 'Fayl tanlanmagan';
+                const fileSize = this.files.length > 0 ? (this.files[0].size / 1024).toFixed(1) + ' KB' : '';
+                
+                fileNameDisplay.innerHTML = `
+                    <i class="fas fa-${this.files.length > 0 ? 'check-circle' : 'info-circle'}" 
+                       style="color:${this.files.length > 0 ? '#28a745' : '#d4af37'};"></i>
+                    <span>${fileName} ${fileSize ? ' (' + fileSize + ')' : ''}</span>
+                `;
+            });
+        }
+
+        // ===== FORM VALIDATION =====
+        document.getElementById('transportForm').addEventListener('submit', function(e) {
+            const requiredFields = this.querySelectorAll('[required]');
+            let hasError = false;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    hasError = true;
+                } else {
+                    field.style.borderColor = '';
+                }
+            });
+
+            if (hasError) {
+                e.preventDefault();
+                // Xatolik haqida ogohlantirish
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-error';
+                alertDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Iltimos, barcha majburiy maydonlarni to\'ldiring';
+                
+                const formBody = document.querySelector('.form-body');
+                const firstChild = formBody.firstChild;
+                formBody.insertBefore(alertDiv, firstChild);
+
+                setTimeout(() => alertDiv.remove(), 4000);
+            }
+        });
+
+        // ===== INPUT FOCUS EFFECT =====
+        document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(el => {
+            el.addEventListener('focus', function() {
+                this.closest('.form-group').style.transition = 'transform 0.2s';
+            });
+        });
+    </script>
+</body>
+</html>

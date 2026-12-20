@@ -1,0 +1,748 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Reyting liderlari | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            min-height: 100vh;
+            padding: 12px;
+            padding-bottom: 80px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        body.night-mode .back-btn {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+
+        .back-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateX(-3px);
+        }
+
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        body.night-mode .back-btn:hover {
+            background: #d4af37;
+            color: #0a2e1a;
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-toggle {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 1000;
+        }
+
+        .mode-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+        }
+
+        .mode-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            padding: 20px 22px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.night-mode .header {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+
+        .header::before {
+            content: '🏆';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 60px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 i {
+            color: #d4af37;
+            font-size: 1.4rem;
+        }
+
+        .header p {
+            margin-top: 6px;
+            opacity: 0.8;
+            font-size: 0.7rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-bar {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            position: relative;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        body.night-mode .search-bar {
+            background: #1e293b;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            font-size: 0.9rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px 10px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            outline: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            min-height: 40px;
+        }
+
+        body.night-mode .search-bar input {
+            color: #e5e7eb;
+        }
+
+        .search-bar input::placeholder {
+            color: #8faa8f;
+            font-size: 0.75rem;
+        }
+
+        body.night-mode .search-bar input::placeholder {
+            color: #64748b;
+        }
+
+        /* ===== LEADERBOARD ===== */
+        .leaderboard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        body.night-mode .leaderboard {
+            background: #1e293b;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eef3e8;
+            transition: all 0.2s;
+            gap: 8px;
+        }
+
+        body.night-mode .leaderboard-item {
+            border-color: #334155;
+        }
+
+        .leaderboard-item:active {
+            background: #f8faf5;
+            transform: scale(0.98);
+        }
+
+        body.night-mode .leaderboard-item:active {
+            background: #0f172a;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== RANK ===== */
+        .rank {
+            width: 44px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .rank-1 { color: #d4af37; }
+        .rank-2 { color: #a0a0a0; }
+        .rank-3 { color: #cd7f32; }
+        .rank-other { color: #8faa8f; }
+
+        body.night-mode .rank-other { color: #64748b; }
+
+        .trophy {
+            margin-left: 2px;
+            font-size: 0.6rem;
+        }
+
+        .trophy-1 { color: #d4af37; }
+        .trophy-2 { color: #a0a0a0; }
+        .trophy-3 { color: #cd7f32; }
+
+        /* ===== AVATAR ===== */
+        .player-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #1e562e, #2d6a3b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.3s;
+            border: 2px solid #d4af37;
+        }
+
+        body.night-mode .player-avatar {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+
+        .leaderboard-item:active .player-avatar {
+            transform: scale(1.04);
+        }
+
+        .player-avatar i {
+            font-size: 1.1rem;
+            color: #d4af37;
+        }
+
+        /* ===== INFO ===== */
+        .player-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .player-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #1e562e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.night-mode .player-name {
+            color: #22c55e;
+        }
+
+        .player-status {
+            font-size: 0.55rem;
+            color: #8faa8f;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        body.night-mode .player-status {
+            color: #64748b;
+        }
+
+        .player-status .active-dot {
+            color: #22c55e;
+            font-size: 0.4rem;
+        }
+
+        .player-status .inactive-dot {
+            color: #dc3545;
+            font-size: 0.4rem;
+        }
+
+        /* ===== BALL ===== */
+        .player-ball {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .ball-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #d4af37;
+        }
+
+        .ball-label {
+            font-size: 0.5rem;
+            color: #8faa8f;
+        }
+
+        body.night-mode .ball-label {
+            color: #64748b;
+        }
+
+        /* ===== EMPTY ===== */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8faa8f;
+        }
+
+        body.night-mode .empty-state {
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            opacity: 0.4;
+            display: block;
+        }
+
+        .empty-state a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .empty-state a:hover {
+            color: #f5c542;
+        }
+
+        /* ===== INFO TEXT ===== */
+        .info-text {
+            text-align: center;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 40px;
+            font-size: 0.6rem;
+            color: #d4af37;
+        }
+
+        body.night-mode .info-text {
+            background: rgba(34, 197, 94, 0.06);
+            color: #22c55e;
+        }
+
+        .info-text i {
+            margin: 0 4px;
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+                padding-bottom: 70px;
+            }
+
+            .header h1 {
+                font-size: 1.1rem;
+            }
+
+            .header h1 i {
+                font-size: 1.1rem;
+            }
+
+            .header p {
+                font-size: 0.6rem;
+            }
+
+            .header {
+                padding: 16px 16px;
+                border-radius: 16px;
+            }
+
+            .search-bar {
+                padding: 8px 12px;
+                border-radius: 40px;
+            }
+
+            .search-bar i {
+                left: 16px;
+                font-size: 0.8rem;
+            }
+
+            .search-bar input {
+                padding: 8px 12px 8px 38px;
+                font-size: 0.75rem;
+                min-height: 34px;
+            }
+
+            .search-bar input::placeholder {
+                font-size: 0.65rem;
+            }
+
+            .leaderboard {
+                border-radius: 16px;
+            }
+
+            .leaderboard-item {
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .rank {
+                width: 32px;
+                font-size: 0.7rem;
+            }
+
+            .player-avatar {
+                width: 34px;
+                height: 34px;
+                border-width: 2px;
+            }
+
+            .player-avatar i {
+                font-size: 0.85rem;
+            }
+
+            .player-name {
+                font-size: 0.7rem;
+            }
+
+            .player-status {
+                font-size: 0.5rem;
+            }
+
+            .ball-value {
+                font-size: 0.9rem;
+            }
+
+            .ball-label {
+                font-size: 0.45rem;
+            }
+
+            .trophy {
+                font-size: 0.5rem;
+            }
+
+            .back-btn {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+            }
+
+            .back-btn i {
+                font-size: 0.65rem;
+            }
+
+            .mode-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+            }
+
+            .mode-toggle {
+                bottom: 12px;
+                right: 12px;
+            }
+
+            .info-text {
+                font-size: 0.5rem;
+                padding: 10px 12px;
+                margin-top: 12px;
+            }
+
+            .empty-state {
+                padding: 30px 16px;
+            }
+
+            .empty-state i {
+                font-size: 2.5rem;
+            }
+
+            .empty-state p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 8px;
+                padding-bottom: 60px;
+            }
+
+            .header h1 {
+                font-size: 0.95rem;
+            }
+
+            .leaderboard-item {
+                padding: 8px 10px;
+            }
+
+            .rank {
+                width: 28px;
+                font-size: 0.6rem;
+            }
+
+            .player-avatar {
+                width: 28px;
+                height: 28px;
+            }
+
+            .player-avatar i {
+                font-size: 0.7rem;
+            }
+
+            .player-name {
+                font-size: 0.6rem;
+            }
+
+            .ball-value {
+                font-size: 0.75rem;
+            }
+
+            .back-btn {
+                font-size: 0.55rem;
+                padding: 4px 10px;
+            }
+
+            .mode-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+
+            .mode-toggle {
+                bottom: 8px;
+                right: 8px;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, .leaderboard-item {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f0f4ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        body.night-mode ::-webkit-scrollbar-track { background: #1e293b; }
+        body.night-mode ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body>
+    <!-- ===== MODE TOGGLE ===== -->
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn" aria-label="Tun rejimi">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- ===== TOP BAR ===== -->
+        <div class="top-bar">
+            <a href="{% url 'bogbonlar_royxati' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Bog'bonlar ro'yxati
+            </a>
+        </div>
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-trophy"></i> 
+                Bog'bonlar reytingi
+            </h1>
+            <p>🏆 Sotuv narxiga qarab ball beriladi</p>
+        </div>
+
+        <!-- ===== SEARCH ===== -->
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Bog'bon ismi bo'yicha qidirish...">
+        </div>
+
+        <!-- ===== LEADERBOARD ===== -->
+        <div class="leaderboard" id="leaderboard">
+            {% for reyting in reytinglar %}
+            <div class="leaderboard-item" data-name="{{ reyting.ism|lower }}">
+                <div class="rank {% if forloop.counter == 1 %}rank-1{% elif forloop.counter == 2 %}rank-2{% elif forloop.counter == 3 %}rank-3{% else %}rank-other{% endif %}">
+                    #{{ forloop.counter }}
+                    {% if forloop.counter == 1 %}
+                        <span class="trophy trophy-1"><i class="fas fa-crown"></i></span>
+                    {% elif forloop.counter == 2 %}
+                        <span class="trophy trophy-2"><i class="fas fa-medal"></i></span>
+                    {% elif forloop.counter == 3 %}
+                        <span class="trophy trophy-3"><i class="fas fa-medal"></i></span>
+                    {% endif %}
+                </div>
+                <div class="player-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="player-info">
+                    <div class="player-name">{{ reyting.ism }}</div>
+                    <div class="player-status">
+                        {% if reyting.aktiv %}
+                            <i class="fas fa-circle active-dot"></i> Aktiv
+                        {% else %}
+                            <i class="fas fa-circle inactive-dot"></i> Noaktiv
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="player-ball">
+                    <div class="ball-value">{{ reyting.ball|floatformat:1 }}</div>
+                    <div class="ball-label">ball</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <p>Hozircha bog'bonlar mavjud emas</p>
+                <a href="{% url 'bogbon_qoshish' %}"><i class="fas fa-plus"></i> Birinchi bog'bonni qo'shing</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ===== INFO TEXT ===== -->
+        <div class="info-text">
+            <i class="fas fa-chart-line"></i> Reyting faqat aktiv bog'bonlar uchun hisoblanad
+            <i class="fas fa-calculator"></i> Ball = (kg × narx_kg) / 10000
+        </div>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'night') {
+            body.classList.add('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            body.classList.remove('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+
+        modeToggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('night-mode')) {
+                body.classList.remove('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'day');
+            } else {
+                body.classList.add('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'night');
+            }
+        });
+
+        // ===== SEARCH =====
+        const searchInput = document.getElementById('searchInput');
+        const items = document.querySelectorAll('.leaderboard-item');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+                items.forEach(item => {
+                    const name = item.getAttribute('data-name') || '';
+                    if (name.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

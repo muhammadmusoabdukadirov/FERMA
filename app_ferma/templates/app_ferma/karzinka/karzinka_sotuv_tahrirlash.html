@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --forest: #1c4a2a; --forest-deep: #0f2e1a;
+            --gold: #d6a24a; --gold-light: #f2c977;
+            --cream: #f6f1e4; --card: #fffbf1;
+            --ink: #26362a; --muted: #77876f;
+            --line: rgba(28,74,42,.09);
+            --shadow-soft: 0 10px 30px rgba(28,58,32,.07);
+            --shadow-lift: 0 20px 50px rgba(28,58,32,.14);
+            --radius-lg: 20px; --radius-md: 14px; --radius-sm: 10px;
+            --danger: #c0392b; --success: #27ae60;
+            --warning: #f39c12; --info: #3498db;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--cream); padding: 22px 18px 60px; min-height: 100vh; }
+        .container { max-width: 700px; margin: 0 auto; }
+        h1 { font-family: 'Fraunces', serif; }
+
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.1); color: #fff;
+            padding: 8px 18px; border-radius: 40px;
+            text-decoration: none; font-weight: 600; font-size: .8rem;
+            margin-bottom: 14px; border: 1px solid rgba(255,255,255,.16); transition: .25s;
+        }
+        .btn-back:hover { background: rgba(255,255,255,.2); }
+
+        .header {
+            background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+            padding: 24px 30px; border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-lift);
+        }
+        .header h1 { color: #fff; font-size: 1.4rem; }
+        .header h1 i { color: var(--gold-light); }
+        .header .sub { color: rgba(255,255,255,.7); font-size: .85rem; margin-top: 4px; }
+
+        .form-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--line);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block; font-size: .8rem; font-weight: 600;
+            color: var(--muted); margin-bottom: 4px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 14px;
+            border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+            font-size: .9rem; font-family: inherit; outline: none;
+            background: var(--cream); color: var(--ink); transition: .25s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(214,162,74,.12);
+        }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .info-box {
+            background: rgba(52,152,219,.08);
+            border: 1px solid rgba(52,152,219,.2);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: .8rem;
+            color: var(--info);
+            margin-bottom: 16px;
+        }
+        .info-box .highlight {
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .btn-group { display: flex; gap: 12px; margin-top: 8px; }
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 30px;
+            font-weight: 700; cursor: pointer; transition: .25s;
+            font-size: .9rem; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #b9832c);
+            color: #fff;
+        }
+        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 8px 22px rgba(214,162,74,.35); }
+        .btn-secondary {
+            background: var(--line); color: var(--ink);
+        }
+        .btn-secondary:hover { background: var(--muted); color: #fff; }
+        .btn-danger {
+            background: var(--danger); color: #fff;
+        }
+        .btn-danger:hover { background: #a93226; }
+
+        .warning-box {
+            background: rgba(192,57,43,.08);
+            border: 1px solid rgba(192,57,43,.2);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: .8rem;
+            color: var(--danger);
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url 'karzinka_ombori' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Orqaga</a>
+
+    <div class="header">
+        <h1><i class="fas fa-edit"></i> {{ title }}</h1>
+        <div class="sub">
+            <i class="fas fa-box"></i> {{ sotuv.karzinka_turi }}
+            <span style="margin:0 8px;">|</span>
+            <i class="fas fa-user"></i> {{ sotuv.bogbon.toliq_ism }}
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <strong>Amaldagi ma'lumotlar:</strong><br>
+            <span class="highlight">📦 Tur:</span> {{ sotuv.karzinka_turi.get_tur_display }} (Razmer: {{ sotuv.karzinka_turi.razmer }})<br>
+            <span class="highlight">👤 Bog'bon:</span> {{ sotuv.bogbon.toliq_ism }}<br>
+            <span class="highlight">📅 Berilgan sana:</span> {{ sotuv.sotuv_sana|date:"d.m.Y H:i" }}
+        </div>
+
+        {% if sotuv.qaytarilgan %}
+        <div class="warning-box">
+            <i class="fas fa-exclamation-triangle"></i>
+            Bu karzinka/yashik <strong>qaytarilgan</strong>. Tahrirlash mumkin emas.
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-hashtag"></i> Miqdor (dona) *</label>
+                    <input type="number" name="miqdor" value="{{ sotuv.sotilgan_miqdor }}" min="1" step="1" required {% if sotuv.qaytarilgan %}disabled{% endif %}>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill"></i> Narxi (dona uchun)</label>
+                    <input type="number" name="narx" value="{{ sotuv.narx|floatformat:0 }}" step="100" min="0" {% if sotuv.qaytarilgan %}disabled{% endif %}>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-pen"></i> Izoh</label>
+                <textarea name="izoh" placeholder="Qo'shimcha ma'lumot..." {% if sotuv.qaytarilgan %}disabled{% endif %}>{{ sotuv.izoh|default:'' }}</textarea>
+            </div>
+
+            <div class="info-box" style="background:rgba(39,174,96,.08); border-color:rgba(39,174,96,.2); color:var(--success);">
+                <i class="fas fa-calculator"></i>
+                <strong>Avtomatik hisoblanadi:</strong><br>
+                <span class="highlight">📊 Jami vazn:</span> <span id="vaznDisplay">{{ sotuv.vazn_kg|floatformat:2 }} kg</span><br>
+                <span class="highlight">💰 Umumiy summa:</span> <span id="summaDisplay">{{ sotuv.umumiy_summa|floatformat:0 }} so'm</span>
+            </div>
+
+            <div class="btn-group">
+                {% if not sotuv.qaytarilgan %}
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                {% endif %}
+                <a href="{% url 'karzinka_ombori' %}" class="btn btn-secondary"><i class="fas fa-times"></i> Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ===== JONLI HISOBLASH =====
+    const miqdorInput = document.querySelector('input[name="miqdor"]');
+    const narxInput = document.querySelector('input[name="narx"]');
+    const vaznDisplay = document.getElementById('vaznDisplay');
+    const summaDisplay = document.getElementById('summaDisplay');
+
+    // Bir dona vazni (serversdan keladi)
+    const birDonaVazn = {{ sotuv.karzinka_turi.vazn_kg|floatformat:2 }};
+
+    function updateHisob() {
+        const miqdor = parseInt(miqdorInput.value) || 0;
+        const narx = parseFloat(narxInput.value) || 0;
+
+        const vazn = miqdor * birDonaVazn;
+        const summa = miqdor * narx;
+
+        vaznDisplay.textContent = vazn.toFixed(2) + ' kg';
+        summaDisplay.textContent = summa.toFixed(0) + ' so\'m';
+    }
+
+    if (miqdorInput && !miqdorInput.disabled) {
+        miqdorInput.addEventListener('input', updateHisob);
+        narxInput.addEventListener('input', updateHisob);
+        updateHisob();
+    }
+</script>
+</body>
+</html>

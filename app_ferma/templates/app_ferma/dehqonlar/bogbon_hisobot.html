@@ -1,0 +1,1308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>{{ bogbon.toliq_ism }} | Hisobot | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            padding: 12px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.night {
+            background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1e562e;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        body.night .back-btn {
+            background: #166534;
+        }
+        .back-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateX(-3px);
+        }
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        .mode-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+        }
+        .mode-btn:hover {
+            transform: scale(1.05);
+        }
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        body.night .header {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+
+        .header-top {
+            padding: 18px 20px 14px;
+            color: #fff;
+            position: relative;
+        }
+        .header-top::before {
+            content: '👨‍🌾';
+            position: absolute;
+            right: -5px;
+            top: -10px;
+            font-size: 60px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+        .header-top h1 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .header-top h1 i {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+        .header-top p {
+            margin-top: 4px;
+            opacity: 0.8;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .header-top p i {
+            color: #d4af37;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .header-badge i {
+            color: #d4af37;
+        }
+        .header-badge-purple {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        .header-badge-purple i {
+            color: #8b5cf6;
+        }
+
+        /* ===== STATISTIKA ===== */
+        .stats-inline {
+            background: rgba(0,0,0,0.2);
+            padding: 12px 18px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        body.night .stats-inline {
+            background: rgba(0,0,0,0.25);
+        }
+
+        .stat-item-inline {
+            text-align: center;
+            padding: 4px 6px;
+        }
+        .stat-icon-inline {
+            font-size: 0.9rem;
+            color: #d4af37;
+            margin-right: 4px;
+        }
+        .stat-value-inline {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stat-label-inline {
+            font-size: 0.5rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 2px;
+        }
+
+        /* ===== PROFIL KARTASI ===== */
+        .profile-card {
+            background: #fff;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        body.night .profile-card {
+            background: #1e293b;
+            border-color: rgba(34, 197, 94, 0.15);
+        }
+        .profile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .profile-card:active {
+            transform: scale(0.98);
+        }
+
+        .profile-inner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 18px;
+            flex-wrap: wrap;
+        }
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #1e562e, #2d6a3b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4af37;
+            flex-shrink: 0;
+        }
+        body.night .profile-avatar {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+        .profile-avatar i {
+            font-size: 1.8rem;
+            color: #d4af37;
+        }
+        .profile-info {
+            flex: 1;
+            min-width: 150px;
+        }
+        .profile-info h3 {
+            font-size: 1rem;
+            color: #1e562e;
+            margin-bottom: 2px;
+        }
+        body.night .profile-info h3 {
+            color: #22c55e;
+        }
+        .profile-info p {
+            color: #6a7e66;
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+        }
+        body.night .profile-info p {
+            color: #94a3b8;
+        }
+        .profile-badge {
+            display: inline-block;
+            background: #ecf9ec;
+            color: #1e562e;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+        body.night .profile-badge {
+            background: #166534;
+            color: #e5e7eb;
+        }
+        .profile-hint {
+            color: #d4af37;
+            font-size: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .boshliq-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #ede9fe;
+            color: #7c3aed;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            border: 1px solid #d8b4fe;
+            margin-top: 4px;
+        }
+        body.night .boshliq-badge {
+            background: #4c1d95;
+            color: #c4b5fd;
+            border-color: #7c3aed;
+        }
+        .boshliq-badge i {
+            color: #8b5cf6;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            padding: 16px;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        body.night .modal-content {
+            background: #1e293b;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-content::-webkit-scrollbar { width: 4px; }
+        .modal-content::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1e562e, #2d6a3b);
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        body.night .modal-header {
+            background: linear-gradient(135deg, #166534, #22c55e);
+        }
+        .modal-header h3 {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 4px 8px;
+        }
+        .modal-close:hover {
+            transform: scale(1.1);
+            color: #d4af37;
+        }
+        .modal-body {
+            padding: 18px 20px 22px;
+        }
+        .modal-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eef3e8;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+        body.night .modal-info-row {
+            border-bottom-color: #334155;
+        }
+        .modal-info-row:last-child {
+            border-bottom: none;
+        }
+        .modal-label {
+            font-weight: 700;
+            color: #1e562e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        body.night .modal-label {
+            color: #22c55e;
+        }
+        .modal-label i {
+            color: #d4af37;
+            width: 18px;
+            font-size: 0.8rem;
+        }
+        .modal-value {
+            color: #2c5e2c;
+            text-align: right;
+            flex: 1;
+        }
+        body.night .modal-value {
+            color: #e5e7eb;
+        }
+        .badge {
+            background: #ecf9ec;
+            color: #1e562e;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            display: inline-block;
+        }
+        body.night .badge {
+            background: #166534;
+            color: #e5e7eb;
+        }
+        .star { color: #f5b042; }
+        .far.star { color: #d1d5db; }
+
+        /* ============================================================ */
+        /* ===== SPLIT LAYOUT - 2 TARAF ===== */
+        /* ============================================================ */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .split-left, .split-right {
+            background: #fff;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        body.night .split-left,
+        body.night .split-right {
+            background: #1e293b;
+        }
+        .split-left {
+            border: 2px solid #d4af37;
+        }
+        body.night .split-left {
+            border-color: #22c55e;
+        }
+        .split-right {
+            border: 2px solid #2563eb;
+        }
+        body.night .split-right {
+            border-color: #3b82f6;
+        }
+
+        .split-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #eef3e8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        body.night .split-title {
+            border-bottom-color: #334155;
+        }
+        .split-title-left {
+            color: #1e562e;
+        }
+        body.night .split-title-left {
+            color: #22c55e;
+        }
+        .split-title-left i {
+            color: #d4af37;
+        }
+        .split-title-right {
+            color: #2563eb;
+        }
+        body.night .split-title-right {
+            color: #3b82f6;
+        }
+        .split-title-right i {
+            color: #2563eb;
+        }
+        .split-badge {
+            background: rgba(0,0,0,0.06);
+            padding: 1px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            margin-left: auto;
+        }
+        body.night .split-badge {
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* ===== KARTALAR GRID - 3 TADAN ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .mini-card {
+            background: #f8faf5;
+            border-radius: 14px;
+            padding: 12px 14px;
+            transition: all 0.3s;
+            border: 1px solid #e0ecd0;
+        }
+        body.night .mini-card {
+            background: #0f172a;
+            border-color: #334155;
+        }
+        .mini-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        .mini-card-left {
+            border-left: 3px solid #d4af37;
+        }
+        .mini-card-right {
+            border-left: 3px solid #2563eb;
+        }
+
+        .mini-card-title {
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            color: #1e562e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        body.night .mini-card-title {
+            color: #e5e7eb;
+        }
+        .mini-card-title .mini-date {
+            font-size: 0.55rem;
+            font-weight: 400;
+            color: #8faa8f;
+        }
+        body.night .mini-card-title .mini-date {
+            color: #64748b;
+        }
+
+        .mini-card-detail {
+            font-size: 0.7rem;
+            color: #5a6e56;
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+        body.night .mini-card-detail {
+            color: #94a3b8;
+        }
+        .mini-card-detail strong {
+            color: #1e562e;
+        }
+        body.night .mini-card-detail strong {
+            color: #e5e7eb;
+        }
+        .mini-card-detail .highlight {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        .mini-card-detail .highlight-blue {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .mini-card-date {
+            font-size: 0.55rem;
+            color: #8faa8f;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        body.night .mini-card-date {
+            color: #64748b;
+        }
+        .mini-card-date i {
+            font-size: 0.5rem;
+        }
+
+        /* ===== TOTAL ROW ===== */
+        .total-row-split {
+            background: #1e562e;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.75rem;
+        }
+        body.night .total-row-split {
+            background: #166534;
+        }
+        .total-row-split-right {
+            background: #2563eb;
+        }
+        body.night .total-row-split-right {
+            background: #1d4ed8;
+        }
+
+        .empty-state-mini {
+            text-align: center;
+            padding: 25px 16px;
+            color: #8faa8f;
+            font-size: 0.8rem;
+        }
+        body.night .empty-state-mini {
+            color: #64748b;
+        }
+        .empty-state-mini i {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 8px;
+            opacity: 0.3;
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE ===== */
+        /* ============================================================ */
+
+        @media (max-width: 1200px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .stats-inline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; padding-bottom: 70px; }
+
+            .header-top {
+                padding: 14px 16px 12px;
+            }
+            .header-top h1 {
+                font-size: 1rem;
+            }
+            .header-top p {
+                font-size: 0.65rem;
+                gap: 4px;
+            }
+            .header-top::before {
+                font-size: 40px;
+            }
+
+            .stats-inline {
+                padding: 10px 14px;
+                gap: 6px;
+            }
+            .stat-value-inline {
+                font-size: 0.85rem;
+            }
+            .stat-icon-inline {
+                font-size: 0.75rem;
+            }
+            .stat-label-inline {
+                font-size: 0.45rem;
+            }
+
+            .profile-inner {
+                padding: 12px 14px;
+                gap: 12px;
+            }
+            .profile-avatar {
+                width: 50px;
+                height: 50px;
+            }
+            .profile-avatar i {
+                font-size: 1.4rem;
+            }
+            .profile-info h3 {
+                font-size: 0.85rem;
+            }
+            .profile-info p {
+                font-size: 0.6rem;
+            }
+
+            .split-left, .split-right {
+                padding: 12px;
+                border-radius: 16px;
+            }
+            .split-title {
+                font-size: 0.8rem;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .mini-card {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+            .mini-card-title {
+                font-size: 0.7rem;
+            }
+            .mini-card-detail {
+                font-size: 0.6rem;
+            }
+            .mini-card-date {
+                font-size: 0.5rem;
+            }
+
+            .total-row-split {
+                font-size: 0.65rem;
+                padding: 8px 12px;
+            }
+
+            .back-btn {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+            }
+            .mode-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+
+            .modal-content {
+                max-width: 95%;
+            }
+            .modal-header h3 {
+                font-size: 0.85rem;
+            }
+            .modal-body {
+                padding: 14px 16px 18px;
+            }
+            .modal-info-row {
+                font-size: 0.7rem;
+                padding: 6px 0;
+            }
+            .modal-label i {
+                font-size: 0.7rem;
+                width: 16px;
+            }
+
+            .header-badge, .header-badge-purple {
+                font-size: 0.5rem;
+                padding: 2px 8px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 8px; padding-bottom: 60px; }
+
+            .header-top h1 {
+                font-size: 0.85rem;
+            }
+            .header-top p {
+                font-size: 0.55rem;
+            }
+
+            .stats-inline {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px;
+                padding: 8px 10px;
+            }
+            .stat-value-inline {
+                font-size: 0.75rem;
+            }
+            .stat-label-inline {
+                font-size: 0.4rem;
+            }
+
+            .profile-avatar {
+                width: 40px;
+                height: 40px;
+                border-width: 2px;
+            }
+            .profile-avatar i {
+                font-size: 1.1rem;
+            }
+            .profile-info h3 {
+                font-size: 0.75rem;
+            }
+
+            .split-left, .split-right {
+                padding: 10px;
+                border-width: 1.5px;
+            }
+            .split-title {
+                font-size: 0.7rem;
+            }
+            .split-badge {
+                font-size: 0.55rem;
+                padding: 0 8px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .mini-card {
+                padding: 8px 10px;
+                border-radius: 10px;
+            }
+            .mini-card-title {
+                font-size: 0.6rem;
+            }
+            .mini-card-title .mini-date {
+                font-size: 0.45rem;
+            }
+            .mini-card-detail {
+                font-size: 0.55rem;
+                padding: 1px 0;
+            }
+            .mini-card-date {
+                font-size: 0.45rem;
+            }
+
+            .total-row-split {
+                font-size: 0.55rem;
+                padding: 6px 10px;
+                border-radius: 10px;
+            }
+
+            .back-btn {
+                font-size: 0.55rem;
+                padding: 5px 10px;
+            }
+            .back-btn i {
+                font-size: 0.55rem;
+            }
+            .mode-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+
+            .header-badge, .header-badge-purple {
+                font-size: 0.45rem;
+                padding: 1px 6px;
+            }
+
+            .modal-content {
+                border-radius: 18px;
+            }
+            .modal-header {
+                padding: 12px 16px;
+            }
+            .modal-header h3 {
+                font-size: 0.75rem;
+            }
+            .modal-close {
+                font-size: 1.2rem;
+            }
+            .modal-body {
+                padding: 12px 14px 16px;
+            }
+            .modal-info-row {
+                font-size: 0.65rem;
+                padding: 5px 0;
+            }
+            .badge {
+                font-size: 0.55rem;
+                padding: 1px 8px;
+            }
+
+            .empty-state-mini {
+                font-size: 0.7rem;
+                padding: 20px 12px;
+            }
+            .empty-state-mini i {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-inline {
+                grid-template-columns: 1fr 1fr;
+            }
+            .profile-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-avatar {
+                margin: 0 auto;
+            }
+            .profile-info {
+                text-align: center;
+            }
+            .boshliq-badge {
+                justify-content: center;
+            }
+            .profile-hint {
+                justify-content: center;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, .profile-card, .mini-card {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f0f4ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        body.night ::-webkit-scrollbar-track { background: #1e293b; }
+        body.night ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body>
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+        <a href="{% url 'reyting_royxati' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Reytingga qaytish
+        </a>
+        <button class="mode-btn" id="modeBtn" aria-label="Tun rejimi">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="header-top">
+                <h1>
+                    <i class="fas fa-user-circle"></i> 
+                    {{ bogbon.toliq_ism }}
+                </h1>
+                <p>
+                    <i class="fas fa-phone"></i> {{ bogbon.telefon|default:"Telefon mavjud emas" }}
+                    <i class="fas fa-map-marker-alt"></i> {{ bogbon.manzil|default:"Manzil yo'q" }}
+                    <i class="fas fa-calendar"></i> {{ bogbon.ishga_olingan_sana|date:"d.m.Y" }}
+                </p>
+                <div class="header-badges">
+                    <span class="header-badge">
+                        <i class="fas fa-percent"></i> Ulush: {{ bogbon.foiz_ulush }}%
+                    </span>
+                    {% if bogbon.boshliq %}
+                    <span class="header-badge-purple">
+                        <i class="fas fa-user-tie"></i> 
+                        Boshliq: {{ bogbon.boshliq.ism }} {{ bogbon.boshliq.familiya|default:'' }}
+                    </span>
+                    {% else %}
+                    <span class="header-badge" style="background: rgba(255,255,255,0.05);">
+                        <i class="fas fa-user-tie"></i> Boshliq: Belgilanmagan
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="stats-inline">
+                <div class="stat-item-inline">
+                    <div>
+                        <i class="fas fa-trophy stat-icon-inline"></i>
+                        <span class="stat-value-inline">{{ reyting.reyting_ball|floatformat:0 }}</span>
+                    </div>
+                    <div class="stat-label-inline">Reyting ball</div>
+                </div>
+                <div class="stat-item-inline">
+                    <div>
+                        <i class="fas fa-apple-alt stat-icon-inline"></i>
+                        <span class="stat-value-inline">{{ reyting.umumiy_tonna|floatformat:1 }} t</span>
+                    </div>
+                    <div class="stat-label-inline">Jami yetishtirilgan</div>
+                </div>
+                <div class="stat-item-inline">
+                    <div>
+                        <i class="fas fa-star stat-icon-inline"></i>
+                        <span class="stat-value-inline">{{ reyting.ortalama_sifat|floatformat:1 }}</span>
+                    </div>
+                    <div class="stat-label-inline">⭐ O'rtacha sifat</div>
+                </div>
+                <div class="stat-item-inline">
+                    <div>
+                        <i class="fas fa-coins stat-icon-inline"></i>
+                        <span class="stat-value-inline">{{ umumiy_daromad|floatformat:0 }}</span>
+                    </div>
+                    <div class="stat-label-inline">Jami daromad (25%)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PROFIL KARTASI ===== -->
+        <div class="profile-card" id="profileCard">
+            <div class="profile-inner">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="profile-info">
+                    <h3><i class="fas fa-id-card"></i> {{ bogbon.toliq_ism }}</h3>
+                    <p><i class="fas fa-phone"></i> {{ bogbon.telefon|default:"Telefon mavjud emas" }} | <i class="fas fa-map-marker-alt"></i> {{ bogbon.manzil|default:"Manzil yo'q" }}</p>
+                    <span class="profile-badge">
+                        {% if bogbon.aktiv %}✅ Aktiv{% else %}❌ Noaktiv{% endif %}
+                    </span>
+                    {% if bogbon.boshliq %}
+                    <div class="boshliq-badge">
+                        <i class="fas fa-user-tie"></i>
+                        Boshliq: {{ bogbon.boshliq.ism }} {{ bogbon.boshliq.familiya|default:'' }}
+                    </div>
+                    {% endif %}
+                    <div class="profile-hint">
+                        <i class="fas fa-hand-pointer"></i> To'liq ma'lumot uchun bosing
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL ===== -->
+        <div id="profileModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>
+                        <i class="fas fa-info-circle"></i>
+                        {{ bogbon.toliq_ism }} - To'liq ma'lumot
+                    </h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-calendar"></i> Ishga olingan</span>
+                        <span class="modal-value">{{ bogbon.ishga_olingan_sana|date:"d.m.Y" }}</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-tachometer-alt"></i> Maydon</span>
+                        <span class="modal-value">{{ bogbon.maydon_miqdori }} {{ bogbon.get_maydon_birligi_display }}</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-percent"></i> Foiz ulushi</span>
+                        <span class="modal-value">{{ bogbon.foiz_ulush }}%</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-user-tie"></i> Boshliq</span>
+                        <span class="modal-value">
+                            {% if bogbon.boshliq %}
+                                {{ bogbon.boshliq.ism }} {{ bogbon.boshliq.familiya|default:'' }}
+                                {% if bogbon.boshliq.telefon %}
+                                    <br><span style="font-size:0.65rem;"><i class="fas fa-phone"></i> {{ bogbon.boshliq.telefon }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span style="color:#6a7e66;">Belgilanmagan</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-grapes"></i> Uzum navlari</span>
+                        <span class="modal-value">
+                            {% for nav in bogbon.uzum_navlari.all %}
+                                <span class="badge">🍇 {{ nav.nomi }}</span>
+                            {% empty %}—{% endfor %}
+                        </span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-star"></i> O'rtacha sifat</span>
+                        <span class="modal-value">
+                            {% with reyting.ortalama_sifat|floatformat:0 as yulduz %}
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= yulduz|add:0 %}
+                                        <i class="fas fa-star star"></i>
+                                    {% else %}
+                                        <i class="far fa-star star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                ({{ reyting.ortalama_sifat|floatformat:1 }})
+                            {% endwith %}
+                        </span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-trophy"></i> Reyting ball</span>
+                        <span class="modal-value"><strong>{{ reyting.reyting_ball|floatformat:1 }}</strong></span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-sync"></i> Yangilangan</span>
+                        <span class="modal-value">{{ reyting.yangilangan_sana|date:"d.m.Y H:i" }}</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-phone"></i> Telefon</span>
+                        <span class="modal-value">{{ bogbon.telefon|default:"—" }}</span>
+                    </div>
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-map-marker-alt"></i> Manzil</span>
+                        <span class="modal-value">{{ bogbon.manzil|default:"—" }}</span>
+                    </div>
+                    {% if bogbon.eslatma %}
+                    <div class="modal-info-row">
+                        <span class="modal-label"><i class="fas fa-pen"></i> Eslatma</span>
+                        <span class="modal-value">{{ bogbon.eslatma }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SPLIT LAYOUT ===== -->
+        <div class="split-layout">
+            <!-- CHAP TARAF: OMBORXONAGA QO'YILGAN UZUMLAR -->
+            <div class="split-left">
+                <div class="split-title split-title-left">
+                    <i class="fas fa-warehouse"></i> Omborxonaga qo'yilgan
+                    <span class="split-badge">{{ qabullar|length }}</span>
+                </div>
+                
+                {% if qabullar %}
+                <div class="cards-grid">
+                    {% for qabul in qabullar %}
+                    <div class="mini-card mini-card-left">
+                        <div class="mini-card-title">
+                            {{ qabul.uzum_navi.nomi }}
+                            <span class="mini-date">{{ qabul.qabul_sana|date:"d.m" }}</span>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Miqdor:</span>
+                            <strong>{{ qabul.miqdor_tonna|floatformat:2 }} t</strong>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Sifat:</span>
+                            <span>
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= qabul.sifat %}
+                                        <i class="fas fa-star star" style="font-size:0.5rem;"></i>
+                                    {% else %}
+                                        <i class="far fa-star star" style="font-size:0.5rem;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Xona:</span>
+                            <span>{% if qabul.ombor_xona %}{{ qabul.ombor_xona.xona_raqami }}-xona{% else %}<span style="color:#856404;">Sotilgan</span>{% endif %}</span>
+                        </div>
+                        <div class="mini-card-date">
+                            <i class="far fa-calendar-alt"></i> {{ qabul.qabul_sana|date:"d.m.Y" }}
+                            {% if qabul.eslatma %}
+                                <span>📌 {{ qabul.eslatma|truncatechars:12 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="total-row-split">
+                    <span><i class="fas fa-chart-line"></i> JAMI QABULLAR</span>
+                    <span><strong>{{ umumiy_daromad|floatformat:0 }} so'm</strong> ({{ bogbon.foiz_ulush }}%)</span>
+                </div>
+                {% else %}
+                <div class="empty-state-mini">
+                    <i class="fas fa-warehouse"></i>
+                    Hech qanday qabul yo'q
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- O'NG TARAF: SOTIB OLINGAN UZUMLAR -->
+            <div class="split-right">
+                <div class="split-title split-title-right">
+                    <i class="fas fa-shopping-cart"></i> Sotib olingan
+                    <span class="split-badge">{{ sotuvlar|length }}</span>
+                </div>
+                
+                {% if sotuvlar %}
+                <div class="cards-grid">
+                    {% for sotuv in sotuvlar %}
+                    <div class="mini-card mini-card-right">
+                        <div class="mini-card-title">
+                            {{ sotuv.mijoz_ismi }}
+                            <span class="mini-date">{{ sotuv.sotuv_sana|date:"d.m" }}</span>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Nav:</span>
+                            <strong>{{ sotuv.uzum_navi.nomi }}</strong>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Miqdor:</span>
+                            <strong>{{ sotuv.sotilgan_miqdor_kg|floatformat:0 }} kg</strong>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Narx:</span>
+                            <span>{{ sotuv.narx_kg|floatformat:0 }} so'm/kg</span>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Bog'bon ulushi:</span>
+                            <span class="highlight">{{ sotuv.bogbon_ulushi|floatformat:0 }} so'm</span>
+                        </div>
+                        <div class="mini-card-detail">
+                            <span>Jami:</span>
+                            <strong>{{ sotuv.umumiy_summa|floatformat:0 }} so'm</strong>
+                        </div>
+                        <div class="mini-card-date">
+                            <i class="far fa-calendar-alt"></i> {{ sotuv.sotuv_sana|date:"d.m.Y" }}
+                            {% if sotuv.mijoz_telefon %}
+                                <span>📞 {{ sotuv.mijoz_telefon }}</span>
+                            {% endif %}
+                            {% if sotuv.eslatma %}
+                                <span>📌 {{ sotuv.eslatma|truncatechars:12 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="total-row-split total-row-split-right">
+                    <span><i class="fas fa-shopping-cart"></i> JAMI SOTUVLAR</span>
+                    <span>{{ jami_sotilgan_kg|floatformat:0 }} kg</span>
+                    <span><strong>Bog'bonga: {{ jami_bogbon_ulushi|floatformat:0 }} so'm</strong></span>
+                </div>
+                {% else %}
+                <div class="empty-state-mini">
+                    <i class="fas fa-shopping-cart"></i>
+                    Hech qanday sotuv amalga oshirilmagan
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeBtn = document.getElementById('modeBtn');
+        const body = document.body;
+        const saved = localStorage.getItem('theme');
+        if (saved === 'night') {
+            body.classList.add('night');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('night');
+            const isNight = body.classList.contains('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ===== MODAL =====
+        const profileCard = document.getElementById('profileCard');
+        const modal = document.getElementById('profileModal');
+
+        function openModal() {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        if (profileCard) {
+            profileCard.addEventListener('click', openModal);
+        }
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

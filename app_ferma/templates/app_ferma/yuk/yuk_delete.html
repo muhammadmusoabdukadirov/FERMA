@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗑️ Yukni o'chirish | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5, #d4e2d4);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 40px 35px;
+            text-align: center;
+        }
+        .icon-wrap {
+            width: 80px; height: 80px;
+            background: #f8d7da;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .icon-wrap i { font-size: 2rem; color: #721c24; }
+        h1 { color: #1e562e; font-size: 1.3rem; margin-bottom: 10px; }
+        p { color: #6a7e66; margin-bottom: 25px; line-height: 1.5; }
+        .yuk-info {
+            background: #f8faf5;
+            border-radius: 14px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .yuk-info div { margin-bottom: 6px; }
+        .yuk-info strong { color: #1e562e; }
+
+        .form-btns { display: flex; gap: 12px; }
+        .btn {
+            flex: 1;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 20px; border-radius: 40px;
+            text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn-delete:hover { background: #bb2d3b; transform: translateY(-2px); }
+        .btn-cancel { background: #f0f0f0; color: #555; }
+        .btn-cancel:hover { background: #e0e0e0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon-wrap"><i class="fas fa-trash"></i></div>
+        <h1>Yukni o'chirmoqchimisiz?</h1>
+        <p>Bu amalni ortga qaytarib bo'lmaydi. Yuk butunlay o'chirib tashlanadi.</p>
+
+        <div class="yuk-info">
+            <div><strong>Kim olib keldi:</strong> {{ yuk.kim_olib_keldi }}</div>
+            <div><strong>Miqdor:</strong> {{ yuk.kelgan_miqdor }}</div>
+            <div><strong>Sana:</strong> {{ yuk.kelgan_sana|date:"d.m.Y H:i" }}</div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-btns">
+                <a href="{% url 'yuk_tarix' %}" class="btn btn-cancel">
+                    <i class="fas fa-times"></i> Bekor qilish
+                </a>
+                <button type="submit" class="btn btn-delete">
+                    <i class="fas fa-trash"></i> Ha, o'chirish
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

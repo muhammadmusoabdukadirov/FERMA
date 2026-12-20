@@ -1,0 +1,524 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📤 Berilgan yuklar | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+            --surface-0: #e8f5e6;
+            --surface-1: #ffffff;
+            --surface-2: #f0f7ee;
+            --text-primary: #1a3a1a;
+            --text-secondary: #2d5a2d;
+            --text-muted: #6a8a6a;
+            --text-success: #16a34a;
+            --text-warning: #ca8a04;
+            --text-danger: #dc2626;
+            --text-accent: #d4af37;
+            --border: #cde0cd;
+            --border-strong: #b0ccb0;
+            --border-accent: #d4af37;
+            --fill-accent: #d4af37;
+            --on-accent: #1a3a1a;
+            --fill-field: #ffffff;
+            --bg-accent: rgba(212, 175, 55, 0.12);
+            --bg-success: #dcfce7;
+            --bg-danger: #fee2e2;
+            --radius: 10px;
+            --shadow: 0 2px 12px rgba(0,30,0,0.06);
+        }
+
+        body.night-mode {
+            --surface-0: #0a1a0a;
+            --surface-1: #0f2a0f;
+            --surface-2: #0a1a0a;
+            --text-primary: #e5e7eb;
+            --text-secondary: #94a3b8;
+            --text-muted: #4a6a4a;
+            --border: #1a3a1a;
+            --border-strong: #2a4a2a;
+            --fill-field: #0a1a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--surface-0);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .mode-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+        .mode-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--fill-accent);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--on-accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+        .mode-btn:hover { transform: scale(1.1); }
+
+        .page { max-width: 1300px; margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: linear-gradient(135deg, #1a5a1a, #2d7a2d);
+            padding: 16px 24px;
+            border-radius: 16px;
+            border: 1px solid #d4af37;
+        }
+        body.night-mode .topbar {
+            background: linear-gradient(135deg, #0a2a0a, #1a4a1a);
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .topbar-left i {
+            font-size: 1.6rem;
+            color: #d4af37;
+        }
+        .topbar-left h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .topbar-right {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tbtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+        }
+        .tbtn:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+        .tbtn.accent {
+            background: #d4af37;
+            color: #1a3a1a;
+            border-color: #d4af37;
+        }
+        .tbtn.accent:hover { background: #e6c556; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .stat {
+            background: var(--surface-1);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            border-left: 4px solid #8b5cf6;
+        }
+        .stat:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,30,0,0.08); }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .stat-val {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .stat-val.purple { color: #8b5cf6; }
+        .stat-val.green { color: var(--text-success); }
+        .stat-val.amber { color: var(--text-warning); }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: var(--surface-1);
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 180px;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 7px 12px 7px 32px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--fill-field);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            outline: none;
+            transition: .25s;
+        }
+        .search-wrap input:focus { border-color: #8b5cf6; }
+
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 5px 12px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .filter-btn:hover { border-color: #8b5cf6; }
+        .filter-btn.active {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+            color: #fff;
+        }
+
+        .table-wrap {
+            background: var(--surface-1);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-wrap th {
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid var(--border);
+        }
+        .table-wrap td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+            vertical-align: middle;
+        }
+        .table-wrap tr:hover td { background: var(--surface-2); }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 500;
+        }
+        .badge-karzinka { background: #dcfce7; color: #16a34a; }
+        .badge-yashik { background: #fef3c7; color: #ca8a04; }
+        .badge-purple { background: #ede9fe; color: #7c3aed; }
+
+        .btn-sm {
+            padding: 3px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .btn-sm.edit { background: rgba(212, 175, 55, 0.2); color: #d4af37; }
+        .btn-sm.edit:hover { background: #d4af37; color: #1a3a1a; }
+        .btn-sm.delete { background: rgba(220, 53, 69, 0.15); color: #dc3545; }
+        .btn-sm.delete:hover { background: #dc3545; color: #fff; }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 12px; display: block; opacity: 0.4; }
+
+        .msg {
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .msg.success { background: #dcfce7; color: #16a34a; border-left: 3px solid #16a34a; }
+        .msg.error { background: #fee2e2; color: #dc2626; border-left: 3px solid #dc2626; }
+
+        @media (max-width: 768px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .table-wrap { overflow-x: auto; }
+        }
+        @media (max-width: 500px) {
+            .stats { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: stretch; text-align: center; }
+            .topbar-right { justify-content: center; }
+            .tbtn { font-size: 0.6rem; padding: 3px 8px; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div class="page">
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <i class="fas fa-arrow-up" style="color:#8b5cf6;"></i>
+                <h1>📤 Berilgan yuklar</h1>
+            </div>
+            <div class="topbar-right">
+                <a href="{% url 'karzinka_ombori' %}" class="tbtn accent">
+                    <i class="fas fa-arrow-left"></i> Orqaga
+                </a>
+                <a href="{% url 'index' %}" class="tbtn">
+                    <i class="fas fa-home"></i> Bosh sahifa
+                </a>
+            </div>
+        </div>
+
+        <!-- XABARLAR -->
+        <div id="msgArea">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="msg {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- STATISTIKA -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-arrow-up" style="color:#8b5cf6;"></i> Jami berilgan</div>
+                <div class="stat-val purple">{{ jami_berilgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-undo" style="color:#16a34a;"></i> Qaytarilgan</div>
+                <div class="stat-val green">{{ jami_qaytarilgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-box" style="color:#ca8a04;"></i> Faol berilgan</div>
+                <div class="stat-val amber">{{ jami_faol }} <i class="fas fa-box"></i></div>
+            </div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="qidiruv" placeholder="Bog'bon yoki tur bo'yicha qidirish..." value="{{ qidiruv }}">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn {% if tur == 'karzinka' %}active{% endif %}" data-tur="karzinka">🧺 Karzinka</button>
+                <button class="filter-btn {% if tur == 'yashik' %}active{% endif %}" data-tur="yashik">📦 Yashik</button>
+                <button class="filter-btn {% if not tur %}active{% endif %}" data-tur="">📋 Barcha</button>
+            </div>
+        </div>
+
+        <!-- JADVAL -->
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Sana</th>
+                        <th>Tur</th>
+                        <th>Razmer</th>
+                        <th>Bog'bon</th>
+                        <th>Boshliq</th>
+                        <th>Miqdor</th>
+                        <th>Vazn (kg)</th>
+                        <th>Holati</th>
+                        {% if user.is_staff %}
+                        <th>Amallar</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sotuv in sotuvlar %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ sotuv.sotuv_sana|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            {% if sotuv.karzinka_turi.tur == 'karzinka' %}
+                                <span class="badge badge-karzinka">🧺 Karzinka</span>
+                            {% else %}
+                                <span class="badge badge-yashik">📦 Yashik</span>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ sotuv.karzinka_turi.razmer }}</strong></td>
+                        <td><strong>{{ sotuv.bogbon.toliq_ism }}</strong></td>
+                        <td>{{ sotuv.boshliq.ism|default:"—" }}</td>
+                        <td>{{ sotuv.sotilgan_miqdor }}</td>
+                        <td>{{ sotuv.vazn_kg|floatformat:2 }}</td>
+                        <td>
+                            {% if sotuv.qaytarilgan %}
+                                <span class="badge" style="background:#dcfce7; color:#16a34a;"><i class="fas fa-check"></i> Qaytarilgan</span>
+                            {% else %}
+                                <span class="badge badge-purple"><i class="fas fa-check-circle"></i> Berilgan</span>
+                            {% endif %}
+                        </td>
+                        {% if user.is_staff %}
+                        <td>
+                            <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                                <a href="{% url 'karzinka_sotuv_tahrirlash' sotuv.id %}" class="btn-sm edit">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                {% if not sotuv.qaytarilgan %}
+                                <form method="POST" action="{% url 'karzinka_qaytarish' sotuv.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-sm" style="background:rgba(39,174,96,0.15); color:#16a34a;" onclick="return confirm('Qaytarilganligini tasdiqlaysizmi?')">
+                                        <i class="fas fa-undo"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                                <form method="POST" action="{% url 'karzinka_sotuv_ochirish' sotuv.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-sm delete" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="{% if user.is_staff %}10{% else %}9{% endif %}" style="padding:30px;">
+                            <div class="empty-state">
+                                <i class="fas fa-receipt"></i>
+                                <p>Hozircha hech kimga karzinka/yashik berilmagan</p>
+                                <p style="font-size:0.8rem;margin-top:4px;">Birinchi karzinka/yashikni ombordan bering</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SAHIFALASH -->
+        {% if sotuvlar.has_other_pages %}
+        <div style="display:flex; justify-content:center; gap:6px; margin-top:16px; flex-wrap:wrap;">
+            {% if sotuvlar.has_previous %}
+                <a href="?page=1&q={{ qidiruv }}&tur={{ tur }}" class="tbtn" style="background:var(--surface-1); color:var(--text-primary); border-color:var(--border); padding:4px 12px; font-size:0.7rem;"><<</a>
+                <a href="?page={{ sotuvlar.previous_page_number }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn" style="background:var(--surface-1); color:var(--text-primary); border-color:var(--border); padding:4px 12px; font-size:0.7rem;"><</a>
+            {% endif %}
+
+            <span style="padding:4px 12px; background:#8b5cf6; color:#fff; border-radius:var(--radius); font-weight:600; font-size:0.75rem;">
+                {{ sotuvlar.number }} / {{ sotuvlar.paginator.num_pages }}
+            </span>
+
+            {% if sotuvlar.has_next %}
+                <a href="?page={{ sotuvlar.next_page_number }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn" style="background:var(--surface-1); color:var(--text-primary); border-color:var(--border); padding:4px 12px; font-size:0.7rem;">></a>
+                <a href="?page={{ sotuvlar.paginator.num_pages }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn" style="background:var(--surface-1); color:var(--text-primary); border-color:var(--border); padding:4px 12px; font-size:0.7rem;">>></a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Dark mode
+        const modeBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        const saved = localStorage.getItem('theme');
+        if (saved === 'night') {
+            body.classList.add('night-mode');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('night-mode');
+            const isNight = body.classList.contains('night-mode');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Qidiruv
+        const qidiruvInput = document.getElementById('qidiruv');
+        qidiruvInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const url = new URL(window.location.href);
+                url.searchParams.set('q', this.value.trim());
+                window.location.href = url.toString();
+            }
+        });
+
+        // Filtr
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tur = this.dataset.tur;
+                const url = new URL(window.location.href);
+                url.searchParams.set('tur', tur);
+                url.searchParams.set('q', qidiruvInput.value.trim());
+                window.location.href = url.toString();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Profil | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f0;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #0a2e1a 100%);
+            color: #e5e7eb;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: #1e562e;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        body.night-mode .navbar {
+            background: #0a2e1a;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo i {
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: #d4af37;
+            color: #1e562e;
+        }
+
+        .nav-links a i {
+            font-size: 0.85rem;
+        }
+
+        /* ===== MODE TOGGLE ===== */
+        .mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .mode-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mode-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 16px auto;
+            padding: 0 12px;
+        }
+
+        /* ===== PROFILE CARD ===== */
+        .profile-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e0ecd0;
+            animation: fadeInUp 0.4s ease;
+            position: relative;
+        }
+
+        body.night-mode .profile-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== ADMIN PROMO BTN ===== */
+        .admin-promo-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #1e562e;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .admin-promo-btn:hover {
+            background: #d4af37;
+            color: #1e562e;
+        }
+
+        .admin-promo-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== PROFILE HEADER ===== */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        body.night-mode .profile-header {
+            border-color: #334155;
+        }
+
+        .profile-avatar {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            background: #f0f0f0;
+        }
+
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6b2e2e, #4a1f1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4af37;
+        }
+
+        .avatar-placeholder i {
+            font-size: 2.5rem;
+            color: #d4af37;
+        }
+
+        .profile-title h2 {
+            color: #1e562e;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        body.night-mode .profile-title h2 {
+            color: #22c55e;
+        }
+
+        .profile-title p {
+            color: #7a8b76;
+            font-size: 0.8rem;
+        }
+
+        body.night-mode .profile-title p {
+            color: #94a3b8;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: #d4af37;
+            color: #1e562e;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        body.night-mode .role-badge {
+            background: #d4af37;
+            color: #1e562e;
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            background: #f9faf8;
+            border-radius: 14px;
+            transition: all 0.3s;
+            border: 1px solid #e8f0e8;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        body.night-mode .info-row {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        .info-row:active {
+            transform: scale(0.98);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #5a6e56;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            min-width: 100px;
+        }
+
+        body.night-mode .info-label {
+            color: #94a3b8;
+        }
+
+        .info-label i {
+            width: 22px;
+            color: #d4af37;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #2c5e2c;
+            font-weight: 500;
+            word-break: break-word;
+            font-size: 0.85rem;
+        }
+
+        body.night-mode .info-value {
+            color: #86efac;
+        }
+
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* ===== BUTTON GROUP ===== */
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-edit {
+            background: #d4af37;
+            color: #1e562e;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            min-height: 50px;
+        }
+
+        .btn-edit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 50px;
+        }
+
+        .btn-logout:active {
+            transform: scale(0.97);
+        }
+
+        .btn-home {
+            background: #1e562e;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            min-height: 50px;
+        }
+
+        body.night-mode .btn-home {
+            background: #166534;
+        }
+
+        .btn-home:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== MESSAGES ===== */
+        .messages {
+            margin-bottom: 16px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 24px 16px 20px;
+            color: #7a8b76;
+            border-top: 1px solid #dee5d8;
+            margin-top: 30px;
+            background: white;
+            font-size: 0.75rem;
+        }
+
+        body.night-mode footer {
+            background: #0f172a;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+
+        /* ============================================================ */
+        /* ===== MOBILE RESPONSIVE ===== */
+        /* ============================================================ */
+
+        /* 480px dan kichik telefonlar */
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 10px 12px;
+            }
+
+            .logo {
+                font-size: 0.95rem;
+            }
+
+            .nav-links a {
+                font-size: 0.65rem;
+                padding: 4px 10px;
+            }
+
+            .nav-links a i {
+                font-size: 0.7rem;
+            }
+
+            .container {
+                padding: 0 8px;
+                margin: 10px auto;
+            }
+
+            .profile-card {
+                padding: 16px 12px;
+                border-radius: 18px;
+            }
+
+            .profile-header {
+                gap: 12px;
+                padding-bottom: 14px;
+                margin-bottom: 18px;
+            }
+
+            .avatar-image,
+            .avatar-placeholder {
+                width: 60px;
+                height: 60px;
+            }
+
+            .avatar-placeholder i {
+                font-size: 2rem;
+            }
+
+            .profile-title h2 {
+                font-size: 1.1rem;
+            }
+
+            .profile-title p {
+                font-size: 0.7rem;
+            }
+
+            .role-badge {
+                font-size: 0.6rem;
+                padding: 2px 8px;
+            }
+
+            .admin-promo-btn {
+                font-size: 0.6rem;
+                padding: 4px 10px;
+                top: 10px;
+                right: 10px;
+            }
+
+            .info-row {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+
+            .info-label {
+                font-size: 0.7rem;
+                min-width: 80px;
+            }
+
+            .info-label i {
+                font-size: 0.8rem;
+                width: 18px;
+            }
+
+            .info-value {
+                font-size: 0.75rem;
+            }
+
+            .stats-row {
+                padding: 12px;
+                border-radius: 16px;
+                gap: 8px;
+            }
+
+            .stat-value {
+                font-size: 1rem;
+            }
+
+            .stat-label {
+                font-size: 0.6rem;
+            }
+
+            .btn-group {
+                gap: 8px;
+            }
+
+            .btn-edit,
+            .btn-logout,
+            .btn-home {
+                padding: 12px;
+                font-size: 0.85rem;
+                border-radius: 12px;
+                min-height: 44px;
+            }
+
+            .alert {
+                padding: 10px 12px;
+                font-size: 0.75rem;
+                border-radius: 12px;
+                gap: 8px;
+            }
+
+            .mode-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 0.95rem;
+            }
+
+            .mode-toggle {
+                bottom: 14px;
+                right: 14px;
+            }
+
+            footer {
+                font-size: 0.65rem;
+                padding: 18px 12px 14px;
+                margin-top: 20px;
+            }
+        }
+
+        /* 320px - juda kichik telefonlar */
+        @media (max-width: 360px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .logo {
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 0.6rem;
+                padding: 4px 8px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-title {
+                text-align: center;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .info-label {
+                min-width: unset;
+                font-size: 0.65rem;
+            }
+
+            .info-value {
+                font-size: 0.7rem;
+                padding-left: 30px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        /* 768px dan kichik planshet va telefonlar */
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button,
+        a,
+        .info-row {
+            -webkit-touch-callout: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== BOSHQARUVCHI ADMIN TUGMASI - KICHIK EKRANDA YASHIRISH ===== */
+        @media (max-width: 480px) {
+            .admin-promo-btn span {
+                display: none;
+            }
+            .admin-promo-btn {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i> Boymatovlar
+        </div>
+        <div class="nav-links">
+            <a href="/">
+                <i class="fas fa-home"></i> <span>Bosh</span>
+            </a>
+            <a href="{% url 'reyting_royxati' %}">
+                <i class="fas fa-trophy"></i> <span>Reyting</span>
+            </a>
+            {% if user.is_authenticated and user.role == 'bogbon' %}
+            <a href="{% url 'bogbon_uzumlarim' %}">
+                <i class="fas fa-grapes"></i> <span>Uzumlar</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% elif message.tags == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="profile-card">
+            <!-- Admin promo tugmasi -->
+            {% if user.is_superuser %}
+            <a href="{% url 'admin:index' %}" class="admin-promo-btn">
+                <i class="fas fa-crown"></i> <span>Admin panel</span>
+            </a>
+            {% endif %}
+
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="Avatar" class="avatar-image">
+                    {% else %}
+                    <div class="avatar-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="profile-title">
+                    <h2>{{ user.username }}</h2>
+                    <p>
+                        {% if user.is_superuser %}
+                            <span class="role-badge"><i class="fas fa-crown"></i> Admin 👑</span>
+                        {% elif user.role == 'boshliq' %}
+                            <span class="role-badge"><i class="fas fa-star"></i> Boshliq ⭐</span>
+                        {% elif user.role == 'bogbon' %}
+                            <span class="role-badge"><i class="fas fa-seedling"></i> Bog'bon 🌱</span>
+                        {% else %}
+                            <span class="role-badge"><i class="fas fa-eye"></i> Kuzatuvchi 👁️</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-user"></i> To'liq ism:
+                    </div>
+                    <div class="info-value">
+                        {{ user.get_full_name|default:"Kiritilmagan" }}
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-envelope"></i> Email:
+                    </div>
+                    <div class="info-value">
+                        {{ user.email|default:"Kiritilmagan" }}
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-phone"></i> Telefon:
+                    </div>
+                    <div class="info-value">
+                        {{ user.phone|default:"Kiritilmagan" }}
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-calendar"></i> Qo'shilgan:
+                    </div>
+                    <div class="info-value">
+                        {{ user.date_joined|date:"d.m.Y H:i" }}
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-clock"></i> Oxirgi kirish:
+                    </div>
+                    <div class="info-value">
+                        {% if user.last_login %}
+                            {{ user.last_login|date:"d.m.Y H:i:s" }}
+                        {% else %}
+                            Hali kirmagan
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="fas fa-id-card"></i> ID:
+                    </div>
+                    <div class="info-value">
+                        #{{ user.id }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value">{{ user.date_joined|date:"Y" }}</div>
+                    <div class="stat-label">A'zo bo'lgan yil</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">
+                        {% if user.last_login %}
+                            {{ user.last_login|date:"d.m" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                    <div class="stat-label">Oxirgi faollik</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">✅</div>
+                    <div class="stat-label">Holat</div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="{% url 'accounts:profile_edit' %}" class="btn-edit">
+                    <i class="fas fa-edit"></i> Tahrirlash
+                </a>
+                <form method="post" action="{% url 'accounts:logout' %}" style="width:100%">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Chiqish
+                    </button>
+                </form>
+                <a href="/" class="btn-home">
+                    <i class="fas fa-home"></i> Bosh sahifa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-vine"></i> Boymatovlar Fermasi | 2026
+        <div style="margin-top: 8px; font-size: 0.65rem; opacity:0.7;">
+            <i class="fas fa-code"></i> MuhammadMuso Abduqodirov
+        </div>
+    </footer>
+
+    <script>
+        // ===== DARK MODE =====
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'night') {
+            body.classList.add('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            body.classList.remove('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        
+        modeToggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('night-mode')) {
+                body.classList.remove('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'day');
+            } else {
+                body.classList.add('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'night');
+            }
+        });
+    </script>
+</body>
+</html>

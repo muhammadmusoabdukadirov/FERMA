@@ -1,0 +1,293 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huquqlar | {{ edit_user.username }} | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d4 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+            color: #e5e7eb;
+        }
+        .container { max-width: 700px; margin: 0 auto; }
+        
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        body.night-mode .card { background: #1e293b; }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        h1 {
+            color: #1e562e;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        body.night-mode h1 { color: #22c55e; }
+        h1 i { color: #d4af37; }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #5a6268; transform: translateY(-2px); }
+        
+        .user-info {
+            background: #f8faf5;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #e0ecd0;
+        }
+        body.night-mode .user-info { background: #0f172a; border-color: #334155; }
+        .user-info .label { color: #7a8b76; font-size: 0.8rem; }
+        .user-info .value { font-weight: 700; font-size: 1.1rem; color: #1e562e; }
+        body.night-mode .user-info .value { color: #22c55e; }
+        
+        .form-group {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8faf5;
+            border-radius: 16px;
+            border: 1px solid #e0ecd0;
+        }
+        body.night-mode .form-group { background: #0f172a; border-color: #334155; }
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #1e562e;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        body.night-mode .form-group label { color: #86efac; }
+        .form-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1e562e;
+            cursor: pointer;
+        }
+        body.night-mode .form-group input[type="checkbox"] { accent-color: #22c55e; }
+        .form-group .help-text {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #7a8b76;
+            padding-left: 34px;
+        }
+        body.night-mode .form-group .help-text { color: #94a3b8; }
+        .form-group input[type="number"] {
+            width: 100px;
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-top: 8px;
+            margin-left: 34px;
+        }
+        body.night-mode .form-group input[type="number"] {
+            background: #0f172a;
+            border-color: #334155;
+            color: white;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: #1e562e;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-submit:hover {
+            background: #d4af37;
+            color: #1e562e;
+            transform: translateY(-2px);
+        }
+        
+        .mode-toggle { position: fixed; bottom: 25px; right: 25px; z-index: 1000; }
+        .mode-btn {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .alert-success { background: #d4edda; color: #155724; }
+        .alert-error { background: #f8d7da; color: #721c24; }
+        
+        @media (max-width: 600px) {
+            .card { padding: 25px; }
+            .header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-toggle">
+        <button class="mode-btn" id="modeToggleBtn"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1><i class="fas fa-user-cog"></i> 
+                    {% if edit_user.first_name or edit_user.last_name %}
+                        {{ edit_user.first_name }} {{ edit_user.last_name }}
+                    {% else %}
+                        {{ edit_user.username }}
+                    {% endif %}
+                    - Huquqlar
+                </h1>
+                <a href="{% url 'accounts:admin_user_list' %}" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Foydalanuvchilarga qaytish
+                </a>
+            </div>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="user-info">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div class="label"><i class="fas fa-user"></i> Foydalanuvchi</div>
+                        <div class="value">{{ edit_user.username }}</div>
+                    </div>
+                    <div>
+                        <div class="label"><i class="fas fa-tag"></i> Rol</div>
+                        <div class="value">
+                            {% if edit_user.role == 'admin' %}👑 Admin
+                            {% elif edit_user.role == 'boshliq' %}⭐ Boshliq
+                            {% elif edit_user.role == 'bogbon' %}🌱 Bog'bon
+                            {% else %}👤 Oddiy{% endif %}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="label"><i class="fas fa-envelope"></i> Email</div>
+                        <div class="value">{{ edit_user.email|default:"—" }}</div>
+                    </div>
+                    <div>
+                        <div class="label"><i class="fas fa-calendar"></i> Qo'shilgan</div>
+                        <div class="value">{{ edit_user.date_joined|date:"d.m.Y H:i" }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="can_add_bogbon" {% if edit_user.can_add_bogbon %}checked{% endif %}>
+                        <span><i class="fas fa-user-plus"></i> Bog'bon qo'sha oladimi?</span>
+                    </label>
+                    <div class="help-text">Foydalanuvchi yangi bog'bon qo'sha oladimi?</div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-hashtag"></i> Nechta bog'bon qo'sha oladi?
+                    </label>
+                    <input type="number" name="max_bogbon_count" value="{{ edit_user.max_bogbon_count|default:0 }}" min="0">
+                    <div class="help-text">0 = cheksiz, 1 = faqat 1 ta, 2 = 2 ta va hokazo</div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="can_add_uzum" {% if edit_user.can_add_uzum %}checked{% endif %}>
+                        <span><i class="fas fa-grapes"></i> Uzum qo'sha oladimi?</span>
+                    </label>
+                    <div class="help-text">Foydalanuvchi omborxonaga uzum qo'sha oladimi?</div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="only_own_uzum" {% if edit_user.only_own_uzum %}checked{% endif %}>
+                        <span><i class="fas fa-user-lock"></i> Faqat o'z uzumini qo'sha oladimi?</span>
+                    </label>
+                    <div class="help-text">Agar yoqilgan bo'lsa, foydalanuvchi faqat o'z uzumini qo'sha oladi</div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> Huquqlarni saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const body = document.body;
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'night') {
+            body.classList.add('night-mode');
+            modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeToggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('night-mode')) {
+                body.classList.remove('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'day');
+            } else {
+                body.classList.add('night-mode');
+                modeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'night');
+            }
+        });
+    </script>
+</body>
+</html>

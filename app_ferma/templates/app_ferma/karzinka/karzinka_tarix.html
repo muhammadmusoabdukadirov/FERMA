@@ -1,0 +1,891 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>📜 Karzinka / Yashik tarixi | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+            --surface-0: #e8f5e6;
+            --surface-1: #ffffff;
+            --surface-2: #f0f7ee;
+            --text-primary: #1a3a1a;
+            --text-secondary: #2d5a2d;
+            --text-muted: #6a8a6a;
+            --text-success: #16a34a;
+            --text-warning: #ca8a04;
+            --text-danger: #dc2626;
+            --text-accent: #d4af37;
+            --border: #cde0cd;
+            --border-strong: #b0ccb0;
+            --border-accent: #d4af37;
+            --fill-accent: #d4af37;
+            --on-accent: #1a3a1a;
+            --fill-field: #ffffff;
+            --bg-accent: rgba(212, 175, 55, 0.12);
+            --radius: 10px;
+            --shadow: 0 2px 12px rgba(0,30,0,0.06);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        body.night-mode {
+            --surface-0: #0a1a0a;
+            --surface-1: #0f2a0f;
+            --surface-2: #0a1a0a;
+            --text-primary: #e5e7eb;
+            --text-secondary: #94a3b8;
+            --text-muted: #4a6a4a;
+            --border: #1a3a1a;
+            --border-strong: #2a4a2a;
+            --fill-field: #0a1a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: var(--font-sans);
+            background: var(--surface-0);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 14px;
+            padding-bottom: calc(80px + var(--safe-bottom));
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 80px;
+            right: 14px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .theme-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--fill-accent);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--on-accent);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+        .theme-btn:active { transform: scale(0.92); }
+
+        .page { max-width: 1300px; margin: 0 auto; }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: linear-gradient(135deg, #1a5a1a, #2d7a2d);
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid #d4af37;
+            margin-bottom: 14px;
+        }
+        body.night-mode .topbar {
+            background: linear-gradient(135deg, #0a2a0a, #1a4a1a);
+        }
+        
+        .topbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .topbar-left i {
+            font-size: 1.4rem;
+            color: #d4af37;
+        }
+        .topbar-left h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .topbar-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        
+        .topbar-right {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tbtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            touch-action: manipulation;
+            min-height: 32px;
+        }
+        .tbtn:active { transform: scale(0.96); }
+        .tbtn.accent {
+            background: #d4af37;
+            color: #1a3a1a;
+            border-color: #d4af37;
+        }
+        .tbtn.accent:active { background: #e6c556; }
+
+        /* ===== TOGGLE BUTTONS IN HEADER ===== */
+        .toggle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            cursor: pointer;
+            font-size: .8rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            backdrop-filter: blur(4px);
+        }
+        .toggle-btn:active { transform: scale(0.92); }
+        
+        .lang-btn {
+            padding: 0 10px;
+            border-radius: 20px;
+            width: auto;
+            font-size: .6rem;
+            font-weight: 600;
+            gap: 3px;
+            min-width: 44px;
+            height: 34px;
+        }
+        .lang-btn i { font-size: .65rem; }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .stat {
+            background: var(--surface-1);
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            border-left: 3px solid #d4af37;
+        }
+        .stat:active { transform: scale(0.98); }
+        .stat-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .stat-val {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .stat-val.green { color: var(--text-success); }
+        .stat-val.amber { color: var(--text-warning); }
+        .stat-val.gold { color: #d4af37; }
+        .stat-val i { color: #d4af37; font-size: 0.9rem; }
+
+        /* ===== TOOLBAR ===== */
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 14px;
+            background: var(--surface-1);
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 140px;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 7px 10px 7px 30px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--fill-field);
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            outline: none;
+            transition: .25s;
+        }
+        .search-wrap input:focus { border-color: #d4af37; }
+
+        .filter-group {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 4px 10px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+            touch-action: manipulation;
+            min-height: 28px;
+        }
+        .filter-btn:active { transform: scale(0.95); }
+        .filter-btn.active {
+            background: #d4af37;
+            border-color: #d4af37;
+            color: #1a3a1a;
+        }
+
+        /* ===== TABLE ===== */
+        .table-wrap {
+            background: var(--surface-1);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        .table-wrap th {
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        .table-wrap td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.7rem;
+            vertical-align: middle;
+        }
+        .table-wrap tr:active td { background: var(--surface-2); }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .badge.karzinka { background: #dcfce7; color: #16a34a; }
+        .badge.yashik { background: #fef3c7; color: #ca8a04; }
+        .badge-qaytarilgan { background: #dcfce7; color: #16a34a; }
+        .badge-berilgan { background: #e8f0fe; color: #3498db; }
+
+        .btn-sm {
+            padding: 3px 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            touch-action: manipulation;
+            min-height: 26px;
+        }
+        .btn-sm:active { transform: scale(0.95); }
+        .btn-sm.edit { background: rgba(52,152,219,0.15); color: #3498db; }
+        .btn-sm.edit:active { background: #3498db; color: #fff; }
+        .btn-sm.delete { background: rgba(192,57,43,0.15); color: #dc2626; }
+        .btn-sm.delete:active { background: #dc2626; color: #fff; }
+        .btn-sm.return { background: rgba(39,174,96,0.15); color: #16a34a; }
+        .btn-sm.return:active { background: #16a34a; color: #fff; }
+
+        .empty-state {
+            padding: 2rem 0.5rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 2rem; margin-bottom: 8px; display: block; opacity: 0.4; }
+        .empty-state p { font-size: 0.75rem; }
+
+        .msg {
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .msg.success { background: #dcfce7; color: #16a34a; border-left: 4px solid #16a34a; }
+        .msg.error { background: #fee2e2; color: #dc2626; border-left: 4px solid #dc2626; }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .pagination .tbtn {
+            background: var(--surface-1);
+            color: var(--text-primary);
+            border-color: var(--border);
+            min-height: 32px;
+            padding: 4px 12px;
+        }
+        .pagination .tbtn.active {
+            background: var(--fill-accent);
+            color: var(--on-accent);
+            border-color: var(--fill-accent);
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            padding: 6px 0 calc(6px + var(--safe-bottom));
+            background: var(--surface-1);
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 20px rgba(0,0,0,.06);
+            z-index: 50;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 2px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-size: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            touch-action: manipulation;
+            text-decoration: none;
+        }
+        .nav-item i { font-size: 1rem; }
+        .nav-item.active { color: var(--fill-accent); }
+        .nav-item:active { transform: scale(0.95); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 501px) {
+            .bottom-nav { display: none; }
+            .topbar { flex-direction: row; align-items: center; }
+            .topbar-top { flex: 1; }
+            .topbar-actions { order: 2; }
+            .topbar-right { order: 3; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .stat { padding: 8px 10px; }
+            .stat-val { font-size: 1.1rem; }
+            
+            .toolbar { flex-direction: column; align-items: stretch; padding: 10px; }
+            .filter-group { justify-content: center; }
+            
+            .table-wrap { border-radius: 10px; }
+            .table-wrap th, .table-wrap td { padding: 6px 8px; font-size: 0.6rem; }
+            
+            .theme-toggle { 
+                bottom: 70px; 
+                right: 10px;
+                flex-direction: row;
+                gap: 6px;
+            }
+            .theme-btn { width: 40px; height: 40px; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 380px) {
+            body { padding: 8px; padding-bottom: calc(70px + var(--safe-bottom)); }
+            .topbar { padding: 10px 12px; }
+            .topbar-left h1 { font-size: 0.8rem; }
+            .tbtn { font-size: 0.6rem; padding: 4px 8px; min-height: 26px; }
+            .stats { gap: 5px; }
+            .stat { padding: 6px 8px; }
+            .stat-val { font-size: 0.95rem; }
+            .toggle-btn { width: 30px; height: 30px; font-size: 0.7rem; }
+            .lang-btn { min-width: 38px; height: 30px; font-size: 0.55rem; padding: 0 6px; }
+            .filter-btn { font-size: 0.55rem; padding: 3px 8px; min-height: 24px; }
+        }
+
+        @media (min-width: 768px) {
+            body { padding: 24px; padding-bottom: 40px; }
+            .topbar { padding: 18px 28px; }
+            .topbar-left h1 { font-size: 1.2rem; }
+            .stat { padding: 14px 20px; }
+            .stat-val { font-size: 1.8rem; }
+            .table-wrap th, .table-wrap td { padding: 10px 16px; font-size: 0.8rem; }
+            .theme-toggle { bottom: 25px; right: 25px; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- THEME TOGGLE (Floating) -->
+    <div class="theme-toggle">
+        <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div class="page">
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="topbar-top">
+                <div class="topbar-left">
+                    <i class="fas fa-history"></i>
+                    <h1><span id="pageTitle">📜 Karzinka / Yashik tarixi</span></h1>
+                </div>
+                <div class="topbar-actions">
+                    <!-- TIL TUGMASI -->
+                    <button class="toggle-btn lang-btn" id="langToggle">
+                        <i class="fas fa-globe"></i> <span id="langLabel">Лот</span>
+                    </button>
+                    <!-- TUN/KUN -->
+                    <button class="toggle-btn" id="headerThemeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="{% url 'karzinka_ombori' %}" class="tbtn accent">
+                    <i class="fas fa-arrow-left"></i> <span id="backText">Омбор</span>
+                </a>
+                <a href="{% url 'index' %}" class="tbtn">
+                    <i class="fas fa-home"></i> <span id="homeText">Бош</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- XABARLAR -->
+        <div id="msgArea">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="msg {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    <span class="msg-text">{{ message }}</span>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- STATISTIKA -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-hand-holding-usd"></i> <span id="statBerilgan">Жами берилган</span></div>
+                <div class="stat-val gold">{{ jami_berilgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-undo"></i> <span id="statQaytarilgan">Қайтарилган</span></div>
+                <div class="stat-val green">{{ jami_qaytarilgan }} <i class="fas fa-box"></i></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label"><i class="fas fa-box"></i> <span id="statFaol">Фаол берилган</span></div>
+                <div class="stat-val amber">{{ jami_faol }} <i class="fas fa-box"></i></div>
+            </div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="qidiruv" placeholder="Боғбон ёки тур бўйича қидириш..." value="{{ qidiruv }}">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn {% if tur == 'karzinka' %}active{% endif %}" data-tur="karzinka">🧺 <span id="filterKarzinka">Корзинка</span></button>
+                <button class="filter-btn {% if tur == 'yashik' %}active{% endif %}" data-tur="yashik">📦 <span id="filterYashik">Яшик</span></button>
+                <button class="filter-btn {% if not tur %}active{% endif %}" data-tur="">📋 <span id="filterBarcha">Барча</span></button>
+            </div>
+        </div>
+
+        <!-- JADVAL -->
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th><span id="thSana">Сана</span></th>
+                        <th><span id="thTur">Тур</span></th>
+                        <th><span id="thRazmer">Размер</span></th>
+                        <th><span id="thBogbon">Боғбон</span></th>
+                        <th><span id="thBoshliq">Бошлиқ</span></th>
+                        <th><span id="thMiqdor">Миқдор</span></th>
+                        <th><span id="thVazn">Вазн (кг)</span></th>
+                        <th><span id="thNarx">Нарх</span></th>
+                        <th><span id="thJami">Жами</span></th>
+                        <th><span id="thHolat">Ҳолати</span></th>
+                        {% if user.is_staff %}
+                        <th><span id="thAmallar">Амаллар</span></th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sotuv in sotuvlar %}
+                    <tr data-tur="{{ sotuv.karzinka_turi.tur }}">
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ sotuv.sotuv_sana|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            {% if sotuv.karzinka_turi.tur == 'karzinka' %}
+                                <span class="badge karzinka">🧺 Корзинка</span>
+                            {% else %}
+                                <span class="badge yashik">📦 Яшик</span>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ sotuv.karzinka_turi.razmer }}</strong></td>
+                        <td><strong>{{ sotuv.bogbon.toliq_ism }}</strong></td>
+                        <td>{{ sotuv.boshliq.ism|default:"—" }}</td>
+                        <td>{{ sotuv.sotilgan_miqdor }}</td>
+                        <td>{{ sotuv.vazn_kg|floatformat:2 }}</td>
+                        <td>{{ sotuv.narx|floatformat:0 }}</td>
+                        <td><strong>{{ sotuv.umumiy_summa|floatformat:0 }}</strong></td>
+                        <td>
+                            {% if sotuv.qaytarilgan %}
+                                <span class="badge badge-qaytarilgan"><i class="fas fa-check"></i> <span class="status-text">Қайтарилган</span></span>
+                            {% else %}
+                                <span class="badge badge-berilgan"><i class="fas fa-check-circle"></i> <span class="status-text">Берилган</span></span>
+                            {% endif %}
+                        </td>
+                        {% if user.is_staff %}
+                        <td>
+                            <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                                <a href="{% url 'karzinka_sotuv_tahrirlash' sotuv.id %}" class="btn-sm edit">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                {% if not sotuv.qaytarilgan %}
+                                <form method="POST" action="{% url 'karzinka_qaytarish' sotuv.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-sm return" onclick="return confirm('Қайтарилганлигини тасдиқлайсизми?')">
+                                        <i class="fas fa-undo"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                                <form method="POST" action="{% url 'karzinka_sotuv_ochirish' sotuv.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-sm delete" onclick="return confirm('Ростдан ҳам ўчирмоқчимисиз?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="{% if user.is_staff %}12{% else %}11{% endif %}" style="padding:20px;">
+                            <div class="empty-state">
+                                <i class="fas fa-receipt"></i>
+                                <p id="emptyText">Ҳозирча ҳеч кимга корзинка/яшик берилмаган</p>
+                                <p style="font-size:0.7rem;margin-top:4px;" id="emptySub">Биринчи корзинка/яшикни омбордан беринг</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SAHIFALASH -->
+        {% if sotuvlar.has_other_pages %}
+        <div class="pagination">
+            {% if sotuvlar.has_previous %}
+                <a href="?page=1&q={{ qidiruv }}&tur={{ tur }}" class="tbtn"><<</a>
+                <a href="?page={{ sotuvlar.previous_page_number }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn"><</a>
+            {% endif %}
+
+            <span class="tbtn active" style="cursor:default;">
+                {{ sotuvlar.number }} / {{ sotuvlar.paginator.num_pages }}
+            </span>
+
+            {% if sotuvlar.has_next %}
+                <a href="?page={{ sotuvlar.next_page_number }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn">></a>
+                <a href="?page={{ sotuvlar.paginator.num_pages }}&q={{ qidiruv }}&tur={{ tur }}" class="tbtn">>></a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- BOTTOM NAV (Mobile) -->
+    <div class="bottom-nav">
+        <a href="{% url 'karzinka_ombori' %}" class="nav-item">
+            <i class="fas fa-arrow-left"></i>
+            <span id="navOmbor">Омбор</span>
+        </a>
+        <a href="{% url 'karzinka_tarix' %}" class="nav-item active">
+            <i class="fas fa-history"></i>
+            <span id="navTarix">Тарих</span>
+        </a>
+        <a href="{% url 'index' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span id="navBosh">Бош</span>
+        </a>
+    </div>
+
+    <script>
+        // =============================================
+        // 1. THEME TOGGLE (Tun / Kun)
+        // =============================================
+        (function() {
+            const themeBtn = document.getElementById('themeToggle');
+            const headerThemeBtn = document.getElementById('headerThemeToggle');
+            const allThemeBtns = [themeBtn, headerThemeBtn];
+
+            if (localStorage.getItem('karzinkaTheme') === 'dark') {
+                document.body.classList.add('night-mode');
+                allThemeBtns.forEach(btn => {
+                    if (btn) btn.innerHTML = '<i class="fas fa-sun"></i>';
+                });
+            }
+
+            allThemeBtns.forEach(btn => {
+                if (!btn) return;
+                btn.addEventListener('click', function() {
+                    document.body.classList.toggle('night-mode');
+                    const isDark = document.body.classList.contains('night-mode');
+                    localStorage.setItem('karzinkaTheme', isDark ? 'dark' : 'light');
+                    allThemeBtns.forEach(b => {
+                        if (b) b.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+                    });
+                });
+            });
+        })();
+
+        // =============================================
+        // 2. LANGUAGE TOGGLE (Lotin / Kiril)
+        // =============================================
+        (function() {
+            const langBtn = document.getElementById('langToggle');
+            const langLabel = document.getElementById('langLabel');
+            
+            const translations = {
+                lotin: {
+                    title: '📜 Karzinka / Yashik tarixi',
+                    back: 'Ombor',
+                    home: 'Bosh',
+                    statBerilgan: 'Jami berilgan',
+                    statQaytarilgan: 'Qaytarilgan',
+                    statFaol: 'Faol berilgan',
+                    filterKarzinka: 'Karzinka',
+                    filterYashik: 'Yashik',
+                    filterBarcha: 'Barcha',
+                    thSana: 'Sana',
+                    thTur: 'Tur',
+                    thRazmer: 'Razmer',
+                    thBogbon: "Bog'bon",
+                    thBoshliq: 'Boshliq',
+                    thMiqdor: 'Miqdor',
+                    thVazn: 'Vazn (kg)',
+                    thNarx: 'Narx',
+                    thJami: 'Jami',
+                    thHolat: 'Holati',
+                    thAmallar: 'Amallar',
+                    emptyText: "Hozircha hech kimga karzinka/yashik berilmagan",
+                    emptySub: "Birinchi karzinka/yashikni ombordan bering",
+                    statusBerilgan: 'Berilgan',
+                    statusQaytarilgan: 'Qaytarilgan',
+                    navOmbor: 'Ombor',
+                    navTarix: 'Tarix',
+                    navBosh: 'Bosh',
+                    searchPlaceholder: "Bog'bon yoki tur bo'yicha qidirish...",
+                    langLabel: 'Лот',
+                    msgConfirmReturn: "Qaytarilganligini tasdiqlaysizmi?",
+                    msgConfirmDelete: "Rostdan ham o'chirmoqchimisiz?"
+                },
+                kiril: {
+                    title: '📜 Karzinka / Yashik tarixi',
+                    back: 'Омбор',
+                    home: 'Бош',
+                    statBerilgan: 'Жами берилган',
+                    statQaytarilgan: 'Қайтарилган',
+                    statFaol: 'Фаол берилган',
+                    filterKarzinka: 'Корзинка',
+                    filterYashik: 'Яшик',
+                    filterBarcha: 'Барча',
+                    thSana: 'Сана',
+                    thTur: 'Тур',
+                    thRazmer: 'Размер',
+                    thBogbon: 'Боғбон',
+                    thBoshliq: 'Бошлиқ',
+                    thMiqdor: 'Миқдор',
+                    thVazn: 'Вазн (кг)',
+                    thNarx: 'Нарх',
+                    thJami: 'Жами',
+                    thHolat: 'Ҳолати',
+                    thAmallar: 'Амаллар',
+                    emptyText: "Ҳозирча ҳеч кимга корзинка/яшик берилмаган",
+                    emptySub: "Биринчи корзинка/яшикни омбордан беринг",
+                    statusBerilgan: 'Берилган',
+                    statusQaytarilgan: 'Қайтарилган',
+                    navOmbor: 'Омбор',
+                    navTarix: 'Тарих',
+                    navBosh: 'Бош',
+                    searchPlaceholder: "Боғбон ёки тур бўйича қидириш...",
+                    langLabel: 'Кир',
+                    msgConfirmReturn: "Қайтарилганлигини тасдиқлайсизми?",
+                    msgConfirmDelete: "Ростдан ҳам ўчирмоқчимисиз?"
+                }
+            };
+
+            let currentLang = localStorage.getItem('karzinkaTarixLang') || 'kiril';
+
+            function applyLanguage(lang) {
+                const t = translations[lang];
+                if (!t) return;
+
+                document.getElementById('pageTitle').textContent = t.title;
+                document.getElementById('backText').textContent = t.back;
+                document.getElementById('homeText').textContent = t.home;
+                document.getElementById('statBerilgan').textContent = t.statBerilgan;
+                document.getElementById('statQaytarilgan').textContent = t.statQaytarilgan;
+                document.getElementById('statFaol').textContent = t.statFaol;
+                document.getElementById('filterKarzinka').textContent = t.filterKarzinka;
+                document.getElementById('filterYashik').textContent = t.filterYashik;
+                document.getElementById('filterBarcha').textContent = t.filterBarcha;
+                document.getElementById('thSana').textContent = t.thSana;
+                document.getElementById('thTur').textContent = t.thTur;
+                document.getElementById('thRazmer').textContent = t.thRazmer;
+                document.getElementById('thBogbon').textContent = t.thBogbon;
+                document.getElementById('thBoshliq').textContent = t.thBoshliq;
+                document.getElementById('thMiqdor').textContent = t.thMiqdor;
+                document.getElementById('thVazn').textContent = t.thVazn;
+                document.getElementById('thNarx').textContent = t.thNarx;
+                document.getElementById('thJami').textContent = t.thJami;
+                document.getElementById('thHolat').textContent = t.thHolat;
+                if (document.getElementById('thAmallar')) {
+                    document.getElementById('thAmallar').textContent = t.thAmallar;
+                }
+                document.getElementById('emptyText').textContent = t.emptyText;
+                document.getElementById('emptySub').textContent = t.emptySub;
+                document.getElementById('navOmbor').textContent = t.navOmbor;
+                document.getElementById('navTarix').textContent = t.navTarix;
+                document.getElementById('navBosh').textContent = t.navBosh;
+                document.getElementById('qidiruv').placeholder = t.searchPlaceholder;
+                document.getElementById('langLabel').textContent = t.langLabel;
+
+                // Status badges
+                document.querySelectorAll('.status-text').forEach(el => {
+                    if (el.textContent.trim() === 'Берилган' || el.textContent.trim() === 'Berilgan') {
+                        el.textContent = t.statusBerilgan;
+                    } else if (el.textContent.trim() === 'Қайтарилган' || el.textContent.trim() === 'Qaytarilgan') {
+                        el.textContent = t.statusQaytarilgan;
+                    }
+                });
+
+                // Confirm messages on buttons
+                document.querySelectorAll('.btn-sm.return').forEach(btn => {
+                    btn.onclick = function(e) {
+                        return confirm(t.msgConfirmReturn);
+                    };
+                });
+                document.querySelectorAll('.btn-sm.delete').forEach(btn => {
+                    btn.onclick = function(e) {
+                        return confirm(t.msgConfirmDelete);
+                    };
+                });
+
+                localStorage.setItem('karzinkaTarixLang', lang);
+                currentLang = lang;
+            }
+
+            langBtn.addEventListener('click', function() {
+                const nextLang = currentLang === 'lotin' ? 'kiril' : 'lotin';
+                applyLanguage(nextLang);
+            });
+
+            applyLanguage(currentLang);
+        })();
+
+        // =============================================
+        // 3. SEARCH & FILTER
+        // =============================================
+        (function() {
+            const qidiruvInput = document.getElementById('qidiruv');
+            qidiruvInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('q', this.value.trim());
+                    window.location.href = url.toString();
+                }
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tur = this.dataset.tur;
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('tur', tur);
+                    url.searchParams.set('q', qidiruvInput.value.trim());
+                    window.location.href = url.toString();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

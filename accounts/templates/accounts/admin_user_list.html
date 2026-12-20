@@ -1,0 +1,302 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 Adminlar boshqaruvi | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:'Inter',sans-serif;
+            background: linear-gradient(135deg,#e8f0e5 0%,#d4e2d4 100%);
+            min-height:100vh; padding:20px;
+        }
+        .container { max-width:1300px; margin:0 auto; }
+
+        .debug-box {
+            background:#fff3cd; border:2px solid #dc3545; border-radius:12px;
+            padding:12px 18px; margin-bottom:15px; font-size:0.8rem; font-family:monospace;
+            color:#721c24;
+        }
+
+        .header {
+            background: linear-gradient(135deg,#1e562e,#0a2e1a);
+            border-radius:24px; padding:25px 30px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;
+            margin-bottom:25px; box-shadow:0 8px 30px rgba(0,0,0,0.12);
+        }
+        .header h1 { color:white; font-size:1.6rem; display:flex; align-items:center; gap:12px; font-weight:700; }
+        .header h1 i { color:#d4af37; }
+
+        .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:40px;
+               text-decoration:none; font-weight:600; transition:0.3s; border:none; cursor:pointer; font-size:0.9rem; }
+        .btn-add { background:#d4af37; color:#1e562e; }
+        .btn-add:hover { background:#f5c542; transform:translateY(-2px); }
+        .btn-back { background:rgba(255,255,255,0.15); color:white; }
+        .btn-back:hover { background:rgba(255,255,255,0.25); transform:translateY(-2px); }
+        .header-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+
+        .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-bottom:25px; }
+        .stat-card { background:white; border-radius:20px; padding:18px 20px; text-align:center; border:1px solid #e0ecd0; transition:0.3s; }
+        .stat-card:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.06); }
+        .stat-number { font-size:2rem; font-weight:800; color:#1e562e; }
+        .stat-label { font-size:0.7rem; color:#7a8b76; margin-top:5px; }
+        .stat-icon { font-size:1.4rem; color:#d4af37; margin-bottom:4px; }
+
+        .search-box { display:flex; gap:12px; margin-bottom:25px; flex-wrap:wrap; background:white;
+                       padding:16px 20px; border-radius:16px; border:1px solid #e0ecd0; }
+        .search-box form { display:flex; gap:12px; flex:1; flex-wrap:wrap; }
+        .search-box input { flex:1; padding:12px 20px; border:2px solid #e0e0e0; border-radius:50px;
+                             font-size:0.95rem; outline:none; min-width:200px; transition:0.3s; }
+        .search-box input:focus { border-color:#d4af37; }
+        .search-box .btn-search { padding:12px 30px; background:#d4af37; color:#1e562e; border:none;
+                                    border-radius:50px; font-weight:600; cursor:pointer; transition:0.3s; }
+        .search-box .btn-search:hover { background:#f5c542; transform:translateY(-2px); }
+        .search-box .btn-clear { padding:12px 20px; background:#dc3545; color:white; border:none;
+                                  border-radius:50px; text-decoration:none; font-weight:600; transition:0.3s; }
+        .search-box .btn-clear:hover { background:#c82333; transform:translateY(-2px); }
+
+        .table-container { background:white; border-radius:24px; overflow:hidden;
+                            box-shadow:0 4px 20px rgba(0,0,0,0.06); border:1px solid #e0ecd0; }
+        .table-wrapper { overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+        th { background:#f0f4ed; padding:14px 18px; text-align:left; font-weight:700; color:#1e562e;
+             font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap; }
+        td { padding:14px 18px; border-bottom:1px solid #eef3e8; vertical-align:middle; }
+        tr:hover td { background:#f8faf5; }
+
+        .status-badge { display:inline-block; padding:3px 10px; border-radius:30px; font-size:0.6rem; font-weight:600; }
+        .status-active { background:#d4edda; color:#155724; }
+        .status-inactive { background:#f8d7da; color:#721c24; }
+
+        .admin-tag { display:inline-block; padding:2px 8px; border-radius:12px; font-size:0.55rem; font-weight:600; }
+        .tag-super { background:#dc3545; color:white; }
+        .tag-staff { background:#d4af37; color:#1e562e; }
+        .tag-viewer { background:#e0e7ff; color:#4338ca; }
+
+        .perm-icons { display:flex; gap:4px; flex-wrap:wrap; font-size:0.8rem; }
+        .perm-icons span { background:#f0f4ed; padding:2px 6px; border-radius:4px; }
+        .perm-icons .yes { color:#16a34a; }
+        .perm-icons .no { color:#dc2626; opacity:0.4; }
+
+        .action-buttons { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+        .btn-action { display:inline-flex; align-items:center; gap:4px; padding:5px 12px; border-radius:30px;
+                       text-decoration:none; font-size:0.65rem; font-weight:600; border:none; cursor:pointer; transition:0.3s; }
+        .btn-action:hover { transform:translateY(-2px); }
+        .btn-edit { background:#17a2b8; color:white; }
+        .btn-edit:hover { background:#138496; }
+        .btn-delete { background:#dc3545; color:white; }
+        .btn-delete:hover { background:#c82333; }
+        .btn-toggle-on { background:#28a745; color:white; }
+        .btn-toggle-on:hover { background:#218838; }
+        .btn-toggle-off { background:#6c757d; color:white; }
+        .btn-toggle-off:hover { background:#5a6268; }
+
+        .empty-state { text-align:center; padding:60px; color:#7a8b76; }
+        .empty-state i { font-size:3rem; opacity:0.3; margin-bottom:15px; display:block; }
+
+        .msg { padding:12px 18px; border-radius:12px; margin-bottom:15px; font-size:0.9rem;
+               display:flex; align-items:center; gap:10px; }
+        .msg.success { background:#d4edda; color:#155724; border-left:4px solid #28a745; }
+        .msg.error { background:#f8d7da; color:#721c24; border-left:4px solid #dc3545; }
+        .msg.warning { background:#fff3cd; color:#856404; border-left:4px solid #ffc107; }
+
+        @media (max-width:1024px) { .stats-grid { grid-template-columns:repeat(2,1fr); } }
+        @media (max-width:768px) {
+            .stats-grid { grid-template-columns:1fr; }
+            .header { flex-direction:column; text-align:center; }
+            .header-actions { width:100%; justify-content:center; }
+            .action-buttons { flex-direction:column; align-items:stretch; }
+            .search-box form { flex-direction:column; }
+            .search-box input { min-width:100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== VAQTINCHALIK DEBUG QATORI - MUAMMO TOPILGANDAN KEYIN O'CHIRIB TASHLANG ===== -->
+        <div class="debug-box">
+            DEBUG → username: <b>{{ request.user.username }}</b> |
+            is_authenticated: <b>{{ request.user.is_authenticated }}</b> |
+            is_superuser: <b>{{ request.user.is_superuser }}</b> |
+            is_staff: <b>{{ request.user.is_staff }}</b> |
+            can_manage_users: <b>{{ request.user.can_manage_users }}</b>
+        </div>
+        <!-- ===== DEBUG TUGADI ===== -->
+
+        <div class="header">
+            <h1><i class="fas fa-users-cog"></i> 👑 Adminlar boshqaruvi</h1>
+            <div class="header-actions">
+                {% if request.user.is_superuser or request.user.can_manage_users %}
+                    <a href="{% url 'accounts:admin_user_create' %}" class="btn btn-add">
+                        <i class="fas fa-user-plus"></i> Yangi admin
+                    </a>
+                {% endif %}
+                <a href="{% url 'index' %}" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> Bosh sahifa
+                </a>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="msg {{ message.tags }}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number">{{ total_users }}</div>
+                <div class="stat-label">Jami adminlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-crown"></i></div>
+                <div class="stat-number">{{ super_count|default:0 }}</div>
+                <div class="stat-label">👑 Super admin</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                <div class="stat-number">{{ viewer_count|default:0 }}</div>
+                <div class="stat-label">👁️ Faqat ko'ruvchi</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                <div class="stat-number">{{ active_count|default:0 }}</div>
+                <div class="stat-label">✅ Faol adminlar</div>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <form method="GET">
+                <input type="text" name="q" placeholder="🔍 Admin qidirish (ism, username, email)..." value="{{ qidiruv }}">
+                <button type="submit" class="btn-search"><i class="fas fa-search"></i> Qidirish</button>
+                {% if qidiruv %}
+                    <a href="{% url 'accounts:admin_user_list' %}" class="btn-clear">
+                        <i class="fas fa-times"></i> Tozalash
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-container">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Admin</th>
+                            <th>Kontakt</th>
+                            <th>Huquqlar</th>
+                            <th>Holat</th>
+                            <th>Qo'shilgan</th>
+                            <th>Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <div style="display:flex;flex-direction:column;gap:2px;">
+                                    <strong>{{ u.username }}</strong>
+                                    {% if u.first_name or u.last_name %}
+                                        <small style="color:#7a8b76;">{{ u.first_name }} {{ u.last_name }}</small>
+                                    {% endif %}
+                                    {% if u.is_superuser %}
+                                        <span class="admin-tag tag-super">👑 Superuser</span>
+                                    {% elif u.is_staff %}
+                                        <span class="admin-tag tag-staff">🔐 Admin</span>
+                                    {% endif %}
+                                    {% if u.created_by %}
+                                        <small style="font-size:0.6rem;color:#7a8b76;">
+                                            <i class="fas fa-user-plus"></i> {{ u.created_by.username }}
+                                        </small>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td style="font-size:0.8rem;">
+                                <i class="fas fa-envelope"></i> {{ u.email|default:"—" }}
+                            </td>
+                            <td>
+                                <div class="perm-icons">
+                                    <span title="Ko'rish"><i class="fas fa-eye {% if u.can_view %}yes{% else %}no{% endif %}"></i></span>
+                                    <span title="Qo'shish"><i class="fas fa-plus {% if u.can_add %}yes{% else %}no{% endif %}"></i></span>
+                                    <span title="Tahrirlash"><i class="fas fa-edit {% if u.can_edit %}yes{% else %}no{% endif %}"></i></span>
+                                    <span title="O'chirish"><i class="fas fa-trash {% if u.can_delete %}yes{% else %}no{% endif %}"></i></span>
+                                    <span title="User boshqarish"><i class="fas fa-users-cog {% if u.can_manage_users %}yes{% else %}no{% endif %}"></i></span>
+                                </div>
+                            </td>
+                            <td>
+                                {% if u.is_active %}
+                                    <span class="status-badge status-active">✅ Faol</span>
+                                {% else %}
+                                    <span class="status-badge status-inactive">❌ Noaktiv</span>
+                                {% endif %}
+                            </td>
+                            <td style="font-size:0.75rem;">{{ u.date_joined|date:"d.m.Y H:i" }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    {% if u.id == request.user.id %}
+                                        <span style="font-size:0.65rem;color:#7a8b76;font-weight:600;">(Siz)</span>
+                                    {% else %}
+                                        {% if request.user.can_edit or request.user.is_superuser %}
+                                            {% if not u.is_superuser or request.user.is_superuser %}
+                                                <a href="{% url 'accounts:admin_user_edit' u.id %}" class="btn-action btn-edit" title="Tahrirlash">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+
+                                        {% if request.user.can_manage_users or request.user.is_superuser %}
+                                            {% if u.is_active %}
+                                                <a href="{% url 'accounts:admin_user_disable' u.id %}" class="btn-action btn-toggle-off" title="Noaktiv qilish">
+                                                    <i class="fas fa-user-slash"></i>
+                                                </a>
+                                            {% else %}
+                                                <a href="{% url 'accounts:admin_user_enable' u.id %}" class="btn-action btn-toggle-on" title="Aktiv qilish">
+                                                    <i class="fas fa-user-check"></i>
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+
+                                        {% if request.user.can_delete or request.user.is_superuser %}
+                                            {% if not u.is_superuser or request.user.is_superuser %}
+                                                <a href="{% url 'accounts:admin_user_delete' u.id %}" class="btn-action btn-delete" title="O'chirish">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="fas fa-users-slash"></i>
+                                    <p>Hech qanday admin topilmadi</p>
+                                    {% if request.user.is_superuser or request.user.can_manage_users %}
+                                        <a href="{% url 'accounts:admin_user_create' %}" style="display:inline-block;margin-top:15px;color:#d4af37;font-weight:600;">
+                                            <i class="fas fa-user-plus"></i> Birinchi adminni qo'shing
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

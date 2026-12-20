@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗑️ {{ delete_user.username }}ni o'chirish | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:'Inter',sans-serif;
+            background: linear-gradient(135deg,#e8f0e5 0%,#d4e2d4 100%);
+            min-height:100vh; padding:20px; display:flex; align-items:center; justify-content:center;
+        }
+        .card {
+            max-width:480px; width:100%; background:white; border-radius:24px; padding:36px;
+            text-align:center; border:1px solid #e0ecd0; box-shadow:0 8px 30px rgba(0,0,0,0.1);
+        }
+        .icon { font-size:3rem; color:#dc3545; margin-bottom:16px; }
+        h1 { font-size:1.3rem; color:#1e562e; margin-bottom:10px; }
+        p { color:#666; font-size:0.9rem; margin-bottom:6px; }
+        .user-box {
+            background:#f8faf5; border-radius:14px; padding:16px; margin:20px 0;
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            font-weight:700; color:#1e562e; border:1px solid #e0ecd0;
+        }
+        .user-box i { color:#d4af37; }
+        .warning-text { 
+            color:#dc3545; font-size:0.82rem; margin-bottom:22px;
+            background:#f8d7da; padding:12px; border-radius:10px;
+            border-left:4px solid #dc3545;
+        }
+        .actions { display:flex; gap:12px; }
+        .btn { 
+            flex:1; padding:13px; border-radius:14px; font-weight:700; font-size:0.9rem;
+            border:none; cursor:pointer; text-decoration:none; display:flex; align-items:center; 
+            justify-content:center; gap:8px; transition:0.3s;
+        }
+        .btn-cancel { background:#f0f0f0; color:#444; }
+        .btn-cancel:hover { background:#e0e0e0; transform:translateY(-2px); }
+        .btn-delete { background:#dc3545; color:white; }
+        .btn-delete:hover { background:#c82333; transform:translateY(-2px); }
+        .btn-delete:disabled { opacity:0.6; cursor:not-allowed; }
+
+        @media (max-width:500px) {
+            .card { padding:24px 18px; }
+            .actions { flex-direction:column; }
+            .btn { width:100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <h1>Foydalanuvchini o'chirish</h1>
+        <p>Bu amalni ortga qaytarib bo'lmaydi.</p>
+
+        <div class="user-box">
+            <i class="fas fa-user"></i> 
+            {{ delete_user.username }}
+            {% if delete_user.first_name or delete_user.last_name %}
+                <span style="font-weight:400;color:#7a8b76;font-size:0.8rem;">
+                    ({{ delete_user.first_name }} {{ delete_user.last_name }})
+                </span>
+            {% endif %}
+        </div>
+
+        {% if delete_user.is_superuser %}
+            <div class="warning-text" style="background:#fff3cd;color:#856404;border-color:#ffc107;">
+                <i class="fas fa-crown"></i> Bu foydalanuvchi superuser! 
+                {% if not request.user.is_superuser %}
+                    Uni faqat superuser o'chira oladi.
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="warning-text">
+            <i class="fas fa-exclamation-circle"></i> 
+            Ushbu foydalanuvchi va uning barcha huquqlari butunlay o'chiriladi.
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'accounts:admin_user_list' %}" class="btn btn-cancel">
+                <i class="fas fa-times"></i> Bekor qilish
+            </a>
+            
+            {% if delete_user.is_superuser and not request.user.is_superuser %}
+                <button class="btn btn-delete" disabled style="opacity:0.6;cursor:not-allowed;">
+                    <i class="fas fa-lock"></i> O'chirish mumkin emas
+                </button>
+            {% else %}
+                <form method="POST" style="flex:1;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-delete" style="width:100%;">
+                        <i class="fas fa-trash"></i> O'chirish
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // O'chirish tugmasini bosganda tasdiqlash
+        document.querySelector('form')?.addEventListener('submit', function(e) {
+            if (!confirm('{{ delete_user.username }} foydalanuvchini butunlay o\'chirmoqchimisiz?')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

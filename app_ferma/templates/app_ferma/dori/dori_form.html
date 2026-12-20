@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5efe6 0%, #ebe1cf 100%);
+            padding: 30px 20px;
+        }
+        body.night {
+            background: linear-gradient(135deg, #0d1f12 0%, #132a18 100%);
+            color: #e8f5e9;
+        }
+        .container { max-width: 750px; margin: 0 auto; }
+        
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #2a6e3a; color: white;
+            padding: 10px 22px; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #c27e2a; transform: translateX(-3px); }
+        
+        .mode-btn {
+            position: fixed; top: 20px; right: 20px;
+            width: 46px; height: 46px; border-radius: 50%;
+            background: #c27e2a; border: none;
+            cursor: pointer; font-size: 1.1rem; color: white;
+            z-index: 100;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+        }
+        body.night .form-card { background: #1b2d18; }
+        
+        .form-head {
+            background: linear-gradient(135deg, #2a6e3a, #1b4a26);
+            padding: 28px 35px;
+            color: white;
+        }
+        .form-head h1 { font-size: 1.6rem; display: flex; align-items: center; gap: 12px; }
+        .form-head h1 i { color: #f0b429; }
+        
+        .form-body { padding: 32px 35px; }
+        
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: #2a6e3a; }
+        body.night .form-group label { color: #b8dfaa; }
+        .form-group label i { color: #c27e2a; width: 24px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 28px;
+            border: 2px solid #e3d6bd;
+            background: white;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        body.night .form-group input, body.night .form-group select, body.night .form-group textarea {
+            background: #132c14; border-color: #496a3d; color: #eef5e7;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #c27e2a; outline: none;
+        }
+        
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        
+        .form-actions {
+            display: flex; gap: 16px;
+            justify-content: flex-end;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #e3d8c0;
+        }
+        .btn-submit {
+            background: #2a6e3a; color: white;
+            border: none; padding: 10px 32px;
+            border-radius: 40px; font-weight: 700;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: #c27e2a; }
+        .btn-cancel {
+            background: #e0d5bd; color: #5c624b;
+            border: none; padding: 10px 32px;
+            border-radius: 40px; text-decoration: none;
+            font-weight: 600; transition: 0.3s;
+        }
+        .btn-cancel:hover { background: #c9b892; }
+        
+        .errorlist {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            list-style: none;
+        }
+        
+        @media (max-width: 650px) {
+            .row-2 { grid-template-columns: 1fr; gap: 0; }
+            .form-body { padding: 24px; }
+            .form-head { padding: 22px 28px; }
+        }
+    </style>
+</head>
+<body>
+    <button class="mode-btn" id="modeBtn"><i class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="{% url 'dori_royxati' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Dorilar ro'yxati</a>
+        
+        <div class="form-card">
+            <div class="form-head">
+                <h1><i class="fas fa-seedling"></i> {{ title }}</h1>
+            </div>
+            <div class="form-body">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div style="background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 20px; margin-bottom: 20px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Dori nomi <span style="color:#dc2626;">*</span></label>
+                            {{ form.nomi }}
+                            {{ form.nomi.errors }}
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-barcode"></i> Shtrix-kod(Majburiy emas. Ixtiyoriy...)</label>
+                            {{ form.barcode }}
+                            {{ form.barcode.errors }}
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Rasm</label>
+                            {{ form.rasm }}
+                            {{ form.rasm.errors }}
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-money-bill-wave"></i> Narxi <span style="color:#dc2626;">*</span></label>
+                            {{ form.narx }}
+                            {{ form.narx.errors }}
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label><i class="fas fa-ruler"></i> Narx birligi</label>
+                            {{ form.narx_birligi }}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Qisqacha ma'lumot</label>
+                        <textarea name="tavsif" id="id_tavsif" rows="3" class="form-control" placeholder="Dori haqida qisqacha..."></textarea>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label><i class="fas fa-pen"></i> Qo'shimcha ma'lumot</label>
+                            {{ form.qoshimcha }}
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-check-circle"></i> Mavjudligi</label>
+                            <select name="mavjud" id="id_mavjud" class="form-control">
+                                <option value="true">Mavjud</option>
+                                <option value="false">Mavjud emas</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="{% url 'dori_royxati' %}" class="btn-cancel"><i class="fas fa-times"></i> Bekor</a>
+                        <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Saqlash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const modeBtn = document.getElementById('modeBtn');
+        if (localStorage.getItem('theme') === 'night') {
+            document.body.classList.add('night');
+            modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        modeBtn.onclick = () => {
+            document.body.classList.toggle('night');
+            const isNight = document.body.classList.contains('night');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+    </script>
+</body>
+</html>

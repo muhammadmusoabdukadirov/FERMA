@@ -1,0 +1,410 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorilar | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5efe6 0%, #ebe1cf 100%);
+            min-height: 100vh;
+        }
+        
+        body.night {
+            background: linear-gradient(135deg, #0d1f12 0%, #132a18 100%);
+            color: #e8f5e9;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px 20px 50px; }
+        
+        /* Top bar */
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #2a6e3a; color: white;
+            padding: 10px 22px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; transition: 0.3s;
+        }
+        .back-btn:hover { background: #c27e2a; transform: translateX(-3px); }
+        .mode-btn {
+            width: 46px; height: 46px; border-radius: 50%;
+            background: #c27e2a; border: none;
+            cursor: pointer; font-size: 1.1rem; color: white;
+            transition: 0.3s;
+        }
+        .mode-btn:hover { transform: rotate(20deg); }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2a6e3a, #1b4a26);
+            border-radius: 32px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .hero::after { content: '🌿'; position: absolute; bottom: -15px; right: 20px; font-size: 80px; opacity: 0.08; }
+        .hero-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .hero-title { font-size: 1.8rem; font-weight: 800; color: white; display: flex; align-items: center; gap: 12px; }
+        .hero-title i { color: #f0b429; }
+        .hero-sub { color: rgba(255,255,255,0.75); margin-top: 6px; }
+        .btn-add {
+            background: #f0b429; color: #1b4a26;
+            padding: 12px 28px; border-radius: 50px;
+            text-decoration: none; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-add:hover { background: #ffcd5c; transform: translateY(-2px); }
+        
+        /* Stats */
+        .stats-row { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .stat-chip {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff5e3;
+            font-weight: 500;
+        }
+        
+        /* Search */
+        .search-wrap {
+            background: white;
+            border-radius: 60px;
+            padding: 5px 22px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e2d5b6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        body.night .search-wrap { background: #1d2c1a; border-color: #3a5532; }
+        .search-wrap i { color: #c27e2a; font-size: 1.1rem; }
+        .search-wrap input {
+            flex: 1; padding: 14px 0; border: none;
+            outline: none; background: transparent;
+            font-size: 0.95rem;
+        }
+        body.night .search-wrap input { color: #e8f5e9; }
+        
+        /* Grid 5 ta */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #ede3ce;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        body.night .product-card { background: #1b2d18; border-color: #3d6034; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.12); border-color: #c27e2a; }
+        
+        .card-img {
+            width: 100%; height: 170px;
+            background: #f3edd9;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        body.night .card-img { background: #142011; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-card:hover .card-img img { transform: scale(1.05); }
+        .card-img .no-img { font-size: 3.5rem; color: #c27e2a; opacity: 0.5; }
+        
+        .card-info { padding: 18px; }
+        .card-name { font-size: 1rem; font-weight: 800; color: #2a5e2e; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body.night .card-name { color: #d9f0c7; }
+        .card-price { font-weight: 800; font-size: 1.1rem; color: #c27e2a; margin: 8px 0; }
+        .card-price small { font-weight: 500; font-size: 0.7rem; color: #8d9c83; }
+        .card-desc { font-size: 0.75rem; color: #6f7868; display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #eadbba; }
+        body.night .card-desc { border-color: #3a5532; color: #c6d4ba; }
+        .card-desc i { color: #c27e2a; width: 20px; }
+        
+        /* Admin actions */
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin: 12px 18px 18px;
+            padding-top: 10px;
+            border-top: 1px solid #eadbba;
+        }
+        body.night .admin-actions { border-color: #3a5532; }
+        .act-edit, .act-delete {
+            flex: 1;
+            text-align: center;
+            padding: 7px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .act-edit { background: #f3e2bf; color: #6a3e11; }
+        .act-edit:hover { background: #c27e2a; color: white; }
+        .act-delete { background: #ffe0db; color: #b91c1c; }
+        .act-delete:hover { background: #b91c1c; color: white; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            animation: fadeUp 0.3s;
+        }
+        body.night .modal-content { background: #1b2d18; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-img { width: 100%; max-height: 320px; object-fit: cover; background: #e9ddc3; }
+        .modal-body { padding: 25px; }
+        .modal-name { font-size: 1.4rem; font-weight: 800; color: #2a5e2e; margin-bottom: 8px; }
+        .modal-price { font-size: 1.2rem; font-weight: 800; color: #c27e2a; margin-bottom: 15px; }
+        .modal-desc { font-size: 0.9rem; color: #5f6b55; line-height: 1.5; margin-bottom: 15px; }
+        .modal-meta { display: flex; gap: 20px; font-size: 0.8rem; border-top: 1px solid #e5d5b3; padding-top: 15px; color: #7f8b6e; }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 32px;
+            color: #8a7b60;
+        }
+        body.night .empty-state { background: #1b2d18; }
+        
+        @media (max-width: 1200px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 950px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 650px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 450px) { .products-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-bar">
+        <a href="{% url 'index' %}" class="back-btn"><i class="fas fa-home"></i> Bosh sahifa</a>
+        <button class="mode-btn" id="modeBtn"><i class="fas fa-moon"></i></button>
+    </div>
+    
+    <div class="hero">
+        <div class="hero-row">
+            <div>
+                <div class="hero-title"><i class="fas fa-leaf"></i> Dorilar & Himoya</div>
+                <div class="hero-sub"><i class="fas fa-tractor"></i> Boymatovlar fermasi — ekinlaringiz ishonchli himoyada</div>
+            </div>
+            {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'dori_qoshish' %}" class="btn-add"><i class="fas fa-plus"></i> Yangi dori</a>
+            {% endif %}
+        </div>
+        <div class="stats-row">
+            <div class="stat-chip"><i class="fas fa-capsules"></i> {{ dorilar|length }} ta mahsulot</div>
+            <div class="stat-chip"><i class="fas fa-check-circle"></i> Sertifikatlangan</div>
+        </div>
+    </div>
+    
+    <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <form method="GET" style="width:100%;">
+            <input type="text" name="q" placeholder="Dori nomi bo'yicha qidirish..." value="{{ qidiruv }}" autocomplete="off">
+        </form>
+    </div>
+    
+    <div class="products-grid">
+        {% for dori in dorilar %}
+        <div class="product-card" data-name="{{ dori.nomi|lower }}" data-index="{{ forloop.counter0 }}">
+            <div class="card-img">
+                {% if dori.rasm %}
+                    <img src="{{ dori.rasm.url }}" alt="{{ dori.nomi }}" loading="lazy">
+                {% else %}
+                    <div class="no-img"><i class="fas fa-capsules"></i></div>
+                {% endif %}
+            </div>
+            <div class="card-info">
+                <div class="card-name">{{ dori.nomi|truncatechars:45 }}</div>
+                <div class="card-price">{{ dori.narx|floatformat:0 }} <small>so'm/{{ dori.get_narx_birligi_display }}</small></div>
+                <div class="card-desc"><i class="fas fa-info-circle"></i> {{ dori.qoshimcha|default:"Maʼlumot yoʻq"|truncatechars:45 }}</div>
+                {% if dori.qoshilgan_yili %}
+                <div class="card-desc"><i class="fas fa-calendar-alt"></i> Qo'shilgan: {{ dori.qoshilgan_yili }} yil</div>
+                {% endif %}
+            </div>
+            {% if user.is_authenticated and user.is_staff %}
+            <div class="admin-actions" onclick="event.stopPropagation()">
+                <a href="{% url 'dori_tahrirlash' dori.id %}" class="act-edit"><i class="fas fa-edit"></i> Tahrirlash</a>
+                <button class="act-delete" onclick="openDeleteModal('{{ dori.id }}', '{{ dori.nomi|escapejs }}')"><i class="fas fa-trash-alt"></i> O'chirish</button>
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-prescription-bottle" style="font-size: 4rem; opacity: 0.4;"></i>
+            <p style="margin-top: 20px;">Hozircha dorilar mavjud emas</p>
+            {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'dori_qoshish' %}" style="color: #c27e2a; display: inline-block; margin-top: 10px;">Birinchi dorini qo'shing</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Products data for modal
+    const productsData = [
+        {% for dori in dorilar %}
+        {
+            id: {{ dori.id }},
+            name: "{{ dori.nomi|escapejs }}",
+            price: "{{ dori.narx|floatformat:0 }}",
+            unit: "{{ dori.get_narx_birligi_display }}",
+            desc: "{{ dori.qoshimcha|default:'Qo\'shimcha ma\'lumot mavjud emas'|escapejs }}",
+            year: "{{ dori.qoshilgan_yili|default:'' }}",
+            image: "{% if dori.rasm %}{{ dori.rasm.url }}{% else %}{% endif %}"
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+    
+    // Modal ochish
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.admin-actions')) return;
+            const item = productsData[idx];
+            if (!item) return;
+            const modal = document.getElementById('detailModal');
+            document.getElementById('modalImg').src = item.image || 'https://via.placeholder.com/500x300?text=Dori+Rasmi';
+            document.getElementById('modalName').innerText = item.name;
+            document.getElementById('modalPrice').innerHTML = `${Number(item.price).toLocaleString()} so'm / ${item.unit}`;
+            document.getElementById('modalDesc').innerHTML = `<i class="fas fa-pen-alt" style="margin-right:6px;"></i> ${item.desc}`;
+            document.getElementById('modalMeta').innerHTML = item.year ? `<i class="fas fa-calendar-alt"></i> Qo'shilgan yili: ${item.year}` : '<i class="fas fa-calendar-alt"></i> Yili mavjud emas';
+            modal.style.display = 'flex';
+        });
+    });
+    
+    function closeModal() {
+        document.getElementById('detailModal').style.display = 'none';
+    }
+    
+    // Delete functions
+    let deleteUrl = '';
+    function openDeleteModal(id, name) {
+        const modal = document.getElementById('deleteModal');
+        document.getElementById('deleteMsg').innerHTML = `Haqiqatan ham <strong>${name}</strong> dorisini o'chirmoqchimisiz?`;
+        document.getElementById('deleteForm').action = `/dori/${id}/ochirish/`;
+        modal.style.display = 'flex';
+    }
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+    }
+    
+    window.onclick = function(e) {
+        if (e.target.classList && e.target.classList.contains('modal')) {
+            e.target.style.display = 'none';
+        }
+    }
+    
+    // Dark mode
+    const modeBtn = document.getElementById('modeBtn');
+    if (localStorage.getItem('theme') === 'night') {
+        document.body.classList.add('night');
+        modeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    modeBtn.onclick = () => {
+        document.body.classList.toggle('night');
+        const isNight = document.body.classList.contains('night');
+        localStorage.setItem('theme', isNight ? 'night' : 'day');
+        modeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    };
+    
+    // Qidiruv (form submit bo'lmasa ham)
+    const searchInput = document.querySelector('.search-wrap input');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const term = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                if (name.includes(term)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    }
+</script>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <div class="modal-body">
+            <div id="modalName" class="modal-name"></div>
+            <div id="modalPrice" class="modal-price"></div>
+            <div id="modalDesc" class="modal-desc"></div>
+            <div id="modalMeta" class="modal-meta"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content" style="max-width: 420px; text-align: center;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #b91c1c; margin: 20px 0 10px;"></i>
+        <h3>Dorini o'chirish</h3>
+        <p id="deleteMsg" style="margin: 15px 0;">Haqiqatan ham o'chirmoqchimisiz?</p>
+        <form id="deleteForm" method="POST" style="display: flex; gap: 12px; justify-content: center; margin-bottom: 20px;">
+            {% csrf_token %}
+            <button type="button" class="act-edit" style="background:#e0e0e0; color:#333;" onclick="closeDeleteModal()">Bekor</button>
+            <button type="submit" class="act-delete" style="background:#b91c1c; color:white;">O'chirish</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

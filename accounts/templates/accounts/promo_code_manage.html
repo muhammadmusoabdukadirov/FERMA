@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo kod boshqaruvi | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f5e6, #c8e6c9);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .navbar {
+            background: #1e562e;
+            padding: 15px 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .logo { color: white; font-size: 1.3rem; font-weight: 700; }
+        .logo i { color: #d4af37; margin-right: 8px; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { background: #d4af37; color: #1e562e; }
+        .container { max-width: 650px; margin: 0 auto; }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: #1e562e; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .code-box {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            transition: 0.3s;
+            border: 1px solid #e0ecd0;
+        }
+        .code-box:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .code-value {
+            font-family: monospace;
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: #e8f5e9;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+        .code-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-copy {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-copy:hover { background: #138496; transform: scale(1.02); }
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .btn-generate {
+            width: 100%;
+            background: #dc3545;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-generate:hover { background: #c82333; transform: translateY(-2px); }
+        .btn-back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            animation: fadeOut 2s ease;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo"><i class="fas fa-leaf"></i> Boymatovlar Fermasi</div>
+        <div class="nav-links">
+            <a href="{% url 'accounts:profile' %}">Profil</a>
+            <a href="/">Bosh sahifa</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1><i class="fas fa-key"></i> Promo kod boshqaruvi</h1>
+            <p>Bog'bonlar va Boshliqlar uchun kodlar</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert">{{ message|linebreaksbr }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="code-box">
+                <h3><i class="fas fa-seedling"></i> Bog'bonlar kodi</h3>
+                <div class="code-value" id="bogbon-code">{{ bogbon_code|default:"Mavjud emas" }}</div>
+                <div class="code-actions">
+                    <button class="btn-copy" onclick="copyCode('bogbon-code', '🌱 Bog\'bon kodi')">
+                        <i class="fas fa-copy"></i> Nusxa olish
+                    </button>
+                </div>
+                <p style="color: #7a8b76; font-size: 0.8rem; margin-top: 10px;">Hamma bog'bonlar shu kodni ishlatadi</p>
+            </div>
+
+            <div class="code-box">
+                <h3><i class="fas fa-crown"></i> Boshliqlar kodi</h3>
+                <div class="code-value" id="boshliq-code">{{ boshliq_code|default:"Mavjud emas" }}</div>
+                <div class="code-actions">
+                    <button class="btn-copy" onclick="copyCode('boshliq-code', '👑 Boshliq kodi')">
+                        <i class="fas fa-copy"></i> Nusxa olish
+                    </button>
+                </div>
+                <p style="color: #7a8b76; font-size: 0.8rem; margin-top: 10px;">Hamma boshliqlar shu kodni ishlatadi</p>
+            </div>
+
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Diqqat!</strong><br>
+                Yangi kod yaratganingizda, eski kodlar o'chiriladi va barcha foydalanuvchilardan yangi kod so'raladi!
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-generate" onclick="return confirm('⚠️ Yangi kod yaratish? Eski kodlar o\'chiriladi va barcha foydalanuvchilardan yangi kod so\'raladi!')">
+                    <i class="fas fa-sync-alt"></i> Yangi kodlar yaratish
+                </button>
+            </form>
+
+            <a href="{% url 'accounts:profile' %}" class="btn-back">← Profilga qaytish</a>
+        </div>
+    </div>
+
+    <div id="toast" style="display: none;"></div>
+
+    <script>
+        function copyCode(elementId, codeName) {
+            const codeElement = document.getElementById(elementId);
+            const code = codeElement.innerText;
+            
+            if (code && code !== 'Mavjud emas') {
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast(`${codeName} nusxalandi: ${code}`);
+                }).catch(() => {
+                    showToast(`Nusxa olishda xatolik!`, 'error');
+                });
+            } else {
+                showToast(`Kod mavjud emas!`, 'error');
+            }
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.style.background = type === 'success' ? '#28a745' : '#dc3545';
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sotuv bo'limi | Boymatovlar Fermasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root{
+            --forest:#1c4a2a;
+            --forest-deep:#0f2e1a;
+            --forest-light:#2f6b41;
+            --gold:#d6a24a;
+            --gold-light:#f2c977;
+            --gold-deep:#b9832c;
+            --plum:#6d3358;
+            --plum-soft:rgba(109,51,88,.12);
+            --cream:#f6f1e4;
+            --cream-2:#efe6d2;
+            --card:#fffbf1;
+            --ink:#26362a;
+            --muted:#77876f;
+            --line:rgba(28,74,42,.09);
+            --ring-track:rgba(28,74,42,.1);
+            --shadow-soft:0 10px 30px rgba(28,58,32,.07);
+            --shadow-lift:0 20px 50px rgba(28,58,32,.14);
+            --radius-lg:20px;
+            --radius-md:14px;
+            --radius-sm:10px;
+            --danger:#c0392b;
+            --danger-light:#fde8e5;
+            --success:#27ae60;
+            --success-light:#e8f8ef;
+        }
+        body.night{
+            --forest:#2f6b41;
+            --forest-deep:#0a1b10;
+            --gold:#ecc978;
+            --gold-light:#f5d998;
+            --gold-deep:#d6a24a;
+            --plum:#c99cbc;
+            --plum-soft:rgba(201,156,188,.14);
+            --cream:#0b1a11;
+            --cream-2:#0e2015;
+            --card:rgba(20,42,27,.72);
+            --ink:#e7efe4;
+            --muted:#8fae94;
+            --line:rgba(255,255,255,.07);
+            --ring-track:rgba(255,255,255,.08);
+            --shadow-soft:0 10px 30px rgba(0,0,0,.35);
+            --shadow-lift:0 24px 55px rgba(0,0,0,.5);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+        @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important;}}
+        body{
+            font-family:'Inter',sans-serif;
+            color:var(--ink);
+            background:
+                radial-gradient(1200px 600px at 90% -10%, rgba(214,162,74,.16), transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, rgba(47,107,65,.12), transparent 55%),
+                var(--cream);
+            background-attachment:fixed;
+            padding:16px;
+            padding-bottom:80px;
+            min-height:100vh;
+            transition:background .4s ease,color .4s ease;
+        }
+        .container{max-width:1500px;margin:0 auto;}
+        h1,h2,h3{font-family:'Fraunces',serif;}
+
+        /* ===== BACK BUTTONS ===== */
+        .back-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .btn-back{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            background:rgba(255,255,255,.1);
+            backdrop-filter:blur(10px);
+            color:#fff;
+            padding:6px 14px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:.7rem;
+            border:1px solid rgba(255,255,255,.16);
+            transition:.25s;
+        }
+        .btn-back:hover{background:rgba(255,255,255,.2);transform:translateX(-3px);}
+        .btn-back:active{transform:scale(.96);}
+        
+        .back-home{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            background:var(--forest);
+            color:#fff;
+            padding:6px 14px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:.7rem;
+            transition:.25s;
+            border:1px solid rgba(255,255,255,.1);
+        }
+        .back-home:hover{background:var(--gold);color:var(--forest-deep);transform:translateX(-3px);}
+        .back-home:active{transform:scale(.96);}
+
+        .header{
+            background:linear-gradient(135deg,var(--forest),var(--forest-deep));
+            padding:18px 22px;
+            border-radius:var(--radius-lg);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-bottom:16px;
+            box-shadow:var(--shadow-lift);
+            position:relative;
+            overflow:hidden;
+        }
+        .header::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:radial-gradient(500px 260px at 100% 0%, rgba(214,162,74,.25), transparent 70%);
+            pointer-events:none;
+        }
+        .header-text{position:relative;z-index:1;}
+        .header h1{color:#fff;font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+        .header h1 i{color:var(--gold-light);}
+        .header-greeting{color:rgba(255,255,255,.72);font-size:.7rem;margin-top:2px;}
+        .header-greeting #liveClock{color:var(--gold-light);font-weight:600;}
+
+        .toolbar{
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+            align-items:center;
+            margin-bottom:14px;
+            background:var(--card);
+            padding:10px 14px;
+            border-radius:var(--radius-md);
+            box-shadow:var(--shadow-soft);
+            border:1px solid var(--line);
+        }
+        .search-wrap{
+            position:relative;
+            flex:1;
+            min-width:150px;
+        }
+        .search-wrap i{
+            position:absolute;
+            left:10px;
+            top:50%;
+            transform:translateY(-50%);
+            color:var(--muted);
+            font-size:.75rem;
+        }
+        #qidiruv{
+            width:100%;
+            padding:8px 12px 8px 32px;
+            border-radius:30px;
+            border:1.5px solid var(--line);
+            background:var(--cream);
+            color:var(--ink);
+            font-family:inherit;
+            font-size:.75rem;
+            outline:none;
+            transition:.25s;
+            min-height:36px;
+        }
+        #qidiruv:focus{
+            border-color:var(--gold);
+            box-shadow:0 0 0 4px rgba(214,162,74,.12);
+        }
+
+        .filter-group{
+            display:flex;
+            gap:4px;
+            flex-wrap:wrap;
+            align-items:center;
+        }
+        .filter-group .label{
+            font-size:.6rem;
+            color:var(--muted);
+            font-weight:600;
+        }
+        .filter-btn{
+            padding:4px 10px;
+            border-radius:30px;
+            border:1.5px solid var(--line);
+            background:var(--cream);
+            color:var(--ink);
+            font-size:.65rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:.25s;
+            white-space:nowrap;
+            font-family:inherit;
+            min-height:30px;
+        }
+        .filter-btn:hover{
+            border-color:var(--gold);
+            background:rgba(214,162,74,.08);
+        }
+        .filter-btn.active{
+            background:var(--gold);
+            border-color:var(--gold);
+            color:var(--forest-deep);
+        }
+        .filter-btn i{margin-right:3px;}
+
+        .filter-dropdown{
+            position:relative;
+            display:inline-block;
+        }
+        .filter-dropdown .dropdown-menu{
+            display:none;
+            position:absolute;
+            top:calc(100% + 4px);
+            left:0;
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:var(--radius-sm);
+            box-shadow:var(--shadow-lift);
+            padding:4px;
+            min-width:140px;
+            max-height:220px;
+            overflow-y:auto;
+            z-index:100;
+        }
+        .filter-dropdown .dropdown-menu.open{display:block;}
+        .filter-dropdown .dropdown-menu button{
+            display:block;
+            width:100%;
+            text-align:left;
+            padding:5px 10px;
+            border:none;
+            background:none;
+            color:var(--ink);
+            font-size:.7rem;
+            border-radius:6px;
+            cursor:pointer;
+            transition:.15s;
+            font-family:inherit;
+        }
+        .filter-dropdown .dropdown-menu button:hover{
+            background:rgba(214,162,74,.12);
+        }
+        .filter-dropdown .dropdown-menu button.active{
+            background:var(--gold);
+            color:var(--forest-deep);
+            font-weight:700;
+        }
+
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+            gap:10px;
+            margin-bottom:16px;
+        }
+        .stat-card{
+            background:var(--card);
+            border-radius:var(--radius-md);
+            padding:12px 14px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            box-shadow:var(--shadow-soft);
+            border:1px solid var(--line);
+            transition:.3s;
+        }
+        .stat-card:hover{
+            transform:translateY(-2px);
+            box-shadow:var(--shadow-lift);
+        }
+        .stat-icon{
+            width:34px;
+            height:34px;
+            border-radius:10px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:linear-gradient(135deg,var(--gold-light),var(--gold));
+            color:var(--forest-deep);
+            font-size:.85rem;
+            flex-shrink:0;
+        }
+        .stat-num{
+            font-size:1.1rem;
+            font-weight:800;
+            color:var(--forest);
+            font-family:'Fraunces',serif;
+            line-height:1;
+        }
+        body.night .stat-num{color:var(--gold-light);}
+        .stat-label{
+            font-size:.55rem;
+            color:var(--muted);
+            margin-top:1px;
+        }
+
+        /* ============================================================ */
+        /* ===== YUK GRID - 3 TADAN ===== */
+        /* ============================================================ */
+        .yuk-grid{
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:16px;
+            margin-bottom:20px;
+        }
+
+        .yuk-card{
+            background:var(--card);
+            border-radius:var(--radius-lg);
+            padding:16px 18px 18px;
+            border:1px solid var(--line);
+            box-shadow:var(--shadow-soft);
+            transition:.3s;
+            display:flex;
+            flex-direction:column;
+            cursor:pointer;
+        }
+        .yuk-card:hover{
+            box-shadow:var(--shadow-lift);
+            border-color:rgba(214,162,74,.35);
+            transform:translateY(-4px);
+        }
+        .yuk-card:active{transform:scale(.98);}
+        .yuk-card.filtered-out{display:none;}
+
+        .yuk-header{
+            display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:4px;
+            padding-bottom:6px;
+            border-bottom:1.5px solid var(--line);
+            margin-bottom:8px;
+        }
+        .badge-xona{
+            background:var(--forest);
+            color:#fff;
+            padding:2px 8px;
+            border-radius:16px;
+            font-weight:700;
+            font-size:.55rem;
+            display:inline-flex;
+            align-items:center;
+            gap:3px;
+        }
+        .yuk-header h3{
+            font-size:.8rem;
+            color:var(--forest);
+            font-weight:700;
+            display:flex;
+            align-items:center;
+            gap:3px;
+        }
+        body.night .yuk-header h3{color:var(--gold-light);}
+        .badge-bogbon{
+            background:var(--plum-soft);
+            color:var(--plum);
+            padding:2px 8px;
+            border-radius:16px;
+            font-weight:600;
+            font-size:.5rem;
+            display:inline-flex;
+            align-items:center;
+            gap:3px;
+        }
+        .badge-boshliq{
+            background:rgba(214,162,74,.12);
+            color:var(--gold-deep);
+            padding:2px 8px;
+            border-radius:16px;
+            font-weight:600;
+            font-size:.5rem;
+            display:inline-flex;
+            align-items:center;
+            gap:3px;
+        }
+        body.night .badge-boshliq{
+            background:rgba(236,201,120,.12);
+            color:var(--gold-light);
+        }
+
+        .yuk-body{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            gap:6px;
+        }
+        .yuk-row{
+            display:flex;
+            flex-wrap:wrap;
+            gap:4px 10px;
+            font-size:.7rem;
+            color:var(--muted);
+        }
+        .yuk-row .label{
+            color:var(--muted);
+            font-size:.55rem;
+            text-transform:uppercase;
+            letter-spacing:.2px;
+        }
+        .yuk-row .value{
+            font-weight:600;
+            color:var(--forest);
+        }
+        body.night .yuk-row .value{color:var(--gold-light);}
+        .yuk-row .value.sotilgan{color:var(--success);}
+        .yuk-row .value.qolgan{color:var(--danger);}
+
+        .progress-wrap{
+            margin:4px 0 8px;
+        }
+        .progress-track{
+            width:100%;
+            height:6px;
+            border-radius:10px;
+            background:var(--line);
+            overflow:hidden;
+            display:flex;
+        }
+        .progress-sotilgan{
+            height:100%;
+            background: #27ae60 !important;
+            transition:width .6s ease;
+        }
+        .progress-qolgan{
+            height:100%;
+            background: #e74c3c !important;
+            transition:width .6s ease;
+        }
+        .progress-label{
+            display:flex;
+            justify-content:space-between;
+            font-size:.5rem;
+            margin-top:2px;
+        }
+        .progress-label .sotilgan-text{color:#27ae60; font-weight:600;}
+        .progress-label .qolgan-text{color:#e74c3c; font-weight:600;}
+
+        .tugagan-uzum{
+            text-align:center;
+            padding:6px;
+            background:var(--danger-light);
+            border-radius:8px;
+            color:var(--danger);
+            font-size:.65rem;
+            font-weight:600;
+            border:1px solid rgba(192,57,43,.2);
+        }
+        body.night .tugagan-uzum{
+            background:rgba(192,57,43,.15);
+            color:#e74c3c;
+        }
+
+        .sotuv-form{
+            display:flex;
+            flex-direction:column;
+            gap:4px;
+            margin-top:4px;
+            padding-top:8px;
+            border-top:1px dashed var(--line);
+        }
+        .sotuv-form .field-row{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:4px;
+        }
+        .sotuv-form .field{
+            display:flex;
+            flex-direction:column;
+            gap:2px;
+        }
+        .sotuv-form .field label{
+            font-size:.55rem;
+            color:var(--muted);
+            font-weight:600;
+        }
+        .sotuv-form input,
+        .sotuv-form select{
+            padding:5px 8px;
+            border:1.5px solid var(--line);
+            border-radius:8px;
+            font-size:.65rem;
+            font-family:inherit;
+            outline:none;
+            background:var(--cream);
+            color:var(--ink);
+            transition:.2s;
+            width:100%;
+            min-height:30px;
+        }
+        .sotuv-form input:focus,
+        .sotuv-form select:focus{
+            border-color:var(--gold);
+            box-shadow:0 0 0 3px rgba(214,162,74,.12);
+        }
+        .sotuv-form input.error{
+            border-color:#c0392b;
+        }
+        .field-error{
+            font-size:.5rem;
+            color:#c0392b;
+            min-height:6px;
+        }
+        .sotuv-jami{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:linear-gradient(135deg,rgba(214,162,74,.1),rgba(214,162,74,.04));
+            border:1px dashed rgba(214,162,74,.25);
+            border-radius:8px;
+            padding:4px 10px;
+            font-size:.65rem;
+            font-weight:600;
+            color:var(--forest);
+        }
+        body.night .sotuv-jami{color:var(--gold-light);}
+        .sotuv-jami .price{
+            font-family:'Fraunces',serif;
+            font-size:.8rem;
+            color:var(--gold-deep);
+        }
+
+        .btn-sotish{
+            background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+            color:var(--forest-deep);
+            padding:6px 12px;
+            border:none;
+            border-radius:20px;
+            font-weight:700;
+            cursor:pointer;
+            transition:.25s;
+            font-size:.7rem;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:4px;
+            box-shadow:0 4px 12px rgba(214,162,74,.2);
+            min-height:34px;
+        }
+        .btn-sotish:hover{
+            transform:scale(1.02);
+            box-shadow:0 6px 18px rgba(214,162,74,.3);
+        }
+        .btn-sotish:active{transform:scale(.97);}
+        .btn-sotish:disabled{
+            opacity:.6;
+            cursor:not-allowed;
+            transform:none;
+        }
+
+        .empty-state{
+            text-align:center;
+            padding:40px 20px;
+            background:var(--card);
+            border-radius:var(--radius-lg);
+            border:1px dashed var(--line);
+            grid-column:1/-1;
+        }
+        .empty-state i{
+            font-size:2.5rem;
+            color:var(--gold);
+            margin-bottom:10px;
+            opacity:.7;
+        }
+        .empty-state p:first-of-type{
+            font-size:.9rem;
+            color:var(--forest);
+            font-weight:600;
+            font-family:'Fraunces',serif;
+        }
+        body.night .empty-state p:first-of-type{color:var(--gold-light);}
+        .empty-state p:last-of-type{
+            color:var(--muted);
+            font-size:.7rem;
+        }
+
+        .mode-btn{
+            position:fixed;
+            bottom:16px;
+            right:16px;
+            width:40px;
+            height:40px;
+            border-radius:50%;
+            background:linear-gradient(135deg,var(--gold-light),var(--gold));
+            border:none;
+            cursor:pointer;
+            font-size:.85rem;
+            z-index:200;
+            box-shadow:0 8px 22px rgba(0,0,0,.16);
+            transition:.3s;
+            color:var(--forest-deep);
+        }
+        .mode-btn:hover{transform:scale(1.1) rotate(-8deg);}
+        .mode-btn:active{transform:scale(.92);}
+
+        .toast-stack{
+            position:fixed;
+            bottom:70px;
+            right:16px;
+            display:flex;
+            flex-direction:column;
+            gap:6px;
+            z-index:300;
+            max-width:280px;
+        }
+        .toast{
+            background:var(--forest);
+            color:#fff;
+            padding:8px 14px;
+            border-radius:12px;
+            font-size:.7rem;
+            display:flex;
+            align-items:center;
+            gap:6px;
+            box-shadow:var(--shadow-lift);
+            animation:toastIn .3s ease;
+        }
+        .toast.err{background:#8a3530;}
+        .toast.ok{background:var(--forest);}
+        @keyframes toastIn{
+            from{opacity:0;transform:translateY(12px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+        .toast.leaving{
+            animation:toastOut .25s ease forwards;
+        }
+        @keyframes toastOut{
+            to{opacity:0;transform:translateX(20px);}
+        }
+
+        /* ============================================================ */
+        /* ===== RESPONSIVE - MOBIL ===== */
+        /* ============================================================ */
+        @media (max-width: 1200px) {
+            .yuk-grid{grid-template-columns:repeat(3, 1fr);}
+        }
+        @media (max-width: 992px) {
+            .yuk-grid{grid-template-columns:repeat(2, 1fr);}
+        }
+        @media (max-width: 768px) {
+            body { padding: 12px; padding-bottom: 70px; }
+            
+            .yuk-grid{grid-template-columns:repeat(2, 1fr);gap:12px;}
+            
+            .header { padding: 14px 16px; border-radius: 16px; }
+            .header h1 { font-size: 1rem; }
+            .header-greeting { font-size: .6rem; }
+            
+            .toolbar { 
+                flex-direction: column; 
+                align-items: stretch;
+                padding: 8px 12px;
+            }
+            .search-wrap { min-width: unset; }
+            .filter-group { justify-content: center; flex-wrap: wrap; }
+            .filter-btn { font-size: .6rem; padding: 3px 8px; min-height: 26px; }
+            
+            .stats-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 8px;
+            }
+            .stat-card { padding: 10px 12px; }
+            .stat-num { font-size: .95rem; }
+            .stat-icon { width: 30px; height: 30px; font-size: .75rem; }
+            
+            .yuk-card { padding: 12px 14px; border-radius: 16px; }
+            .yuk-header h3 { font-size: .7rem; }
+            .badge-xona { font-size: .5rem; padding: 1px 6px; }
+            .badge-bogbon, .badge-boshliq { font-size: .45rem; padding: 1px 6px; }
+            .yuk-row { font-size: .6rem; gap: 3px 8px; }
+            .yuk-row .label { font-size: .5rem; }
+            
+            .sotuv-form .field-row { grid-template-columns: 1fr; gap: 4px; }
+            .sotuv-form input, .sotuv-form select { font-size: .6rem; min-height: 28px; padding: 4px 6px; }
+            .sotuv-jami { font-size: .6rem; padding: 4px 8px; }
+            .sotuv-jami .price { font-size: .7rem; }
+            .btn-sotish { font-size: .65rem; min-height: 30px; padding: 4px 10px; }
+            
+            .mode-btn { width: 36px; height: 36px; font-size: .75rem; bottom: 12px; right: 12px; }
+            
+            .back-row { gap: 6px; }
+            .btn-back, .back-home { font-size: .6rem; padding: 4px 10px; }
+            
+            .toast-stack { bottom: 60px; right: 12px; max-width: 220px; }
+            .toast { font-size: .6rem; padding: 6px 12px; }
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 8px; padding-bottom: 60px; }
+            
+            .yuk-grid{grid-template-columns:1fr;gap:10px;}
+            
+            .header h1 { font-size: .85rem; }
+            .header h1 i { font-size: .85rem; }
+            
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+            .stat-card { padding: 8px 10px; }
+            .stat-num { font-size: .8rem; }
+            .stat-icon { width: 26px; height: 26px; font-size: .65rem; }
+            .stat-label { font-size: .5rem; }
+            
+            .yuk-card { padding: 10px 12px; border-radius: 14px; }
+            .yuk-header { flex-wrap: wrap; }
+            .yuk-header h3 { font-size: .65rem; }
+            
+            .sotuv-form input, .sotuv-form select { font-size: .55rem; min-height: 24px; padding: 3px 6px; }
+            .btn-sotish { font-size: .6rem; min-height: 26px; padding: 3px 8px; }
+            
+            .mode-btn { width: 32px; height: 32px; font-size: .65rem; bottom: 8px; right: 8px; }
+            
+            .toast-stack { bottom: 50px; right: 8px; max-width: 180px; }
+            .toast { font-size: .55rem; padding: 4px 10px; }
+            
+            .back-row { gap: 4px; }
+            .btn-back, .back-home { font-size: .5rem; padding: 3px 8px; }
+        }
+
+        @media (max-width: 360px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .filter-group { flex-wrap: wrap; justify-content: center; }
+            .filter-btn { font-size: .5rem; padding: 2px 6px; min-height: 22px; }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button, a, .yuk-card {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+        
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f0f4ed; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        body.night ::-webkit-scrollbar-track { background: #1e293b; }
+        body.night ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body>
+    <button class="mode-btn" id="modeBtn" aria-label="Rejimni almashtirish"><i class="fas fa-moon"></i></button>
+
+    <div class="container">
+        <!-- ===== BACK ROW ===== -->
+        <div class="back-row">
+            <a href="{% url 'omborxona_holati' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Orqaga</a>
+            <a href="{% url 'index' %}" class="back-home"><i class="fas fa-home"></i> Bosh sahifa</a>
+        </div>
+        
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="header-text">
+                <h1><i class="fas fa-hand-holding-usd"></i> Sotuv bo'limi</h1>
+                <div class="header-greeting"><span id="greetingText">Xush kelibsiz</span> · <span id="liveClock"></span></div>
+            </div>
+        </div>
+
+        <!-- ===== TOOLBAR ===== -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="qidiruv" placeholder="Bog'bon ismi bo'yicha qidiring...">
+            </div>
+
+            <div class="filter-group">
+                <span class="label"><i class="fas fa-filter"></i></span>
+
+                <div class="filter-dropdown" id="navFilter">
+                    <button class="filter-btn" id="navFilterBtn"><i class="fas fa-grape"></i> Navlar <i class="fas fa-chevron-down" style="font-size:.5rem;margin-left:2px;"></i></button>
+                    <div class="dropdown-menu" id="navDropdown">
+                        <button data-filter="all" class="active">📋 Barcha navlar</button>
+                        {% for nav in navlar %}
+                            <button data-filter="nav-{{ nav.id }}">{{ nav.nomi }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="filter-dropdown" id="boshliqFilter">
+                    <button class="filter-btn" id="boshliqFilterBtn"><i class="fas fa-user-tie"></i> Boshliqlar <i class="fas fa-chevron-down" style="font-size:.5rem;margin-left:2px;"></i></button>
+                    <div class="dropdown-menu" id="boshliqDropdown">
+                        <button data-filter="all" class="active">👥 Barcha</button>
+                        {% for boshliq in boshliqlar %}
+                            <button data-filter="boshliq-{{ boshliq.id }}">{{ boshliq.ism }} {{ boshliq.familiya|default:'' }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button class="filter-btn" id="resetFilters"><i class="fas fa-undo"></i> Tozalash</button>
+            </div>
+        </div>
+
+        <!-- ===== STATS ===== -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+                <div>
+                    <div class="stat-num">{{ qabullar|length }}</div>
+                    <div class="stat-label">Jami uzumlar</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-weight-hanging"></i></div>
+                <div>
+                    <div class="stat-num">{{ jami_kg|floatformat:0 }}</div>
+                    <div class="stat-label">Jami vazn (kg)</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-warehouse"></i></div>
+                <div>
+                    <div class="stat-num">{{ omborxonalar|length }}</div>
+                    <div class="stat-label">Band xonalar</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-grape"></i></div>
+                <div>
+                    <div class="stat-num">{{ navlar|length }}</div>
+                    <div class="stat-label">Uzum navlari</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== YUK GRID ===== -->
+        {% if qabullar %}
+        <div class="yuk-grid" id="yukGrid">
+            {% for qabul in qabullar %}
+            <div class="yuk-card" 
+                 data-search="{{ qabul.bogbon.toliq_ism|lower }} {{ qabul.uzum_navi.nomi|lower }}"
+                 data-nav="nav-{{ qabul.uzum_navi.id }}"
+                 data-boshliq="boshliq-{% if qabul.boshliq %}{{ qabul.boshliq.id }}{% else %}none{% endif %}">
+
+                <div class="yuk-header">
+                    <span class="badge-xona"><i class="fas fa-door-open"></i> {{ qabul.ombor_xona.xona_raqami }}-xona</span>
+                    <h3><i class="fas fa-grape"></i> {{ qabul.uzum_navi.nomi }}</h3>
+                    <span class="badge-bogbon"><i class="fas fa-user"></i> {{ qabul.bogbon.toliq_ism }}</span>
+                    {% if qabul.boshliq %}
+                    <span class="badge-boshliq"><i class="fas fa-user-tie"></i> {{ qabul.boshliq.ism }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="yuk-body">
+                    <div class="yuk-row">
+                        <span><span class="label">📅 Sana</span> <span class="value">{{ qabul.qabul_sana|date:"d.m.Y H:i" }}</span></span>
+                        <span><span class="label">📦 Qadoq</span> <span class="value">{% if qabul.qadoq_turi == 'yashik' %}📦 Yashik{% else %}🧺 Karzinka{% endif %} × {{ qabul.qadoq_soni }}</span></span>
+                        <span><span class="label">⭐ Sifat</span> <span class="value">{{ qabul.get_sifat_display }}</span></span>
+                        <span><span class="label">📊 Ulush</span> <span class="value">{{ qabul.bogbon.foiz_ulush }}%</span></span>
+                    </div>
+
+                    <div class="yuk-row">
+                        <span><span class="label">✅ Sotilgan</span> <span class="value sotilgan">{{ qabul.sotilgan_kg|floatformat:0 }} kg</span></span>
+                        <span><span class="label">📦 Qolgan</span> <span class="value qolgan">{{ qabul.qolgan_miqdor_kg|floatformat:0 }} kg</span></span>
+                        <span><span class="label">📊 Boshlang'ich</span> <span class="value">{{ qabul.miqdor_kg|floatformat:0 }} kg</span></span>
+                    </div>
+
+                    <!-- PROGRESS BAR -->
+                    {% if qabul.qolgan_miqdor_kg > 0 %}
+                    <div class="progress-wrap">
+                        <div class="progress-track">
+                            {% with jami=qabul.miqdor_kg|floatformat:"0" %}
+                                {% if jami|add:"0" > 0 %}
+                                    {% widthratio qabul.sotilgan_kg|floatformat:"0" jami 100 as sotilgan_pct %}
+                                    {% widthratio qabul.qolgan_miqdor_kg|floatformat:"0" jami 100 as qolgan_pct %}
+                                    <div class="progress-sotilgan" style="width:{{ sotilgan_pct }}%;"></div>
+                                    <div class="progress-qolgan" style="width:{{ qolgan_pct }}%;"></div>
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+                        <div class="progress-label">
+                            <span class="sotilgan-text">✅ Sotilgan: {{ qabul.sotilgan_kg|floatformat:0 }} kg</span>
+                            <span class="qolgan-text">📦 Qolgan: {{ qabul.qolgan_miqdor_kg|floatformat:0 }} kg</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="tugagan-uzum">
+                        <i class="fas fa-check-circle"></i> Bu uzum tugagan! 🎉
+                    </div>
+                    {% endif %}
+
+                    <!-- SOTUV FORMASI -->
+                    {% if qabul.qolgan_miqdor_kg > 0 %}
+                    <form class="sotuv-form" method="POST" action="{% url 'sotuv_amalga_oshirish' %}" onsubmit="return validateForm(this)" data-max="{{ qabul.qolgan_miqdor_kg }}" data-qabul-id="{{ qabul.id }}">
+                        {% csrf_token %}
+                        <input type="hidden" name="qabul_id" value="{{ qabul.id }}">
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label><i class="fas fa-user"></i> Mijoz *</label>
+                                <input type="text" name="mijoz_ismi" placeholder="Ism familiya" required>
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label><i class="fas fa-phone"></i> Telefon</label>
+                                <input type="text" name="mijoz_telefon" placeholder="+998 99 123 45 67">
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label><i class="fas fa-box"></i> Qadoq turi *</label>
+                                <select name="qadoq_turi" class="js-qadoq-turi">
+                                    <option value="yashik">📦 Yashik</option>
+                                    <option value="karzinka">🧺 Karzinka</option>
+                                </select>
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label><i class="fas fa-cubes"></i> Qadoq soni *</label>
+                                <input type="number" name="qadoq_soni" class="js-qadoq-soni" placeholder="1" value="1" min="1" step="1" required>
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label><i class="fas fa-weight-hanging"></i> Miqdor (kg) *</label>
+                                <input type="number" name="miqdor_kg" class="js-miqdor" placeholder="0.00" step="0.1" min="0.1" required>
+                                <span class="field-error"></span>
+                            </div>
+                            <div class="field">
+                                <label><i class="fas fa-money-bill-wave"></i> Narxi (so'm/kg) *</label>
+                                <input type="number" name="narx_kg" class="js-narx" placeholder="0" step="100" min="0" required>
+                                <span class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label><i class="fas fa-pen"></i> Qisqacha fikr (30 belgi)</label>
+                            <input type="text" name="eslatma" placeholder="Qisqacha fikr..." maxlength="30">
+                            <span class="field-error"></span>
+                        </div>
+
+                        <div class="sotuv-jami">
+                            <span>💵 Jami summa</span>
+                            <span class="price js-jami">0 so'm</span>
+                        </div>
+
+                        <div class="sotuv-jami" style="background:rgba(39,174,96,.08); border-color:rgba(39,174,96,.2);">
+                            <span>📦 Qadoq</span>
+                            <span class="js-qadoq-info">1 ta 📦 Yashik</span>
+                        </div>
+
+                        <button type="submit" class="btn-sotish"><i class="fas fa-hand-holding-usd"></i> Sotish</button>
+                    </form>
+                    {% else %}
+                    <div style="text-align:center; padding:6px; background:rgba(39,174,96,.08); border-radius:8px; border:1px solid rgba(39,174,96,.2);">
+                        <span style="color:#27ae60; font-weight:600; font-size:.65rem;"><i class="fas fa-check-circle"></i> Barcha uzum sotilgan!</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <p>Hozircha sotiladigan uzum mavjud emas</p>
+            <p>Omborxonaga uzum qabul qilinganidan keyin bu yerda ko'rinadi</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script>
+        // ==================== DARK MODE ====================
+        (function() {
+            const btn = document.getElementById('modeBtn');
+            if (!btn) return;
+            const apply = (night) => {
+                document.body.classList.toggle('night', night);
+                btn.innerHTML = night ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            };
+            apply(localStorage.getItem('theme') === 'night');
+            btn.onclick = () => {
+                const isNight = !document.body.classList.contains('night');
+                apply(isNight);
+                localStorage.setItem('theme', isNight ? 'night' : 'day');
+            };
+        })();
+
+        // ==================== SOAT ====================
+        (function() {
+            const greetEl = document.getElementById('greetingText');
+            const clockEl = document.getElementById('liveClock');
+            function tick() {
+                const now = new Date();
+                const h = now.getHours();
+                let greet = 'Xayrli tun';
+                if (h >= 5 && h < 11) greet = 'Xayrli tong';
+                else if (h >= 11 && h < 17) greet = 'Xayrli kun';
+                else if (h >= 17 && h < 22) greet = 'Xayrli kech';
+                if (greetEl) greetEl.textContent = greet;
+                if (clockEl) {
+                    clockEl.textContent = now.toLocaleDateString('uz-UZ', { day: '2-digit', month: 'long' }) + ' · ' +
+                        now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+                }
+            }
+            tick();
+            setInterval(tick, 30000);
+        })();
+
+        // ==================== DROPDOWNLAR ====================
+        function initDropdown(btnId, menuId) {
+            const btn = document.getElementById(btnId);
+            const menu = document.getElementById(menuId);
+            if (!btn || !menu) return;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+            });
+            menu.querySelectorAll('button').forEach(item => {
+                item.addEventListener('click', () => {
+                    menu.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    item.classList.add('active');
+                    menu.classList.remove('open');
+                    applyFilters();
+                });
+            });
+            document.addEventListener('click', (e) => {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    menu.classList.remove('open');
+                }
+            });
+        }
+        initDropdown('navFilterBtn', 'navDropdown');
+        initDropdown('boshliqFilterBtn', 'boshliqDropdown');
+
+        // ==================== FILTRLASH ====================
+        function getActiveFilter(menuId) {
+            const menu = document.getElementById(menuId);
+            if (!menu) return 'all';
+            const active = menu.querySelector('button.active');
+            return active ? active.dataset.filter : 'all';
+        }
+
+        function applyFilters() {
+            const searchText = document.getElementById('qidiruv').value.trim().toLowerCase();
+            const navFilter = getActiveFilter('navDropdown');
+            const boshliqFilter = getActiveFilter('boshliqDropdown');
+
+            let visibleCount = 0;
+            document.querySelectorAll('.yuk-card').forEach(card => {
+                const searchMatch = !searchText || card.dataset.search.includes(searchText);
+                const navMatch = navFilter === 'all' || card.dataset.nav === navFilter;
+                const boshliqMatch = boshliqFilter === 'all' || card.dataset.boshliq === boshliqFilter;
+
+                const show = searchMatch && navMatch && boshliqMatch;
+                card.classList.toggle('filtered-out', !show);
+                if (show) visibleCount++;
+            });
+
+            const grid = document.getElementById('yukGrid');
+            const empty = document.querySelector('.empty-state:not(.yuk-grid .empty-state)');
+            if (grid) {
+                if (visibleCount === 0) {
+                    let el = document.querySelector('.empty-state-filter');
+                    if (!el) {
+                        el = document.createElement('div');
+                        el.className = 'empty-state empty-state-filter';
+                        el.innerHTML = `
+                            <i class="fas fa-search"></i>
+                            <p>Hech narsa topilmadi</p>
+                            <p>Qidiruv shartlarini o'zgartirib ko'ring</p>
+                        `;
+                        grid.parentNode.insertBefore(el, grid.nextSibling);
+                    }
+                    el.style.display = 'block';
+                    grid.style.display = 'none';
+                } else {
+                    const el = document.querySelector('.empty-state-filter');
+                    if (el) el.style.display = 'none';
+                    grid.style.display = 'grid';
+                }
+            }
+        }
+
+        document.getElementById('qidiruv').addEventListener('input', applyFilters);
+
+        document.getElementById('resetFilters').addEventListener('click', () => {
+            document.getElementById('qidiruv').value = '';
+            document.querySelectorAll('.dropdown-menu button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.dropdown-menu button[data-filter="all"]').forEach(b => b.classList.add('active'));
+            applyFilters();
+            showToast('✅ Barcha filtrlar tozalandi', 'ok');
+        });
+
+        // ==================== JONLI SUMMA ====================
+        function formatSom(n) {
+            if (isNaN(n)) n = 0;
+            return Math.round(n).toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
+        }
+
+        document.querySelectorAll('.sotuv-form').forEach(form => {
+            const miqdorInput = form.querySelector('.js-miqdor');
+            const narxInput = form.querySelector('.js-narx');
+            const jamiEl = form.querySelector('.js-jami');
+            const maxMiqdor = parseFloat(form.dataset.max);
+
+            function recalc() {
+                const miqdor = parseFloat(miqdorInput.value) || 0;
+                const narx = parseFloat(narxInput.value) || 0;
+                jamiEl.textContent = formatSom(miqdor * narx);
+            }
+
+            miqdorInput.addEventListener('input', () => {
+                if (parseFloat(miqdorInput.value) > maxMiqdor) {
+                    miqdorInput.value = maxMiqdor;
+                }
+                recalc();
+            });
+            narxInput.addEventListener('input', recalc);
+        });
+
+        // ==================== QADOQ INFO ====================
+        document.querySelectorAll('.sotuv-form').forEach(form => {
+            const qadoqTuri = form.querySelector('.js-qadoq-turi');
+            const qadoqSoni = form.querySelector('.js-qadoq-soni');
+            const qadoqInfo = form.querySelector('.js-qadoq-info');
+            
+            function updateQadoqInfo() {
+                const turi = qadoqTuri ? qadoqTuri.value : 'yashik';
+                let soni = 1;
+                if (qadoqSoni) {
+                    const val = parseInt(qadoqSoni.value);
+                    soni = (val && val > 0) ? val : 1;
+                    if (qadoqSoni.value && val <= 0) {
+                        qadoqSoni.value = 1;
+                    }
+                }
+                const label = turi === 'yashik' ? '📦 Yashik' : '🧺 Karzinka';
+                if (qadoqInfo) {
+                    qadoqInfo.textContent = `${soni} ta ${label}`;
+                }
+            }
+            
+            if (qadoqTuri) qadoqTuri.addEventListener('change', updateQadoqInfo);
+            if (qadoqSoni) qadoqSoni.addEventListener('input', updateQadoqInfo);
+            updateQadoqInfo();
+        });
+
+        // ==================== TOAST ====================
+        function showToast(message, type = 'ok') {
+            const stack = document.getElementById('toastStack');
+            if (!stack) { alert(message); return; }
+            const el = document.createElement('div');
+            el.className = 'toast ' + (type === 'err' ? 'err' : 'ok');
+            el.innerHTML = `<i class="fas ${type === 'err' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.classList.add('leaving');
+                setTimeout(() => el.remove(), 250);
+            }, 3500);
+        }
+
+        // ==================== FORMA VALIDATSIYA ====================
+        function markError(input, msg) {
+            input.classList.add('error');
+            const errEl = input.parentElement.querySelector('.field-error');
+            if (errEl) errEl.textContent = msg;
+        }
+
+        function clearErrors(form) {
+            form.querySelectorAll('input, select').forEach(i => i.classList.remove('error'));
+            form.querySelectorAll('.field-error').forEach(e => e.textContent = '');
+        }
+
+        function validateForm(form) {
+            clearErrors(form);
+            let valid = true;
+            let firstBad = null;
+
+            const mijozInput = form.querySelector('input[name="mijoz_ismi"]');
+            const miqdorInput = form.querySelector('input[name="miqdor_kg"]');
+            const narxInput = form.querySelector('input[name="narx_kg"]');
+            const qadoqSoniInput = form.querySelector('input[name="qadoq_soni"]');
+            const maxMiqdor = parseFloat(form.dataset.max);
+
+            const miqdor = parseFloat(miqdorInput.value) || 0;
+            const narx = parseFloat(narxInput.value) || 0;
+            const mijoz = mijozInput.value.trim();
+            const qadoqSoni = parseInt(qadoqSoniInput.value) || 0;
+
+            if (!mijoz) {
+                markError(mijozInput, "Mijoz ismini kiriting");
+                valid = false;
+                firstBad = firstBad || mijozInput;
+            }
+            if (miqdor <= 0) {
+                markError(miqdorInput, "To'g'ri miqdor kiriting (0 dan katta)");
+                valid = false;
+                firstBad = firstBad || miqdorInput;
+            } else if (miqdor > maxMiqdor) {
+                markError(miqdorInput, `Maksimal ${maxMiqdor} kg qolgan`);
+                valid = false;
+                firstBad = firstBad || miqdorInput;
+            }
+            if (narx < 0) {
+                markError(narxInput, "To'g'ri narx kiriting");
+                valid = false;
+                firstBad = firstBad || narxInput;
+            }
+            if (!qadoqSoniInput.value || qadoqSoni <= 0) {
+                markError(qadoqSoniInput, "Qadoq sonini kiriting (1 dan katta)");
+                valid = false;
+                firstBad = firstBad || qadoqSoniInput;
+            }
+
+            if (!valid) {
+                showToast("❌ Formada xatoliklar bor, tekshirib qayta urinib ko'ring", 'err');
+                if (firstBad) firstBad.focus();
+                return false;
+            }
+
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sotilmoqda...';
+
+            showToast('✅ Sotuv amalga oshirilmoqda...', 'ok');
+            return true;
+        }
+
+        // ==================== SAHIFA YUKLANGANDA ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            applyFilters();
+        });
+    </script>
+</body>
+</html>

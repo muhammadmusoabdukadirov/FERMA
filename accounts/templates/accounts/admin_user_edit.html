@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✏️ {{ edit_user.username }}ni tahrirlash | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:'Inter',sans-serif;
+            background: linear-gradient(135deg,#e8f0e5 0%,#d4e2d4 100%);
+            min-height:100vh; padding:20px;
+        }
+        .container { max-width:820px; margin:0 auto; }
+        .header {
+            background: linear-gradient(135deg,#1e562e,#0a2e1a);
+            border-radius:24px; padding:22px 28px; margin-bottom:22px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+        }
+        .header h1 { color:white; font-size:1.4rem; display:flex; align-items:center; gap:10px; }
+        .header h1 i { color:#d4af37; }
+        .btn-back { background:rgba(255,255,255,0.15); color:white; padding:10px 20px; border-radius:40px; text-decoration:none; font-weight:600; font-size:0.85rem; }
+        .btn-back:hover { background:rgba(255,255,255,0.25); }
+
+        .card { background:white; border-radius:24px; padding:30px; border:1px solid #e0ecd0; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+
+        .msg { padding:12px 18px; border-radius:12px; margin-bottom:18px; font-size:0.9rem; }
+        .msg.success { background:#d4edda; color:#155724; border-left:4px solid #28a745; }
+        .msg.error { background:#f8d7da; color:#721c24; border-left:4px solid #dc3545; }
+        .msg.warning { background:#fff3cd; color:#856404; border-left:4px solid #ffc107; }
+
+        .form-group { margin-bottom:16px; }
+        .form-row { display:flex; gap:16px; }
+        .form-row .form-group { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#1e562e; margin-bottom:6px; }
+        label i { color:#d4af37; margin-right:4px; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width:100%; padding:11px 16px; border:2px solid #e0e0e0; border-radius:12px;
+            font-size:0.9rem; outline:none; transition:0.3s; font-family:inherit;
+        }
+        input:focus { border-color:#d4af37; box-shadow:0 0 0 3px rgba(212,175,55,0.1); }
+
+        .perm-section { margin:24px 0; }
+        .perm-section h3 { font-size:0.95rem; color:#1e562e; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+        .perm-section h3 i { color:#d4af37; }
+        .perm-section p.desc { font-size:0.75rem; color:#7a8b76; margin-bottom:14px; }
+
+        .perm-table-wrapper { border:1px solid #e0ecd0; border-radius:16px; overflow:hidden; }
+        table.perm-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+        table.perm-table thead th {
+            background:#f0f4ed; color:#1e562e; padding:10px 12px; font-weight:700;
+            font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; text-align:center;
+        }
+        table.perm-table thead th:first-child { text-align:left; }
+        table.perm-table tbody td { padding:9px 12px; border-top:1px solid #eef3e8; text-align:center; }
+        table.perm-table tbody td:first-child { text-align:left; font-weight:600; color:#333; }
+        table.perm-table tbody tr:hover { background:#f8faf5; }
+        table.perm-table input[type="checkbox"] { width:17px; height:17px; accent-color:#1e562e; cursor:pointer; }
+
+        .active-toggle { display:flex; align-items:center; gap:10px; margin:18px 0; }
+        .active-toggle input { width:18px; height:18px; accent-color:#28a745; cursor:pointer; }
+        .active-toggle label { margin:0; cursor:pointer; }
+
+        .btn-submit {
+            width:100%; padding:14px; background:#d4af37; color:#1e562e; border:none;
+            border-radius:14px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:0.3s;
+            display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px;
+        }
+        .btn-submit:hover { background:#f5c542; transform:translateY(-2px); }
+        small.hint { display:block; color:#7a8b76; font-size:0.72rem; margin-top:4px; }
+
+        .user-info-box {
+            background:#f8faf5; border-radius:14px; padding:14px 18px; margin-bottom:20px;
+            border:1px solid #e0ecd0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+        }
+        .user-info-box .label { font-size:0.7rem; color:#7a8b76; }
+        .user-info-box .value { font-weight:700; color:#1e562e; }
+        .badge { display:inline-block; padding:2px 12px; border-radius:20px; font-size:0.7rem; font-weight:600; }
+        .badge-active { background:#d4edda; color:#155724; }
+        .badge-inactive { background:#f8d7da; color:#721c24; }
+
+        .btn-danger {
+            background:#dc3545; color:white; padding:14px 20px; border:none;
+            border-radius:14px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:0.3s;
+            display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+        }
+        .btn-danger:hover { background:#c82333; transform:translateY(-2px); }
+
+        @media (max-width:600px) {
+            .form-row { flex-direction:column; }
+            table.perm-table { font-size:0.7rem; }
+            table.perm-table thead th, table.perm-table tbody td { padding:6px 4px; }
+            .user-info-box { flex-direction:column; align-items:stretch; text-align:center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-user-edit"></i> {{ edit_user.username }}ni tahrirlash</h1>
+        <a href="{% url 'accounts:admin_user_list' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Ortga</a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+        <div class="user-info-box">
+            <div>
+                <div class="label">Foydalanuvchi</div>
+                <div class="value"><i class="fas fa-user"></i> {{ edit_user.username }}</div>
+            </div>
+            <div>
+                <div class="label">Yaratilgan</div>
+                <div class="value">{{ edit_user.created_at|date:"d.m.Y H:i" }}</div>
+            </div>
+            <div>
+                <div class="label">Holat</div>
+                <div class="value">
+                    {% if edit_user.is_active %}
+                        <span class="badge badge-active">✅ Faol</span>
+                    {% else %}
+                        <span class="badge badge-inactive">❌ Noaktiv</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Username *</label>
+                <input type="text" name="username" value="{{ edit_user.username }}" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Ism</label>
+                    <input type="text" name="first_name" value="{{ edit_user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Familiya</label>
+                    <input type="text" name="last_name" value="{{ edit_user.last_name }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" name="email" value="{{ edit_user.email }}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Yangi parol (ixtiyoriy)</label>
+                    <input type="password" name="password" placeholder="Yangi parol">
+                    <small class="hint">Agar o'zgartirmoqchi bo'lsangiz, kamida 6 belgi</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Yangi parolni tasdiqlang</label>
+                    <input type="password" name="confirm_password" placeholder="Yangi parolni tasdiqlang">
+                </div>
+            </div>
+
+            <div class="active-toggle">
+                <input type="checkbox" name="is_active" id="is_active" {% if edit_user.is_active %}checked{% endif %}>
+                <label for="is_active">✅ Profil aktiv</label>
+            </div>
+
+            <!-- MODUL BO'YICHA HUQUQLAR -->
+            <div class="perm-section">
+                <h3><i class="fas fa-shield-alt"></i> Bo'limlar bo'yicha huquqlar</h3>
+                <p class="desc">Har bir bo'lim uchun qaysi amallarga ruxsat berishni belgilang.</p>
+
+                <div class="perm-table-wrapper">
+                    <table class="perm-table">
+                        <thead>
+                            <tr>
+                                <th>Bo'lim</th>
+                                <th>👁️ Ko'rish</th>
+                                <th>➕ Qo'shish</th>
+                                <th>✏️ Tahrirlash</th>
+                                <th>🗑️ O'chirish</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for module in modules %}
+                            <tr>
+                                <td>{{ module.name }}</td>
+                                <td>
+                                    <input type="checkbox" name="perm_{{ module.key }}_view" 
+                                           {% for perm in existing_perms.values %}
+                                               {% if perm.module.key == module.key and perm.can_view %}checked{% endif %}
+                                           {% endfor %}>
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="perm_{{ module.key }}_add" 
+                                           {% for perm in existing_perms.values %}
+                                               {% if perm.module.key == module.key and perm.can_add %}checked{% endif %}
+                                           {% endfor %}>
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="perm_{{ module.key }}_edit" 
+                                           {% for perm in existing_perms.values %}
+                                               {% if perm.module.key == module.key and perm.can_edit %}checked{% endif %}
+                                           {% endfor %}>
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="perm_{{ module.key }}_delete" 
+                                           {% for perm in existing_perms.values %}
+                                               {% if perm.module.key == module.key and perm.can_delete %}checked{% endif %}
+                                           {% endfor %}>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" style="text-align:center;color:#7a8b76;padding:16px;">
+                                    Hech qanday bo'lim topilmadi.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:10px;">
+                <button type="submit" class="btn-submit" style="flex:2;">
+                    <i class="fas fa-save"></i> Yangilash
+                </button>
+                <a href="{% url 'accounts:admin_user_delete' edit_user.id %}" 
+                   class="btn-danger" style="flex:1; text-align:center; text-decoration:none;"
+                   onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">
+                    <i class="fas fa-trash"></i> O'chirish
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

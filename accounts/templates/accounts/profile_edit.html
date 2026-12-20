@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Profilni tahrirlash | Boymatovlar Fermasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== DARK MODE ===== */
+        body.night-mode {
+            background: linear-gradient(135deg, #0f172a, #0a2e1a);
+        }
+
+        body.night-mode .edit-container {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        body.night-mode h2 {
+            color: #22c55e;
+        }
+
+        body.night-mode label {
+            color: #94a3b8;
+        }
+
+        body.night-mode input,
+        body.night-mode select {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e5e7eb;
+        }
+
+        body.night-mode input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        body.night-mode .help-text {
+            color: #64748b;
+        }
+
+        body.night-mode .current-avatar p {
+            color: #94a3b8;
+        }
+
+        /* ===== CONTAINER ===== */
+        .edit-container {
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px 32px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            animation: fadeIn 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== HEADER ===== */
+        h2 {
+            color: #1e562e;
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: #d4af37;
+            font-size: 1.4rem;
+        }
+
+        /* ===== MESSAGES ===== */
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* ===== AVATAR ===== */
+        .current-avatar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .current-avatar img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            background: #f0f0f0;
+        }
+
+        .current-avatar .placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6b2e2e, #4a1f1f);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4af37;
+        }
+
+        .current-avatar .placeholder i {
+            font-size: 3rem;
+            color: #d4af37;
+        }
+
+        .avatar-hint {
+            margin-top: 10px;
+            color: #7a8b76;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        body.night-mode .avatar-hint {
+            color: #94a3b8;
+        }
+
+        /* ===== FORM ===== */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1e562e;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label i {
+            color: #d4af37;
+            width: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            background: #fafafa;
+            min-height: 48px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+            background: white;
+        }
+
+        input[type="file"] {
+            padding: 10px 12px;
+            background: #fafafa;
+            border: 2px dashed #d4af37;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            background: #f5f0e0;
+        }
+
+        .errorlist {
+            color: #dc3545;
+            font-size: 0.75rem;
+            list-style: none;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .errorlist li {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .errorlist li i {
+            font-size: 0.7rem;
+        }
+
+        .help-text {
+            color: #7a8b76;
+            font-size: 0.7rem;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #1e562e, #0a2e1a);
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+        }
+
+        .btn-save:active {
+            transform: scale(0.97);
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            color: #1e562e;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            text-align: center;
+            min-height: 50px;
+        }
+
+        .btn-cancel:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================================ */
+        /* ===== MOBILE RESPONSIVE ===== */
+        /* ============================================================ */
+
+        /* 480px dan kichik telefonlar */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .edit-container {
+                padding: 20px 14px 24px;
+                border-radius: 22px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+                margin-bottom: 18px;
+            }
+
+            h2 i {
+                font-size: 1.1rem;
+            }
+
+            .current-avatar img,
+            .current-avatar .placeholder {
+                width: 80px;
+                height: 80px;
+            }
+
+            .current-avatar .placeholder i {
+                font-size: 2.2rem;
+            }
+
+            .avatar-hint {
+                font-size: 0.65rem;
+            }
+
+            form {
+                gap: 14px;
+            }
+
+            label {
+                font-size: 0.8rem;
+            }
+
+            label i {
+                font-size: 0.8rem;
+                width: 18px;
+            }
+
+            input, select {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+                border-radius: 12px;
+                min-height: 44px;
+            }
+
+            input[type="file"] {
+                padding: 8px 10px;
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .btn-save,
+            .btn-cancel {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+                min-height: 44px;
+                border-radius: 12px;
+            }
+
+            .alert {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+                border-radius: 12px;
+                gap: 8px;
+            }
+
+            .help-text {
+                font-size: 0.65rem;
+            }
+
+            .errorlist {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* 360px - juda kichik telefonlar */
+        @media (max-width: 360px) {
+            .edit-container {
+                padding: 16px 10px 20px;
+                border-radius: 18px;
+            }
+
+            h2 {
+                font-size: 1rem;
+            }
+
+            .current-avatar img,
+            .current-avatar .placeholder {
+                width: 60px;
+                height: 60px;
+            }
+
+            .current-avatar .placeholder i {
+                font-size: 1.8rem;
+            }
+
+            label {
+                font-size: 0.7rem;
+            }
+
+            input, select {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                min-height: 38px;
+                border-radius: 10px;
+            }
+
+            .btn-save,
+            .btn-cancel {
+                padding: 10px 14px;
+                font-size: 0.8rem;
+                min-height: 38px;
+                border-radius: 10px;
+            }
+        }
+
+        /* 768px dan kichik planshet */
+        @media (max-width: 768px) {
+            .edit-container {
+                max-width: 100%;
+                margin: 0 4px;
+            }
+        }
+
+        /* ===== TOUCH IMPROVEMENTS ===== */
+        button,
+        a,
+        input[type="file"] {
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        /* ===== DARK MODE TOGGLE (qo'shimcha) ===== */
+        .theme-toggle-wrapper {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.9);
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e562e;
+            backdrop-filter: blur(4px);
+        }
+
+        .theme-btn:active {
+            transform: scale(0.92);
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.05);
+            background: #f5c542;
+        }
+
+        body.night-mode .theme-btn {
+            background: rgba(212, 175, 55, 0.7);
+            color: #fff;
+        }
+
+        @media (max-width: 480px) {
+            .theme-toggle-wrapper {
+                bottom: 14px;
+                right: 14px;
+            }
+            .theme-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark mode tugmasi -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-btn" id="themeToggleBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="edit-container">
+        <h2><i class="fas fa-edit"></i> Profilni tahrirlash</h2>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="current-avatar">
+            <div class="avatar-wrapper">
+                {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="Avatar">
+                {% else %}
+                <div class="placeholder">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="avatar-hint">
+                <i class="fas fa-info-circle"></i> Yangi rasm yuklash orqali avatarni o'zgartiring
+            </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" id="editForm">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    <i class="fas {% if field.name == 'username' %}fa-user{% elif field.name == 'email' %}fa-envelope{% elif field.name == 'phone' %}fa-phone{% elif field.name == 'avatar' %}fa-image{% elif field.name == 'first_name' %}fa-user-tag{% elif field.name == 'last_name' %}fa-user-tag{% endif %}"></i>
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <ul class="errorlist">
+                    {% for error in field.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% if field.help_text %}
+                <div class="help-text"><i class="fas fa-lightbulb" style="color:#d4af37;"></i> {{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <div class="btn-group">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i> Saqlash
+                </button>
+                <a href="{% url 'accounts:profile' %}" class="btn-cancel">
+                    <i class="fas fa-times"></i> Bekor qilish
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ===== DARK MODE =====
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'night') {
+            body.classList.add('night-mode');
+            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const isNight = body.classList.toggle('night-mode');
+            localStorage.setItem('theme', isNight ? 'night' : 'day');
+            themeBtn.innerHTML = isNight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ===== FORM VALIDATION (oddiy) =====
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            const inputs = this.querySelectorAll('input[required]');
+            let hasError = false;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#dc3545';
+                    hasError = true;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+
+            if (hasError) {
+                e.preventDefault();
+                // Xatolik haqida xabar
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-error';
+                alertDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Iltimos, barcha majburiy maydonlarni to\'ldiring';
+                document.querySelector('.messages').prepend(alertDiv);
+                
+                // 3 sekunddan keyin o'chirish
+                setTimeout(() => alertDiv.remove(), 3000);
+            }
+        });
+
+        // ===== INPUT FOCUS IMPROVEMENT =====
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.01)';
+            });
+            el.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // ===== FILE INPUT HINT =====
+        const fileInput = document.querySelector('input[type="file"]');
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const fileName = this.files[0].name;
+                    const hint = this.parentElement.querySelector('.help-text');
+                    if (hint) {
+                        hint.innerHTML = '<i class="fas fa-check-circle" style="color:#28a745;"></i> Tanlangan: ' + fileName;
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
